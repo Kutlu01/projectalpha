@@ -1,0 +1,32 @@
+{
+  "brands": [
+    {
+      "name": "Renault",
+      "slug": "renault",
+      "models": [
+        {
+          "name": "Clio",
+          "slug": "clio",
+          "generations": [
+            {
+              "name": "Clio 5",
+              "slug": "clio-5",
+              "engines": [
+                {
+                  "fuel": "dizel",
+                  "slug": "renault-clio-5-15dci-100",
+                  "power_hp": 100,
+                  "display_name": "1.5 dCi 100 hp",
+                  "transmission": "manuel"
+                }
+              ],
+              "year_to": null,
+              "year_from": 2019
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "release": 1
+}
