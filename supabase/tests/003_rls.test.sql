@@ -1,5 +1,5 @@
 begin;
-select plan(5);
+select plan(7);
 insert into category(slug,name,icon,sort) values ('t','T','x',1);
 insert into guide(slug,category_id,title,summary,difficulty,duration_min,diy_allowed,status) values
   ('pub',(select id from category where slug='t'),'P','S',1,5,true,'published'),
@@ -13,6 +13,8 @@ select is((select count(*)::int from guide_step s join guide g on g.id = s.guide
   where g.slug in ('pub','drf')), 1, 'taslağın adımları gizli');
 select is((select count(*)::int from category where slug='t'), 1, 'kategori herkese açık');
 select throws_ok($$insert into brand(slug,name) values ('x','X')$$, '42501', null, 'anon yazamaz');
-select is_empty($$update guide set title='hack' returning id$$, 'anon güncelleyemez');
+select throws_ok($$update guide set title='hack'$$, '42501', null, 'anon güncelleyemez');
+select ok(not has_table_privilege('anon','public.guide','TRUNCATE'), 'anon tabloyu boşaltamaz');
+select ok(not has_table_privilege('anon','public.brand','INSERT'), 'anon için insert yetkisi hiç yok');
 select * from finish();
 rollback;
