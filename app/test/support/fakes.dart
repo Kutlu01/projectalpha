@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:projectalpha/data/content_api.dart';
 import 'package:projectalpha/data/content_store.dart';
 import 'package:projectalpha/features/ads/ads_service.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'dart:io';
 
 /// test/fixtures altındaki JSON dosyasını okur (scripts/export_fixtures.sh üretir).
@@ -12,8 +14,12 @@ Map<String, dynamic> readFixture(String name) =>
 
 /// Bellek içi ContentApi: çevrimdışı durumu ve indirme sayılarını test eder.
 class FakeContentApi implements ContentApi {
-  FakeContentApi({this.release = 1, this.offline = false, Map<String, Map<String, dynamic>>? bundles, this.catalog})
-      : bundles = bundles ?? {};
+  FakeContentApi({
+    this.release = 1,
+    this.offline = false,
+    Map<String, Map<String, dynamic>>? bundles,
+    this.catalog,
+  }) : bundles = bundles ?? {};
 
   int release;
   bool offline;

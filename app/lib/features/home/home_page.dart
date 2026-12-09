@@ -27,7 +27,8 @@ class HomePage extends ConsumerWidget {
     ref.listen(bundleProvider, (_, next) {
       // Seçili motor sunucudan kaldırılmışsa seçimi temizle; yönlendirici araç seçimine götürür.
       if (next.error is EngineNotFoundException) {
-        ref.read(selectedEngineProvider.notifier).select(null);
+        final v = ref.read(activeVehicleProvider);
+        if (v != null) ref.read(garageProvider.notifier).remove(v.id);
       }
     });
     final bundle = ref.watch(bundleProvider);
@@ -89,11 +90,14 @@ class _CategoryGrid extends StatelessWidget {
                 ..showSnackBar(const SnackBar(content: Text('Yakında'))),
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(_categoryIcons[c.icon] ?? Icons.folder_outlined, size: 32),
-                  const SizedBox(height: 8),
-                  Text(c.name, textAlign: TextAlign.center),
-                ]),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(_categoryIcons[c.icon] ?? Icons.folder_outlined, size: 32),
+                    const SizedBox(height: 8),
+                    Text(c.name, textAlign: TextAlign.center),
+                  ],
+                ),
               ),
             ),
           ),

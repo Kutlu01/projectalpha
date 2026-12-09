@@ -14,7 +14,10 @@ class BannerSlot extends ConsumerWidget {
     return ListenableBuilder(
       listenable: ads,
       builder: (context, _) => ads.canShowAds
-          ? SafeArea(top: false, child: Center(key: const Key('banner'), heightFactor: 1, child: ads.buildBanner()))
+          ? SafeArea(
+              top: false,
+              child: Center(key: const Key('banner'), heightFactor: 1, child: ads.buildBanner()),
+            )
           : const SizedBox.shrink(),
     );
   }

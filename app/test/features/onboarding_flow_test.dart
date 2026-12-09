@@ -29,8 +29,12 @@ void main() {
     await selectClio(tester);
     expect(find.text('Renault Clio 5 · 1.5 dCi 100 hp'), findsOneWidget);
     expect(find.byKey(const Key('category-motor-bakim')), findsOneWidget);
-    expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> &&
-        (w.key! as ValueKey<String>).value.startsWith('category-')), findsNWidgets(7));
+    expect(
+      find.byWidgetPredicate(
+        (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('category-'),
+      ),
+      findsNWidgets(7),
+    );
   });
 
   testWidgets('nesil listesinde yıl aralığı görünür', (tester) async {
@@ -64,7 +68,9 @@ void main() {
     expect(find.text('Renault Clio 5 · 1.5 dCi 100 hp'), findsOneWidget);
   });
 
-  testWidgets('çevrimdışı ve önbellek yokken "Tekrar dene" çıkar; bağlantı gelince liste yüklenir', (tester) async {
+  testWidgets('çevrimdışı ve önbellek yokken "Tekrar dene" çıkar; bağlantı gelince liste yüklenir', (
+    tester,
+  ) async {
     final api = clioApi()..offline = true;
     await pumpApp(tester, api: api, prefs: {'disclaimer_v1': true});
     expect(find.text('İnternet bağlantısı gerekiyor'), findsOneWidget);

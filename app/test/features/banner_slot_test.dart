@@ -7,10 +7,12 @@ import 'package:projectalpha/features/ads/banner_slot.dart';
 import '../support/app_harness.dart';
 import '../support/fakes.dart';
 
-Future<void> pumpSlot(WidgetTester tester, FakeAdsService ads) => tester.pumpWidget(ProviderScope(
-      overrides: [adsServiceProvider.overrideWithValue(ads)],
-      child: const MaterialApp(home: Scaffold(body: BannerSlot())),
-    ));
+Future<void> pumpSlot(WidgetTester tester, FakeAdsService ads) => tester.pumpWidget(
+  ProviderScope(
+    overrides: [adsServiceProvider.overrideWithValue(ads)],
+    child: const MaterialApp(home: Scaffold(body: BannerSlot())),
+  ),
+);
 
 void main() {
   testWidgets('onay yoksa banner çizilmez', (tester) async {

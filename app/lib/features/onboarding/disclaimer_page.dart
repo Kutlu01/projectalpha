@@ -18,27 +18,29 @@ class DisclaimerPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Başlamadan önce')),
       body: SafeArea(
-        child: Column(children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                for (final item in disclaimerItems)
-                  ListTile(leading: const Icon(Icons.info_outline), title: Text(item)),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () => ref.read(disclaimerAcceptedProvider.notifier).accept(),
-                child: const Text('Okudum, kabul ediyorum'),
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  for (final item in disclaimerItems)
+                    ListTile(leading: const Icon(Icons.info_outline), title: Text(item)),
+                ],
               ),
             ),
-          ),
-        ]),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => ref.read(agreementAcceptedProvider.notifier).accept(),
+                  child: const Text('Okudum, kabul ediyorum'),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
