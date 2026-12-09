@@ -69,7 +69,7 @@ class _VehicleSelectPageState extends ConsumerState<VehicleSelectPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Aracınızı seçin'),
+          title: const Text('Araç ekle'),
           leading: _depth > 0 ? BackButton(onPressed: _up) : null,
         ),
         body: catalog.when(

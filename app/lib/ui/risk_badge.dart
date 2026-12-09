@@ -27,11 +27,12 @@ class RiskBadge extends StatelessWidget {
         boxShadow: [BoxShadow(color: r.color.withValues(alpha: 0.35), blurRadius: 6)],
       ),
     );
-    if (compact)
+    if (compact) {
       return Semantics(
         label: r.label,
         child: ExcludeSemantics(child: dot),
       );
+    }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(

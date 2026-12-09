@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projectalpha/app.dart';
 import 'package:projectalpha/data/content_repository.dart';
@@ -15,6 +18,33 @@ FakeContentApi clioApi() => FakeContentApi(
   bundles: {clioSlug: readFixture('bundle_clio5_15dci.json')},
   catalog: readFixture('catalog.json'),
 );
+
+/// Sözleşmesi onaylı, garajında tek Clio 5 olan kullanıcının ayarları.
+Map<String, Object> readyPrefs({String? plate, int km = 45000, String engine = clioSlug}) => {
+  'agreement_v1': true,
+  'garage_v1': jsonEncode([clioVehicleJson(id: 'v1', plate: plate, km: km, engine: engine)]),
+  'garage_active_v1': 'v1',
+};
+
+Map<String, Object?> clioVehicleJson({
+  required String id,
+  String? plate,
+  int km = 45000,
+  String engine = clioSlug,
+  int year = 2021,
+}) => {
+  'id': id,
+  'engine_slug': engine,
+  'brand': 'Renault',
+  'model': 'Clio',
+  'generation': 'Clio 5',
+  'year': year,
+  'engine_name': '1.5 dCi 100 hp',
+  'body_type': 'hatchback',
+  'km': km,
+  'km_updated_at': '2026-12-01T10:00:00.000',
+  'plate': plate,
+};
 
 /// Uygulamayı sahte içerik API'si ve bellek içi önbellekle açar.
 /// [prefs] verilirse SharedPreferences o değerlerle sıfırlanır; verilmezse önceki durum korunur

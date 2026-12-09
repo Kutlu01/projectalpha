@@ -33,23 +33,28 @@ void main() {
     expect(find.byKey(const Key('banner')), findsOneWidget);
   });
 
-  testWidgets('feragatname ve araç seçiminde reklam alanı yok, ana sayfada var', (tester) async {
+  testWidgets('karşılama, sözleşme ve araç eklemede reklam alanı yok; araç ana ekranında var', (
+    tester,
+  ) async {
     final ads = FakeAdsService(canShowAds: true);
     await pumpApp(tester, api: clioApi(), prefs: {}, ads: ads);
+    expect(find.text('Başla'), findsOneWidget);
     expect(find.byType(BannerSlot), findsNothing);
-    await tester.tap(find.text('Okudum, kabul ediyorum'));
+    await tester.tap(find.text('Başla'));
     await tester.pumpAndSettle();
     expect(find.byType(BannerSlot), findsNothing);
-    for (final label in ['Renault', 'Clio', 'Clio 5', '1.5 dCi 100 hp']) {
-      await tester.tap(find.text(label));
-      await tester.pumpAndSettle();
-    }
+    await tester.pumpWidget(const SizedBox());
+    await pumpApp(tester, api: clioApi(), prefs: {'agreement_v1': true}, ads: ads);
+    expect(find.text('Araç ekle'), findsOneWidget);
+    expect(find.byType(BannerSlot), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs(), ads: ads);
     expect(find.byKey(const Key('banner')), findsOneWidget);
   });
 
   testWidgets('gerekliyse "Reklam tercihleri" menüden açılır', (tester) async {
     final ads = FakeAdsService(privacyOptionsRequired: true);
-    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true, 'engine_slug': clioSlug}, ads: ads);
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs(), ads: ads);
     await tester.tap(find.byTooltip('Diğer'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reklam tercihleri'));
@@ -58,7 +63,7 @@ void main() {
   });
 
   testWidgets('gerekli değilse "Reklam tercihleri" menüde yok', (tester) async {
-    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true, 'engine_slug': clioSlug});
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs());
     expect(find.byTooltip('Diğer'), findsNothing);
   });
 }

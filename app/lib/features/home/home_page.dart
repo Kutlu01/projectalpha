@@ -40,7 +40,7 @@ class HomePage extends ConsumerWidget {
           IconButton(
             tooltip: 'Aracı değiştir',
             icon: const Icon(Icons.swap_horiz),
-            onPressed: () => context.push('/vehicle'),
+            onPressed: () => context.push('/vehicle/add'),
           ),
           ListenableBuilder(
             listenable: ads,

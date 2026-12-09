@@ -4,15 +4,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/providers.dart';
 import 'features/home/home_page.dart';
-import 'features/onboarding/disclaimer_page.dart';
+import 'features/onboarding/agreement_page.dart';
+import 'features/onboarding/welcome_page.dart';
 import 'features/vehicle_select/vehicle_select_page.dart';
 import 'ui/theme.dart';
 
-/// Yönlendirme kuralları: feragatname onaylanmadıysa /disclaimer, motor seçilmediyse /vehicle.
+const _onboarding = {'/welcome', '/agreement'};
+
+/// Yönlendirme: ayarlar yüklenirken /splash; sözleşme onaylanmadıysa yalnızca karşılama ve sözleşme;
+/// garaj boşsa araç ekleme; aksi halde istenen rota (karşılama/sözleşme/splash → ana ekran).
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(agreementAcceptedProvider, (_, _) => refresh.value++);
-  ref.listen(garageProvider, (_, _) => refresh.value++);
+  ref.listen(
+    garageProvider.select((g) => (g.isLoading, g.value?.vehicles.isEmpty)),
+    (_, _) => refresh.value++,
+  );
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -20,12 +27,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     redirect: (context, state) {
       final accepted = ref.read(agreementAcceptedProvider);
-      final engine = ref.read(garageProvider);
+      final garage = ref.read(garageProvider);
       final loc = state.matchedLocation;
-      if (accepted.isLoading || engine.isLoading) return loc == '/splash' ? null : '/splash';
-      if (accepted.value != true) return loc == '/disclaimer' ? null : '/disclaimer';
-      if (engine.value?.active == null) return loc == '/vehicle' ? null : '/vehicle';
-      if (loc == '/splash' || loc == '/disclaimer') return '/';
+      if (accepted.isLoading || garage.isLoading) return loc == '/splash' ? null : '/splash';
+      if (accepted.value != true) return _onboarding.contains(loc) ? null : '/welcome';
+      if (garage.value?.active == null) return loc == '/vehicle/add' ? null : '/vehicle/add';
+      if (loc == '/splash' || _onboarding.contains(loc)) return '/';
       return null;
     },
     routes: [
@@ -33,8 +40,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/splash',
         builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator())),
       ),
-      GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerPage()),
-      GoRoute(path: '/vehicle', builder: (_, _) => const VehicleSelectPage()),
+      GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
+      GoRoute(path: '/agreement', builder: (_, _) => const AgreementPage()),
+      GoRoute(path: '/vehicle/add', builder: (_, _) => const VehicleSelectPage()),
       GoRoute(path: '/', builder: (_, _) => const HomePage()),
     ],
   );

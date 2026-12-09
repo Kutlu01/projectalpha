@@ -2,93 +2,79 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/app_harness.dart';
-import '../support/fakes.dart';
 
-Future<void> selectClio(WidgetTester tester) async {
-  for (final label in ['Renault', 'Clio', 'Clio 5', '1.5 dCi 100 hp']) {
-    await tester.tap(find.text(label));
-    await tester.pumpAndSettle();
+FilledButton confirmButton(WidgetTester t) =>
+    t.widget<FilledButton>(find.widgetWithText(FilledButton, 'Tümünü onaylıyorum'));
+
+Future<void> openAgreement(WidgetTester tester) async {
+  await pumpApp(tester, api: clioApi(), prefs: {});
+  await tester.tap(find.text('Başla'));
+  await tester.pumpAndSettle();
+}
+
+Future<void> checkAll(WidgetTester tester, {int count = 5}) async {
+  final boxes = find.byType(CheckboxListTile);
+  for (var i = 0; i < count; i++) {
+    await tester.ensureVisible(boxes.at(i));
+    await tester.tap(boxes.at(i));
+    await tester.pump();
   }
 }
 
 void main() {
-  testWidgets('ilk açılışta feragatname görünür; kabul edince araç seçimine geçer', (tester) async {
+  testWidgets('ilk açılışta karşılama → Başla → sözleşme', (tester) async {
     await pumpApp(tester, api: clioApi(), prefs: {});
-    expect(find.text('Başlamadan önce'), findsOneWidget);
-    await tester.tap(find.text('Okudum, kabul ediyorum'));
+    expect(find.text('Aracını tanı, bakımını kendin yap'), findsOneWidget);
+    await tester.tap(find.text('Başla'));
     await tester.pumpAndSettle();
-    expect(find.text('Aracınızı seçin'), findsOneWidget);
-    expect(find.text('Renault'), findsOneWidget);
+    expect(find.text('Kullanıcı sözleşmesi'), findsOneWidget);
+    expect(find.byType(CheckboxListTile), findsNWidgets(5));
   });
 
-  testWidgets('Clio 1.5 dCi seçilince ana sayfada başlık ve 7 kategori görünür', (tester) async {
-    tester.view.physicalSize = const Size(800, 2400); // 7 kartın hepsi ekrana sığsın
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true});
-    await selectClio(tester);
-    expect(find.text('Renault Clio 5 · 1.5 dCi 100 hp'), findsOneWidget);
-    expect(find.byKey(const Key('category-motor-bakim')), findsOneWidget);
-    expect(
-      find.byWidgetPredicate(
-        (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('category-'),
-      ),
-      findsNWidgets(7),
-    );
+  testWidgets('madde işaretlenmeden onay pasif; 4/5 pasif; 5/5 aktif', (tester) async {
+    await openAgreement(tester);
+    expect(confirmButton(tester).onPressed, isNull);
+    await checkAll(tester, count: 4);
+    expect(confirmButton(tester).onPressed, isNull);
+    final last = find.byType(CheckboxListTile).at(4);
+    await tester.ensureVisible(last);
+    await tester.tap(last);
+    await tester.pump();
+    expect(confirmButton(tester).onPressed, isNotNull);
+    // Bir işaret kaldırılınca tekrar pasif.
+    await tester.tap(last);
+    await tester.pump();
+    expect(confirmButton(tester).onPressed, isNull);
   });
 
-  testWidgets('nesil listesinde yıl aralığı görünür', (tester) async {
-    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true});
-    await tester.tap(find.text('Renault'));
+  testWidgets('onay sonrası araç ekleme ekranı açılır', (tester) async {
+    await openAgreement(tester);
+    await checkAll(tester);
+    await tester.tap(find.text('Tümünü onaylıyorum'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Clio'));
-    await tester.pumpAndSettle();
-    expect(find.text('2019–'), findsOneWidget);
+    expect(find.text('Araç ekle'), findsOneWidget);
   });
 
-  testWidgets('geri tuşu araç seçiminde bir üst seviyeye döner', (tester) async {
-    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true});
-    await tester.tap(find.text('Renault'));
-    await tester.pumpAndSettle();
-    expect(find.text('Clio'), findsOneWidget);
+  testWidgets('sözleşmeden geri dönüp uygulama yeniden açılınca yine karşılama görünür', (tester) async {
+    await openAgreement(tester);
+    await checkAll(tester);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Renault'), findsOneWidget);
-    expect(find.text('Clio'), findsNothing);
-  });
-
-  testWidgets('yeniden açılınca doğrudan ana sayfa açılır', (tester) async {
-    final api = clioApi();
-    final store = MemoryContentStore();
-    await pumpApp(tester, api: api, store: store, prefs: {'disclaimer_v1': true});
-    await selectClio(tester);
-    api.offline = true; // ikinci açılışta internet yok: önbellekten açılmalı
+    expect(find.text('Başla'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
-    await pumpApp(tester, api: api, store: store);
-    expect(find.text('Renault Clio 5 · 1.5 dCi 100 hp'), findsOneWidget);
+    await pumpApp(tester, api: clioApi());
+    expect(find.text('Başla'), findsOneWidget);
   });
 
-  testWidgets('çevrimdışı ve önbellek yokken "Tekrar dene" çıkar; bağlantı gelince liste yüklenir', (
-    tester,
-  ) async {
-    final api = clioApi()..offline = true;
-    await pumpApp(tester, api: api, prefs: {'disclaimer_v1': true});
-    expect(find.text('İnternet bağlantısı gerekiyor'), findsOneWidget);
-    api.offline = false;
-    await tester.tap(find.text('Tekrar dene'));
-    await tester.pumpAndSettle();
-    expect(find.text('Renault'), findsOneWidget);
+  testWidgets('onaylı ve garajı dolu kullanıcı doğrudan araç ana ekranına gelir', (tester) async {
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs());
+    expect(find.text('Başla'), findsNothing);
+    expect(find.text('Araç ekle'), findsNothing);
+    expect(find.textContaining('Renault Clio 5 · 1.5 dCi 100 hp'), findsWidgets);
   });
 
-  testWidgets('seçili motor artık yoksa araç seçimine dönülür', (tester) async {
-    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true, 'engine_slug': 'kaldirilmis-motor'});
-    expect(find.text('Aracınızı seçin'), findsOneWidget);
-  });
-
-  testWidgets('"Aracı değiştir" araç seçimini açar', (tester) async {
-    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true, 'engine_slug': clioSlug});
-    await tester.tap(find.byTooltip('Aracı değiştir'));
-    await tester.pumpAndSettle();
-    expect(find.text('Aracınızı seçin'), findsOneWidget);
+  testWidgets('onaylı ama garajı boş kullanıcı araç eklemeye gider', (tester) async {
+    await pumpApp(tester, api: clioApi(), prefs: {'agreement_v1': true});
+    expect(find.text('Araç ekle'), findsOneWidget);
   });
 }
