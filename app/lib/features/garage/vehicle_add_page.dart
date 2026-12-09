@@ -11,6 +11,7 @@ import '../../data/garage.dart';
 import '../../data/providers.dart';
 import '../../ui/vehicle_silhouette.dart';
 import '../common/retry_view.dart';
+import '../common/save_error.dart';
 
 /// Araç ekleme: Marka → Model → Yıl → Motor → Kilometre → Plaka (isteğe bağlı).
 /// Bir üst seçim değişince alttaki seçimler sıfırlanır.
@@ -54,23 +55,31 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
     final e = _engine!;
     setState(() => _saving = true);
     final now = DateTime.now();
-    await ref
-        .read(garageProvider.notifier)
-        .add(
-          VehicleProfile(
-            id: now.microsecondsSinceEpoch.toString(),
-            engineSlug: e.slug,
-            brand: _brand!.name,
-            model: _model!.name,
-            generation: y.generation.name,
-            year: y.year,
-            engineName: e.displayName,
-            bodyType: y.generation.bodyTypes.firstOrNull ?? 'hatchback',
-            km: _kmValue!,
-            kmUpdatedAt: now,
-            plate: _plateEmpty ? null : _plateValue,
-          ),
-        );
+    try {
+      await ref
+          .read(garageProvider.notifier)
+          .add(
+            VehicleProfile(
+              id: now.microsecondsSinceEpoch.toString(),
+              engineSlug: e.slug,
+              brand: _brand!.name,
+              model: _model!.name,
+              generation: y.generation.name,
+              year: y.year,
+              engineName: e.displayName,
+              bodyType: y.generation.bodyTypes.firstOrNull ?? 'hatchback',
+              km: _kmValue!,
+              kmUpdatedAt: now,
+              plate: _plateEmpty ? null : _plateValue,
+            ),
+          );
+    } on Object {
+      // Kayıt yazılamadı: tuş yeniden etkinleşir, kullanıcı tekrar deneyebilir.
+      if (!mounted) return;
+      setState(() => _saving = false);
+      showSaveError(context);
+      return;
+    }
     if (mounted) context.go('/');
   }
 

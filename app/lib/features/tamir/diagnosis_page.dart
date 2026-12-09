@@ -145,9 +145,11 @@ class _FlowState extends State<_Flow> {
             children: [
               Icon(Icons.engineering_outlined, color: Colors.white, size: 28),
               SizedBox(width: 12),
-              Text(
-                'Ustaya gidin',
-                style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+              Expanded(
+                child: Text(
+                  'Ustaya gidin',
+                  style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+                ),
               ),
             ],
           ),

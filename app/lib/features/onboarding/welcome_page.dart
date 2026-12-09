@@ -66,25 +66,44 @@ class _WelcomePageState extends State<WelcomePage> with SingleTickerProviderStat
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Spacer(),
-                _enter(0, const VehicleSilhouette(bodyType: 'hatchback', height: 120)),
-                const SizedBox(height: 40),
-                _enter(
-                  1,
-                  Text(
-                    'Aracını tanı, bakımını kendin yap',
-                    style: text.headlineMedium?.copyWith(fontWeight: FontWeight.w800, height: 1.15),
+                // İçerik kaydırılabilir, "Başla" altta sabit: büyük yazı boyutunda da tuş ekranda kalır.
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _enter(0, const VehicleSilhouette(bodyType: 'hatchback', height: 120)),
+                            const SizedBox(height: 40),
+                            _enter(
+                              1,
+                              Text(
+                                'Aracını tanı, bakımını kendin yap',
+                                style: text.headlineMedium?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.15,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            _enter(
+                              2,
+                              Text(
+                                'Basit bakım ve arıza rehberi. Riskli işler için ne zaman ustaya gitmen gerektiğini de söyler.',
+                                style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant, height: 1.5),
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 12),
-                _enter(
-                  2,
-                  Text(
-                    'Basit bakım ve arıza rehberi. Riskli işler için ne zaman ustaya gitmen gerektiğini de söyler.',
-                    style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant, height: 1.5),
-                  ),
-                ),
-                const Spacer(flex: 2),
+                const SizedBox(height: 16),
                 _enter(
                   3,
                   FilledButton(onPressed: () => context.push('/agreement'), child: const Text('Başla')),

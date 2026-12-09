@@ -4,8 +4,9 @@ final _plate = RegExp(r'^(0[1-9]|[1-7][0-9]|8[01])([A-Z]{1,3})(\d{2,4})$');
 
 /// Geçerliyse `'34 AG 4560'` biçimini, değilse (boş dahil) `null` döner.
 String? normalizePlate(String input) {
-  // Dart'ın toUpperCase'i 'i' → 'I' yapar; 'İ' gibi Türkçe harfler A–Z dışında kalır ve reddedilir.
-  final compact = input.replaceAll(RegExp(r'\s+'), '').toUpperCase();
+  // Türkçe klavye büyük harf kipinde i tuşu 'İ' yazar; plakada İ yoktur, kullanıcı I demek ister.
+  // Diğer Türkçe harfler (Ç Ğ Ö Ş Ü) A–Z dışında kalır ve reddedilir.
+  final compact = input.replaceAll(RegExp(r'\s+'), '').replaceAll('İ', 'I').toUpperCase();
   final m = _plate.firstMatch(compact);
   if (m == null) return null;
   final letters = m.group(2)!;

@@ -56,46 +56,45 @@ class Garage extends AsyncNotifier<GarageState> {
   @override
   Future<GarageState> build() => ref.watch(garageStoreProvider).load();
 
-  Future<void> _set(GarageState next) async {
-    await ref.read(garageStoreProvider).save(next);
-    state = AsyncData(next);
-  }
+  Future<void> _pending = Future.value();
 
-  GarageState get _current => state.value ?? const GarageState();
+  /// Değişiklikler sırayla uygulanır: her biri bir öncekinin sonucundan başlar, eş zamanlı
+  /// çağrılar birbirinin güncellemesini kaybettirmez. Kayıt başarısızsa durum değişmez ve hata
+  /// çağırana iletilir.
+  Future<void> _mutate(GarageState Function(GarageState s) change) {
+    final run = _pending.then((_) async {
+      final next = change(state.value ?? const GarageState());
+      await ref.read(garageStoreProvider).save(next);
+      state = AsyncData(next);
+    });
+    _pending = run.then((_) {}, onError: (_) {});
+    return run;
+  }
 
   /// Aracı ekler ve aktif yapar.
-  Future<void> add(VehicleProfile v) async {
-    final s = _current;
-    await _set(GarageState(vehicles: [...s.vehicles.where((e) => e.id != v.id), v], activeId: v.id));
-  }
+  Future<void> add(VehicleProfile v) =>
+      _mutate((s) => GarageState(vehicles: [...s.vehicles.where((e) => e.id != v.id), v], activeId: v.id));
 
   /// Aracı siler; aktif araç silinirse ilk kalan araç aktif olur.
-  Future<void> remove(String id) async {
-    final s = _current;
+  Future<void> remove(String id) => _mutate((s) {
     final rest = s.vehicles.where((e) => e.id != id).toList(growable: false);
     final activeId = s.activeId == id || !rest.any((e) => e.id == s.activeId)
         ? (rest.isEmpty ? null : rest.first.id)
         : s.activeId;
-    await _set(GarageState(vehicles: rest, activeId: activeId));
-  }
+    return GarageState(vehicles: rest, activeId: activeId);
+  });
 
-  Future<void> setActive(String id) async {
-    final s = _current;
-    if (!s.vehicles.any((e) => e.id == id)) return;
-    await _set(GarageState(vehicles: s.vehicles, activeId: id));
-  }
+  Future<void> setActive(String id) =>
+      _mutate((s) => s.vehicles.any((e) => e.id == id) ? GarageState(vehicles: s.vehicles, activeId: id) : s);
 
-  Future<void> updateKm(String id, int km) async {
-    final s = _current;
-    await _set(
-      GarageState(
-        vehicles: [
-          for (final v in s.vehicles) v.id == id ? v.copyWith(km: km, kmUpdatedAt: DateTime.now()) : v,
-        ],
-        activeId: s.activeId,
-      ),
-    );
-  }
+  Future<void> updateKm(String id, int km) => _mutate(
+    (s) => GarageState(
+      vehicles: [
+        for (final v in s.vehicles) v.id == id ? v.copyWith(km: km, kmUpdatedAt: DateTime.now()) : v,
+      ],
+      activeId: s.activeId,
+    ),
+  );
 }
 
 /// Aktif araç; garaj yüklenmediyse ya da boşsa `null`.

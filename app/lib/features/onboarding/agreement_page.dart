@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/providers.dart';
+import '../common/save_error.dart';
 
 const agreementItems = [
   'Bu uygulamadaki rehberler genel bilgi amaçlıdır. Aracınızın kullanım kılavuzu ve yetkili servisin önerileri her zaman önceliklidir.',
@@ -23,6 +24,14 @@ class _AgreementPageState extends ConsumerState<AgreementPage> {
   final _checked = List.filled(agreementItems.length, false);
 
   bool get _all => _checked.every((c) => c);
+
+  Future<void> _accept() async {
+    try {
+      await ref.read(agreementAcceptedProvider.notifier).accept();
+    } on Object {
+      if (mounted) showSaveError(context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +78,7 @@ class _AgreementPageState extends ConsumerState<AgreementPage> {
               padding: const EdgeInsets.all(16),
               child: FilledButton(
                 // Onay kaydedilince yönlendirici araç ekleme ekranına götürür.
-                onPressed: _all ? () => ref.read(agreementAcceptedProvider.notifier).accept() : null,
+                onPressed: _all ? _accept : null,
                 child: const Text('Tümünü onaylıyorum'),
               ),
             ),
