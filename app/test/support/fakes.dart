@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:projectalpha/data/content_api.dart';
+import 'package:projectalpha/data/content_store.dart';
 import 'dart:io';
 
 /// test/fixtures altındaki JSON dosyasını okur (scripts/export_fixtures.sh üretir).
@@ -42,4 +43,17 @@ class FakeContentApi implements ContentApi {
     final b = bundles[engineSlug];
     return b == null ? null : {...b, 'release': release};
   }
+}
+
+/// Dosya sistemi kullanmayan önbellek (widget testlerinde gerçek dosya G/Ç'si sahte zamanlayıcıyla çalışmaz).
+class MemoryContentStore extends ContentStore {
+  MemoryContentStore() : super(Directory('/bellek'));
+
+  final Map<String, Map<String, dynamic>> data = {};
+
+  @override
+  Future<Map<String, dynamic>?> read(String key) async => data[key];
+
+  @override
+  Future<void> write(String key, Map<String, dynamic> json) async => data[key] = json;
 }

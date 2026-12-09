@@ -32,7 +32,7 @@ class SupabaseContentApi implements ContentApi {
 class UnconfiguredContentApi implements ContentApi {
   const UnconfiguredContentApi();
 
-  Never _fail() => throw StateError('SUPABASE_URL / SUPABASE_ANON_KEY tanımlı değil');
+  Never _fail() => throw StateError('SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY tanımlı değil');
 
   @override
   Future<int> fetchRelease() async => _fail();

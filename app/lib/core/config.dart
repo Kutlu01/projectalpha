@@ -1,10 +1,10 @@
 /// Derleme zamanında `--dart-define` ile verilen ayarlar. Gizli bilgi içermez:
-/// Supabase publishable (anon) anahtarı istemciye açık bir anahtardır.
+/// Supabase publishable (sb_publishable_…) anahtarı istemciye açık bir anahtardır.
 class AppConfig {
   const AppConfig._();
 
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  static const supabasePublishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
-  static bool get hasBackend => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
+  static bool get hasBackend => supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
 }
