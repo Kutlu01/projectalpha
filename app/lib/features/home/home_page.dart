@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/models/vehicle_bundle.dart';
 import '../../data/content_repository.dart';
 import '../../data/providers.dart';
+import '../ads/ads_service.dart';
+import '../ads/banner_slot.dart';
 import '../common/retry_view.dart';
 
 const _categoryIcons = <String, IconData>{
@@ -29,6 +31,7 @@ class HomePage extends ConsumerWidget {
       }
     });
     final bundle = ref.watch(bundleProvider);
+    final ads = ref.watch(adsServiceProvider);
     return Scaffold(
       appBar: AppBar(
         title: Text(bundle.value?.vehicle.title ?? ''),
@@ -38,8 +41,20 @@ class HomePage extends ConsumerWidget {
             icon: const Icon(Icons.swap_horiz),
             onPressed: () => context.push('/vehicle'),
           ),
+          ListenableBuilder(
+            listenable: ads,
+            builder: (context, _) => ads.privacyOptionsRequired
+                ? PopupMenuButton<void>(
+                    tooltip: 'Diğer',
+                    itemBuilder: (_) => [
+                      PopupMenuItem(onTap: ads.showPrivacyOptions, child: const Text('Reklam tercihleri')),
+                    ],
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
+      bottomNavigationBar: const BannerSlot(),
       body: bundle.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => RetryView(onRetry: () => ref.invalidate(bundleProvider)),

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:projectalpha/data/content_api.dart';
 import 'package:projectalpha/data/content_store.dart';
+import 'package:projectalpha/features/ads/ads_service.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:io';
 
 /// test/fixtures altındaki JSON dosyasını okur (scripts/export_fixtures.sh üretir).
@@ -56,4 +58,32 @@ class MemoryContentStore extends ContentStore {
 
   @override
   Future<void> write(String key, Map<String, dynamic> json) async => data[key] = json;
+}
+
+/// Platform kanalı kullanmayan reklam servisi.
+class FakeAdsService extends AdsService {
+  FakeAdsService({bool canShowAds = false, this.privacyOptionsRequired = false}) : _can = canShowAds;
+
+  bool _can;
+  int privacyOptionsShown = 0;
+
+  @override
+  final bool privacyOptionsRequired;
+
+  @override
+  bool get canShowAds => _can;
+
+  set canShowAds(bool v) {
+    _can = v;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  Future<void> showPrivacyOptions() async => privacyOptionsShown++;
+
+  @override
+  Widget buildBanner() => const SizedBox(height: 50, child: Text('test-banner'));
 }

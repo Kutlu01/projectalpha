@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:projectalpha/app.dart';
 import 'package:projectalpha/data/content_repository.dart';
 import 'package:projectalpha/data/providers.dart';
+import 'package:projectalpha/features/ads/ads_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
@@ -24,6 +25,7 @@ Future<void> pumpApp(
   MemoryContentStore? store,
   Map<String, Object>? prefs,
   List<Override> extra = const [],
+  FakeAdsService? ads,
 }) async {
   if (prefs != null) SharedPreferences.setMockInitialValues(prefs);
   final s = store ?? MemoryContentStore();
@@ -32,6 +34,7 @@ Future<void> pumpApp(
     overrides: [
       contentApiProvider.overrideWithValue(api),
       contentRepositoryProvider.overrideWith((ref) async => ContentRepository(api, s)),
+      adsServiceProvider.overrideWithValue(ads ?? FakeAdsService()),
       ...extra,
     ],
     child: const ProjectAlphaApp(),

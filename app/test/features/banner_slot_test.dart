@@ -1,0 +1,62 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:projectalpha/features/ads/ads_service.dart';
+import 'package:projectalpha/features/ads/banner_slot.dart';
+
+import '../support/app_harness.dart';
+import '../support/fakes.dart';
+
+Future<void> pumpSlot(WidgetTester tester, FakeAdsService ads) => tester.pumpWidget(ProviderScope(
+      overrides: [adsServiceProvider.overrideWithValue(ads)],
+      child: const MaterialApp(home: Scaffold(body: BannerSlot())),
+    ));
+
+void main() {
+  testWidgets('onay yoksa banner çizilmez', (tester) async {
+    await pumpSlot(tester, FakeAdsService(canShowAds: false));
+    expect(find.byKey(const Key('banner')), findsNothing);
+  });
+
+  testWidgets('reklam izni varsa banner çizilir', (tester) async {
+    await pumpSlot(tester, FakeAdsService(canShowAds: true));
+    expect(find.byKey(const Key('banner')), findsOneWidget);
+  });
+
+  testWidgets('onay sonradan gelince banner belirir', (tester) async {
+    final ads = FakeAdsService(canShowAds: false);
+    await pumpSlot(tester, ads);
+    ads.canShowAds = true;
+    await tester.pump();
+    expect(find.byKey(const Key('banner')), findsOneWidget);
+  });
+
+  testWidgets('feragatname ve araç seçiminde reklam alanı yok, ana sayfada var', (tester) async {
+    final ads = FakeAdsService(canShowAds: true);
+    await pumpApp(tester, api: clioApi(), prefs: {}, ads: ads);
+    expect(find.byType(BannerSlot), findsNothing);
+    await tester.tap(find.text('Okudum, kabul ediyorum'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BannerSlot), findsNothing);
+    for (final label in ['Renault', 'Clio', 'Clio 5', '1.5 dCi 100 hp']) {
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byKey(const Key('banner')), findsOneWidget);
+  });
+
+  testWidgets('gerekliyse "Reklam tercihleri" menüden açılır', (tester) async {
+    final ads = FakeAdsService(privacyOptionsRequired: true);
+    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true, 'engine_slug': clioSlug}, ads: ads);
+    await tester.tap(find.byTooltip('Diğer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reklam tercihleri'));
+    await tester.pumpAndSettle();
+    expect(ads.privacyOptionsShown, 1);
+  });
+
+  testWidgets('gerekli değilse "Reklam tercihleri" menüde yok', (tester) async {
+    await pumpApp(tester, api: clioApi(), prefs: {'disclaimer_v1': true, 'engine_slug': clioSlug});
+    expect(find.byTooltip('Diğer'), findsNothing);
+  });
+}
