@@ -19,8 +19,9 @@ Uygulama herhangi bir araç üreticisiyle bağlantılı değildir.
 
 Uygulama ücretsizdir ve Google AdMob reklamları gösterir. Google, reklam sunmak ve ölçmek için
 cihazınızın **reklam kimliğini** ve genel cihaz bilgilerini kullanabilir. Uygulama ilk açılışta,
-yasal olarak gerekli olduğu bölgelerde, Google'ın onay formunu gösterir. Tercihinizi daha sonra
-uygulama ayarlarından değiştirebilirsiniz.
+yasal olarak gerekli olduğu bölgelerde (örneğin Avrupa Ekonomik Alanı), Google'ın onay formunu gösterir.
+Bu bölgelerde tercihinizi daha sonra ana sayfanın sağ üstündeki menüden **Reklam tercihleri** ile
+değiştirebilirsiniz.
 
 Ayrıntılar: https://policies.google.com/technologies/ads
 

@@ -7,4 +7,10 @@ class AppConfig {
   static const supabasePublishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
   static bool get hasBackend => supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
+
+  /// Release derlemesi backend ayarı olmadan yapılmışsa kullanıcıya gösterilecek hata; aksi halde `null`.
+  static String? configProblem({required bool isRelease, required bool hasBackend}) =>
+      isRelease && !hasBackend
+          ? 'Bu sürüm hatalı derlenmiş (içerik sunucusu ayarı eksik). Lütfen uygulamayı güncelleyin.'
+          : null;
 }

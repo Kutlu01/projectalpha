@@ -1,17 +1,28 @@
-# projectalpha
+# ProjectAlpha — Flutter uygulaması
 
-A new Flutter project.
+Kurulum için: `../docs/KURULUM.md`. Tasarım ve plan: `../docs/superpowers/`.
 
-## Getting Started
+## Test
 
-This project is a starting point for a Flutter application.
+```bash
+flutter test
+```
 
-A few resources to get you started if this is your first Flutter project:
+Test verisi (`test/fixtures/*.json`) veritabanından üretilir: depo kökünde `bash scripts/test_db.sh && bash scripts/export_fixtures.sh`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Çalıştırma / derleme
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+İçerik sunucusu ayarları `--dart-define` ile verilir. Publishable anahtar istemciye açık bir anahtardır,
+ama `service_role` / `sb_secret_` anahtarları **asla** buraya konmaz.
+
+```bash
+flutter run --dart-define=SUPABASE_URL=https://piagwjkicetmveipjvhx.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+Google Play için (önce `android/key.properties.example` dosyasına bakın):
+
+```bash
+flutter build appbundle --release --dart-define=SUPABASE_URL=https://piagwjkicetmveipjvhx.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+Bu ayarlar olmadan derlenen release sürümü açılışta "hatalı derlenmiş" uyarısı gösterir.

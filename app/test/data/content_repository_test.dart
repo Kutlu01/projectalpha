@@ -75,4 +75,40 @@ void main() {
     api.offline = true;
     await expectLater(repo.loadBundle(slug), throwsA(isA<OfflineNoCacheException>()));
   });
+
+  test('yeni yayın bozuk biçimde gelirse geçerli önbellek döner', () async {
+    await repo.loadBundle(slug);
+    api.release = 2;
+    api.bundles[slug] = {'beklenmeyen': true};
+    final b = await repo.loadBundle(slug);
+    expect(b.release, 1);
+  });
+
+  test('önbelleğe yazma başarısız olsa da indirilen içerik döner', () async {
+    final r = ContentRepository(api, FailingWriteStore(dir));
+    final b = await r.loadBundle(slug);
+    expect(b.guides.length, 1);
+  });
+
+  test('sürüm sorgusu asılı kalırsa zaman aşımında önbellek döner', () async {
+    final r = ContentRepository(api, store, releaseTimeout: const Duration(milliseconds: 50));
+    await r.loadBundle(slug);
+    api.hang = true;
+    final b = await r.loadBundle(slug).timeout(const Duration(seconds: 2));
+    expect(b.vehicle.familyCode, 'K9K');
+  });
+
+  test('sürüm sorgusu asılı kalır ve önbellek yoksa OfflineNoCacheException', () async {
+    final r = ContentRepository(api, store, releaseTimeout: const Duration(milliseconds: 50));
+    api.hang = true;
+    await expectLater(r.loadBundle(slug).timeout(const Duration(seconds: 2)), throwsA(isA<OfflineNoCacheException>()));
+  });
+}
+
+class FailingWriteStore extends ContentStore {
+  FailingWriteStore(super.root);
+
+  @override
+  Future<void> write(String key, Map<String, dynamic> json) async =>
+      throw const FileSystemException('disk dolu (test)');
 }

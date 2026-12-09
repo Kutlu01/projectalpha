@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:projectalpha/data/content_api.dart';
 import 'package:projectalpha/data/content_store.dart';
@@ -21,6 +22,9 @@ class FakeContentApi implements ContentApi {
   int bundleCalls = 0;
   int catalogCalls = 0;
 
+  /// true ise sürüm sorgusu hiç yanıt vermez (asılı kalan bağlantı).
+  bool hang = false;
+
   void _check() {
     if (offline) throw const SocketException('çevrimdışı (test)');
   }
@@ -28,6 +32,7 @@ class FakeContentApi implements ContentApi {
   @override
   Future<int> fetchRelease() async {
     _check();
+    if (hang) return Completer<int>().future;
     return release;
   }
 

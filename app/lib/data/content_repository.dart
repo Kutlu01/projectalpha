@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show debugPrint;
+
 import '../core/models/catalog.dart';
 import '../core/models/vehicle_bundle.dart';
 import 'content_api.dart';
@@ -21,10 +23,19 @@ class EngineNotFoundException implements Exception {
 /// Önbellek öncelikli içerik deposu. Sunucuya önce yalnızca yayın numarası sorulur;
 /// içerik ancak yeni bir yayın varsa yeniden indirilir.
 class ContentRepository {
-  ContentRepository(this._api, this._store);
+  ContentRepository(
+    this._api,
+    this._store, {
+    this.releaseTimeout = const Duration(seconds: 5),
+    this.downloadTimeout = const Duration(seconds: 30),
+  });
 
   final ContentApi _api;
   final ContentStore _store;
+
+  /// Zayıf bağlantıda (otopark, kafe Wi-Fi'si) asılı kalmamak için: süre dolunca önbellek kullanılır.
+  final Duration releaseTimeout;
+  final Duration downloadTimeout;
 
   Future<Catalog> loadCatalog() =>
       _load('catalog', Catalog.fromJson, (c) => c.release, () => _api.fetchCatalog());
@@ -46,7 +57,7 @@ class ContentRepository {
 
     final int remote;
     try {
-      remote = await _api.fetchRelease();
+      remote = await _api.fetchRelease().timeout(releaseTimeout);
     } catch (_) {
       if (cached != null) return cached;
       throw const OfflineNoCacheException();
@@ -55,15 +66,28 @@ class ContentRepository {
 
     final Map<String, dynamic> json;
     try {
-      json = await download();
+      json = await download().timeout(downloadTimeout);
     } on EngineNotFoundException {
       rethrow;
     } catch (_) {
       if (cached != null) return cached;
       throw const OfflineNoCacheException();
     }
-    final fresh = parse(json);
-    await _store.write(key, json);
+
+    final T fresh;
+    try {
+      fresh = parse(json);
+    } on FormatException catch (e) {
+      // Sunucudaki hatalı bir yayın, elinde geçerli önbellek olan kullanıcıyı kilitlemesin.
+      debugPrint('İçerik biçimi hatalı ($key): $e');
+      if (cached != null) return cached;
+      rethrow;
+    }
+    try {
+      await _store.write(key, json);
+    } catch (e) {
+      debugPrint('Önbelleğe yazılamadı ($key): $e');
+    }
     return fresh;
   }
 
