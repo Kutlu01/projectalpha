@@ -1,0 +1,11 @@
+begin;
+select plan(6);
+set local role anon;
+select is((select count(*)::int from category where section='tamir'), 7, 'tamir: 7 kategori');
+select is((select count(*)::int from category where section='bakim'), 4, 'bakım: 4 kategori');
+select is((select count(*)::int from category where slug in ('motor-bakim','lastik','ustaya-soyle')), 0, 'eski kategoriler yok');
+select is(get_vehicle_bundle('renault-clio-5-15dci-100')->'guides'->0->>'category', 'bakim-yag', 'yağ rehberi bakım-yağda');
+select is(get_vehicle_bundle('renault-clio-5-15dci-100')->'vehicle'->>'body_type', 'hatchback', 'gövde tipi');
+select ok(jsonb_path_exists(get_catalog(), '$.brands[*].models[*].generations[*] ? (@.body_types[0] == "hatchback")'), 'katalogda gövde tipleri');
+select * from finish();
+rollback;

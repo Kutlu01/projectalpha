@@ -56,7 +56,7 @@
       ],
       "summary": "Yağ çubuğuyla motor yağı seviyesini doğru şekilde ölçün.",
       "version": 1,
-      "category": "motor-bakim",
+      "category": "bakim-yag",
       "difficulty": 1,
       "diy_allowed": true,
       "duration_min": 10,
@@ -76,6 +76,7 @@
       "transmission": "manuel"
     },
     "year_to": null,
+    "body_type": "hatchback",
     "year_from": 2019,
     "generation": "Clio 5"
   },
@@ -115,7 +116,7 @@
         }
       ],
       "title": "Yağ uyarı ışığı yandı",
-      "category": "ariza-tespiti",
+      "category": "tamir-ariza-tespiti",
       "handover": [
         {
           "hint": "İlk çalıştırmada mı, motor ısınınca mı, virajda ya da frende mi?",
@@ -134,46 +135,81 @@
   ],
   "categories": [
     {
+      "icon": "engine",
+      "name": "Motor Bakım",
+      "slug": "bakim-motor",
+      "sort": 1,
+      "section": "bakim"
+    },
+    {
       "icon": "oil",
-      "name": "Motor ve Bakım",
-      "slug": "motor-bakim",
-      "sort": 1
+      "name": "Yağ Bakım",
+      "slug": "bakim-yag",
+      "sort": 2,
+      "section": "bakim"
+    },
+    {
+      "icon": "seat",
+      "name": "İç Aksam Bakım",
+      "slug": "bakim-ic-aksam",
+      "sort": 3,
+      "section": "bakim"
+    },
+    {
+      "icon": "car-door",
+      "name": "Dış Aksam Bakım",
+      "slug": "bakim-dis-aksam",
+      "sort": 4,
+      "section": "bakim"
+    },
+    {
+      "icon": "engine",
+      "name": "Motor",
+      "slug": "tamir-motor",
+      "sort": 1,
+      "section": "tamir"
+    },
+    {
+      "icon": "wheel",
+      "name": "Yürüyen",
+      "slug": "tamir-yuruyen",
+      "sort": 2,
+      "section": "tamir"
+    },
+    {
+      "icon": "car-door",
+      "name": "Dış Aksam",
+      "slug": "tamir-dis-aksam",
+      "sort": 3,
+      "section": "tamir"
+    },
+    {
+      "icon": "seat",
+      "name": "İç Aksam",
+      "slug": "tamir-ic-aksam",
+      "sort": 4,
+      "section": "tamir"
+    },
+    {
+      "icon": "spray",
+      "name": "Kozmetik",
+      "slug": "tamir-kozmetik",
+      "sort": 5,
+      "section": "tamir"
     },
     {
       "icon": "warning",
       "name": "Uyarı Işıkları",
-      "slug": "uyari-isiklari",
-      "sort": 2
-    },
-    {
-      "icon": "screen",
-      "name": "Ekran ve Multimedya",
-      "slug": "ekran-multimedya",
-      "sort": 3
-    },
-    {
-      "icon": "tire",
-      "name": "Lastik",
-      "slug": "lastik",
-      "sort": 4
-    },
-    {
-      "icon": "info",
-      "name": "Genel Bilgiler",
-      "slug": "genel-bilgi",
-      "sort": 5
+      "slug": "tamir-uyari-isiklari",
+      "sort": 6,
+      "section": "tamir"
     },
     {
       "icon": "search",
       "name": "Arıza Tespiti",
-      "slug": "ariza-tespiti",
-      "sort": 6
-    },
-    {
-      "icon": "wrench",
-      "name": "Ustaya Söylenecekler",
-      "slug": "ustaya-soyle",
-      "sort": 7
+      "slug": "tamir-ariza-tespiti",
+      "sort": 7,
+      "section": "tamir"
     }
   ],
   "warning_lights": [

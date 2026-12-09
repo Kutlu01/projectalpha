@@ -1,14 +1,7 @@
 -- ÖRNEK VERİ: yayından önce usta tarafından doğrulanacak.
 -- Bu araca özel, doğrulanmamış sayısal değerler (yağ kapasitesi, lastik ölçüsü vb.) bilerek eklenmedi.
 
-insert into public.category (slug, name, icon, sort) values
-  ('motor-bakim',      'Motor ve Bakım',        'oil',     1),
-  ('uyari-isiklari',   'Uyarı Işıkları',        'warning', 2),
-  ('ekran-multimedya', 'Ekran ve Multimedya',   'screen',  3),
-  ('lastik',           'Lastik',                'tire',    4),
-  ('genel-bilgi',      'Genel Bilgiler',        'info',    5),
-  ('ariza-tespiti',    'Arıza Tespiti',         'search',  6),
-  ('ustaya-soyle',     'Ustaya Söylenecekler',  'wrench',  7);
+-- Kategoriler migration 20261209000006'da tanımlıdır.
 
 insert into public.brand (slug, name, sort) values ('renault', 'Renault', 1);
 insert into public.model (brand_id, slug, name, sort)
@@ -28,7 +21,7 @@ select 'motor-yagi-seviye-kontrolu', c.id, 'Motor yağı seviye kontrolü',
   'Yağ çubuğuyla motor yağı seviyesini doğru şekilde ölçün.', 1, 10, true,
   'Motor sıcakken egzoz ve motor parçaları yakabilir. Motor kapalıyken bile radyatör fanı kendiliğinden çalışabilir; ellerinizi ve kıyafetinizi fandan uzak tutun.',
   'published'
-from public.category c where c.slug = 'motor-bakim';
+from public.category c where c.slug = 'bakim-yag';
 
 insert into public.guide_step (guide_id, step_no, title, body_md, warning)
 select g.id, s.no, s.title, s.body, s.warning
@@ -48,7 +41,7 @@ where g.slug = 'motor-yagi-seviye-kontrolu' and t.name in ('Temiz bez', 'İş el
 -- Taslak rehber: yayında görünmemeli
 insert into public.guide (slug, category_id, title, summary, difficulty, duration_min, diy_allowed, status)
 select 'motor-yagi-degisimi', c.id, 'Motor yağı değişimi', 'Taslak — içerik hazırlanıyor.', 3, 60, false, 'draft'
-from public.category c where c.slug = 'motor-bakim';
+from public.category c where c.slug = 'bakim-yag';
 
 insert into public.guide_applicability (guide_id, scope, scope_id)
 select g.id, 'engine_family', f.id from public.guide g, public.engine_family f
@@ -71,7 +64,7 @@ insert into public.warning_light (iso_code, name, color, severity, meaning, what
 
 -- Belirti ve arıza tespit akışı
 insert into public.symptom (slug, title, category_id)
-select 'yag-uyari-isigi-yandi', 'Yağ uyarı ışığı yandı', id from public.category where slug = 'ariza-tespiti';
+select 'yag-uyari-isigi-yandi', 'Yağ uyarı ışığı yandı', id from public.category where slug = 'tamir-ariza-tespiti';
 
 insert into public.diag_node (symptom_id, sort, question)
 select id, 0, 'Işık kırmızı mı ve motor çalışırken sürekli yanıyor mu?'
