@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/providers.dart';
 import 'features/onboarding/agreement_page.dart';
 import 'features/onboarding/welcome_page.dart';
+import 'features/section/guide_page.dart';
 import 'features/section/section_page.dart';
 import 'features/vehicle_home/vehicle_home_page.dart';
 import 'features/garage/garage_page.dart';
@@ -50,6 +51,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/section/:section',
         builder: (_, s) => SectionPage(section: s.pathParameters['section']!),
+      ),
+      GoRoute(
+        path: '/guide/:slug',
+        builder: (_, s) => GuidePage(slug: s.pathParameters['slug']!),
       ),
     ],
   );

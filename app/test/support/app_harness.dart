@@ -87,3 +87,32 @@ Future<void> pickFrom(WidgetTester tester, String field, String item) async {
   await tester.tap(find.text(item).last);
   await tester.pumpAndSettle();
 }
+
+/// "Animasyonları kapat" erişilebilirlik ayarını açar: sürekli dönen yer tutucu animasyonlar durur,
+/// böylece pumpAndSettle tamamlanır.
+void disableAnimations(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+    disableAnimations: true,
+  );
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
+/// Hazır kullanıcıyla uygulamayı açıp bir bölüm sayfasına gider.
+Future<void> openSection(WidgetTester tester, String section) async {
+  disableAnimations(tester);
+  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.devicePixelRatio = 2.6;
+  addTearDown(tester.view.reset);
+  await pumpApp(tester, api: clioApi(), prefs: readyPrefs());
+  await tester.tap(find.text(section == 'bakim' ? 'Bakım' : 'Tamir'));
+  await tester.pumpAndSettle();
+}
+
+/// Sekme çubuğunda bir sekmeye dokunur (gerekirse kaydırarak).
+Future<void> openTab(WidgetTester tester, String name) async {
+  final tab = find.descendant(of: find.byType(TabBar), matching: find.text(name));
+  await tester.ensureVisible(tab);
+  await tester.pumpAndSettle();
+  await tester.tap(tab);
+  await tester.pumpAndSettle();
+}
