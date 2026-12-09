@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ads_service.dart';
 
-/// Ekranın altındaki reklam alanı. Yalnızca ana sayfada kullanılır;
-/// feragatname, araç seçimi ve "kırmızı uyarı" ekranlarında kullanılmaz.
+/// Ekranın altındaki reklam alanı. Araç ana ekranında ve içerik listelerinde kullanılır;
+/// karşılama, sözleşme, araç ekleme ve uyarı ışığı detay ekranlarında kullanılmaz.
 class BannerSlot extends ConsumerWidget {
   const BannerSlot({super.key});
 
