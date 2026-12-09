@@ -32,16 +32,22 @@ class PlateBadge extends StatelessWidget {
                 style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                plate,
-                style: const TextStyle(
-                  color: Color(0xFF111111),
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  fontFamily: 'monospace',
-                  letterSpacing: 1.5,
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                // Dar alanda taşmak yerine küçülür.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    plate,
+                    style: const TextStyle(
+                      color: Color(0xFF111111),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      fontFamily: 'monospace',
+                      letterSpacing: 1.5,
+                    ),
+                  ),
                 ),
               ),
             ),

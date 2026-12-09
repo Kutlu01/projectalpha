@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:projectalpha/app.dart';
 import 'package:projectalpha/data/content_repository.dart';
 import 'package:projectalpha/data/providers.dart';
@@ -71,5 +72,18 @@ Future<void> pumpApp(
       child: const ProjectAlphaApp(),
     ),
   );
+  await tester.pumpAndSettle();
+}
+
+/// Uygulamanın yönlendiricisiyle bir rotaya gider (ekranda henüz tuşu olmayan rotalar için).
+void goTo(WidgetTester tester, String location) {
+  ProviderScope.containerOf(tester.element(find.byType(ProjectAlphaApp))).read(routerProvider).go(location);
+}
+
+/// Açık menüdeki bir DropdownMenu seçeneğine dokunur.
+Future<void> pickFrom(WidgetTester tester, String field, String item) async {
+  await tester.tap(find.byKey(Key('dd-$field')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(item).last);
   await tester.pumpAndSettle();
 }

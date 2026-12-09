@@ -6,7 +6,8 @@ import 'data/providers.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/agreement_page.dart';
 import 'features/onboarding/welcome_page.dart';
-import 'features/vehicle_select/vehicle_select_page.dart';
+import 'features/garage/garage_page.dart';
+import 'features/garage/vehicle_add_page.dart';
 import 'ui/theme.dart';
 
 const _onboarding = {'/welcome', '/agreement'};
@@ -42,7 +43,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/welcome', builder: (_, _) => const WelcomePage()),
       GoRoute(path: '/agreement', builder: (_, _) => const AgreementPage()),
-      GoRoute(path: '/vehicle/add', builder: (_, _) => const VehicleSelectPage()),
+      GoRoute(path: '/vehicle/add', builder: (_, _) => const VehicleAddPage()),
+      GoRoute(path: '/garage', builder: (_, _) => const GaragePage()),
       GoRoute(path: '/', builder: (_, _) => const HomePage()),
     ],
   );
