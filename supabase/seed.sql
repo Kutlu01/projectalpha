@@ -66,7 +66,7 @@ insert into public.warning_light (iso_code, name, color, severity, meaning, what
    true),
   ('lastik-basinci', 'Lastik basıncı uyarısı', 'sari', 2,
    'Bir ya da daha fazla lastiğin basıncı düşük.',
-   'İlk fırsatta lastik basınçlarını soğukken ölçün ve kapı kenarındaki etikette yazan değere getirin. Ardından sistemi sıfırlayın.',
+   'Lastiklerden biri gözle görülür şekilde inikse ya da hızla hava kaybediyorsa güvenli bir yerde hemen durun ve stepne veya tamir kitini kullanın. Değilse ilk fırsatta lastik basınçlarını soğukken ölçün ve sürücü kapısı kenarındaki etikette yazan değere getirin.',
    true);
 
 -- Belirti ve arıza tespit akışı
@@ -84,7 +84,7 @@ from public.symptom s
 join public.diag_node n on n.symptom_id = s.id and n.parent_id is null
 cross join (values
   (0, 'Evet', 'Aracı güvenli bir yerde hemen durdurun ve motoru kapatın. Motoru tekrar çalıştırmayın.', null, true),
-  (1, 'Hayır, kısa süre yanıp söndü', 'Motor soğuduktan sonra yağ seviyesini kontrol edin.', 'motor-yagi-seviye-kontrolu', false)
+  (1, 'Hayır, kısa süre yanıp söndü', 'Motor soğuduktan sonra yağ seviyesini kontrol edin. Seviye normalse ya da ışık tekrar yanarsa aracı kullanmadan ustaya gösterin.', 'motor-yagi-seviye-kontrolu', false)
 ) as x(sort, answer, check_text, guide, escalate)
 where s.slug = 'yag-uyari-isigi-yandi';
 

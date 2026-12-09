@@ -64,9 +64,11 @@ returns jsonb language sql stable security invoker set search_path = public as $
     join brand b on b.id = m.brand_id
     where e.slug = p_engine_slug
   ),
-  -- RLS sayesinde yalnızca okunabilir (yayındaki) rehberler kalır
+  -- Yalnızca yayındaki rehberler. RLS de aynı süzmeyi yapar; açık filtre, RLS'i atlayan
+  -- çağıranlarda (service role, SQL editörü) taslak sızmasını önleyen ikinci korumadır.
   ag as (
-    select gd.* from guide gd, v where gd.id in (select applicable_guide_ids(v.id))
+    select gd.* from guide gd, v
+    where gd.status = 'published' and gd.id in (select applicable_guide_ids(v.id))
   ),
   media_json as (
     select id, jsonb_build_object('kind', kind, 'path', path, 'alt_text', alt_text) as j from media

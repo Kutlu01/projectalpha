@@ -109,7 +109,7 @@
           "escalate": false,
           "question": null,
           "parent_id": 1,
-          "check_text": "Motor soğuduktan sonra yağ seviyesini kontrol edin.",
+          "check_text": "Motor soğuduktan sonra yağ seviyesini kontrol edin. Seviye normalse ya da ışık tekrar yanarsa aracı kullanmadan ustaya gösterin.",
           "answer_label": "Hayır, kısa süre yanıp söndü",
           "result_guide": "motor-yagi-seviye-kontrolu"
         }
@@ -197,7 +197,7 @@
       "iso_code": "lastik-basinci",
       "severity": 2,
       "can_drive": true,
-      "what_to_do": "İlk fırsatta lastik basınçlarını soğukken ölçün ve kapı kenarındaki etikette yazan değere getirin. Ardından sistemi sıfırlayın."
+      "what_to_do": "Lastiklerden biri gözle görülür şekilde inikse ya da hızla hava kaybediyorsa güvenli bir yerde hemen durun ve stepne veya tamir kitini kullanın. Değilse ilk fırsatta lastik basınçlarını soğukken ölçün ve sürücü kapısı kenarındaki etikette yazan değere getirin."
     },
     {
       "name": "Motor arıza lambası",

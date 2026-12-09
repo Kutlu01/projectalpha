@@ -1,5 +1,5 @@
 begin;
-select plan(8);
+select plan(9);
 
 -- Test aracı: marka b > model m > nesil g > motorlar e1 (aile F1) ve e2 (aile F2)
 insert into brand(slug,name) values ('b','B');
@@ -29,6 +29,9 @@ select results_eq(
   $$select g.slug from guide g where g.id in (select applicable_guide_ids(
     (select id from engine where slug='b-m-g-e1'))) and g.slug like 'r-%' order by 1$$,
   $$values ('r-all'),('r-draft'),('r-fam')$$, 'uygulanabilir rehberler (RLS öncesi, superuser)');
+
+select is((select count(*)::int from jsonb_array_elements(get_vehicle_bundle('b-m-g-e1')->'guides') x
+          where x->>'slug' like 'r-%'), 2, 'RLS atlanınca da taslak yok (service role/superuser)');
 
 set local role anon;
 select is((select count(*)::int from jsonb_array_elements(get_vehicle_bundle('b-m-g-e1')->'guides') x
