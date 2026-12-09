@@ -6,6 +6,7 @@ import 'data/providers.dart';
 import 'features/home/home_page.dart';
 import 'features/onboarding/disclaimer_page.dart';
 import 'features/vehicle_select/vehicle_select_page.dart';
+import 'ui/theme.dart';
 
 /// Yönlendirme kuralları: feragatname onaylanmadıysa /disclaimer, motor seçilmediyse /vehicle.
 final routerProvider = Provider<GoRouter>((ref) {
@@ -46,7 +47,9 @@ class ProjectAlphaApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: 'ProjectAlpha',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF1F6FEB), useMaterial3: true),
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
+      themeMode: ThemeMode.system,
       routerConfig: ref.watch(routerProvider),
     );
   }
