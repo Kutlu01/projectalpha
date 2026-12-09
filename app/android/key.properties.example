@@ -1,0 +1,7 @@
+# Bu dosyayı android/key.properties olarak kopyalayın (repoya GİRMEZ) ve doldurun.
+# Anahtar dosyası (.jks) kendi bilgisayarınızda üretilir:
+#   keytool -genkey -v -keystore ~/projectalpha-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+storeFile=/tam/yol/projectalpha-upload.jks
+storePassword=
+keyAlias=upload
+keyPassword=

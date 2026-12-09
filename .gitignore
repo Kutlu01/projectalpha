@@ -1,0 +1,5 @@
+# İmzalama anahtarları ve gizli bilgiler
+app/android/key.properties
+*.jks
+*.keystore
+.superpowers/
