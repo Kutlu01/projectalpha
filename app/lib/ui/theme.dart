@@ -6,8 +6,15 @@ const cardRadius = 20.0;
 const bigButtonRadius = 28.0;
 
 ThemeData _build(Brightness brightness) {
-  final scheme = ColorScheme.fromSeed(seedColor: brandSeed, brightness: brightness);
+  final scheme = ColorScheme.fromSeed(
+    seedColor: brandSeed,
+    brightness: brightness,
+    // Ana renk tohum maviye (#2563EB) sadık kalsın; varsayılan şema onu soldurur.
+    dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+  );
   final light = brightness == Brightness.light;
+  // Tuş yazısı temanın yazı tipini korusun diye temel tipografiden türetilir.
+  final typography = ThemeData(brightness: brightness).textTheme;
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
@@ -32,7 +39,7 @@ ThemeData _build(Brightness brightness) {
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(52),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        textStyle: typography.labelLarge?.copyWith(fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
     chipTheme: ChipThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),

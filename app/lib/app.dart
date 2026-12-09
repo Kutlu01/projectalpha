@@ -7,6 +7,8 @@ import 'features/onboarding/agreement_page.dart';
 import 'features/onboarding/welcome_page.dart';
 import 'features/section/guide_page.dart';
 import 'features/section/section_page.dart';
+import 'features/tamir/diagnosis_page.dart';
+import 'features/tamir/warning_light_page.dart';
 import 'features/vehicle_home/vehicle_home_page.dart';
 import 'features/garage/garage_page.dart';
 import 'features/garage/vehicle_add_page.dart';
@@ -56,6 +58,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/guide/:slug',
         builder: (_, s) => GuidePage(slug: s.pathParameters['slug']!),
       ),
+      GoRoute(
+        path: '/light/:code',
+        builder: (_, s) => WarningLightPage(code: s.pathParameters['code']!),
+      ),
+      GoRoute(
+        path: '/diagnosis/:slug',
+        builder: (_, s) => DiagnosisPage(slug: s.pathParameters['slug']!),
+      ),
     ],
   );
 });
@@ -67,6 +77,7 @@ class ProjectAlphaApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: 'ProjectAlpha',
+      debugShowCheckedModeBanner: false,
       theme: buildLightTheme(),
       darkTheme: buildDarkTheme(),
       themeMode: ThemeMode.system,

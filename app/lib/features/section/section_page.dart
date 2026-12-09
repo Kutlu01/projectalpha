@@ -7,10 +7,13 @@ import '../../data/providers.dart';
 import '../../ui/risk_badge.dart';
 import '../ads/banner_slot.dart';
 import '../common/retry_view.dart';
+import '../tamir/diagnosis_page.dart';
+import '../tamir/warning_light_page.dart';
 
-/// Kategori içeriği özel listeyle gösterilen sekmeler (Task 9'da dolar).
+/// İçeriği rehber yerine özel listeyle gösterilen sekmeler.
 Widget? specialTab(String categorySlug) => switch (categorySlug) {
-  'tamir-uyari-isiklari' || 'tamir-ariza-tespiti' => const Center(child: Text('Yakında')),
+  'tamir-uyari-isiklari' => const WarningLightList(),
+  'tamir-ariza-tespiti' => const SymptomList(),
   _ => null,
 };
 

@@ -51,7 +51,13 @@ class _WelcomePageState extends State<WelcomePage> with SingleTickerProviderStat
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [scheme.primaryContainer, Theme.of(context).scaffoldBackgroundColor],
+            colors: [
+              Color.alphaBlend(
+                scheme.primary.withValues(alpha: 0.16),
+                Theme.of(context).scaffoldBackgroundColor,
+              ),
+              Theme.of(context).scaffoldBackgroundColor,
+            ],
           ),
         ),
         child: SafeArea(
