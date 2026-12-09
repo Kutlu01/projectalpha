@@ -14,14 +14,14 @@ class VehicleBundle {
   });
 
   factory VehicleBundle.fromJson(Map<String, dynamic> j) => VehicleBundle(
-        release: req(j, 'release'),
-        vehicle: VehicleInfo.fromJson(req(j, 'vehicle')),
-        categories: reqList(j, 'categories', CategoryInfo.fromJson),
-        specs: reqList(j, 'specs', SpecItem.fromJson),
-        guides: reqList(j, 'guides', Guide.fromJson),
-        warningLights: reqList(j, 'warning_lights', WarningLight.fromJson),
-        symptoms: reqList(j, 'symptoms', Symptom.fromJson),
-      );
+    release: req(j, 'release'),
+    vehicle: VehicleInfo.fromJson(req(j, 'vehicle')),
+    categories: reqList(j, 'categories', CategoryInfo.fromJson),
+    specs: reqList(j, 'specs', SpecItem.fromJson),
+    guides: reqList(j, 'guides', Guide.fromJson),
+    warningLights: reqList(j, 'warning_lights', WarningLight.fromJson),
+    symptoms: reqList(j, 'symptoms', Symptom.fromJson),
+  );
 
   final int release;
   final VehicleInfo vehicle;
@@ -30,6 +30,10 @@ class VehicleBundle {
   final List<Guide> guides;
   final List<WarningLight> warningLights;
   final List<Symptom> symptoms;
+
+  /// Bir bölümün (`tamir`/`bakim`) kategorileri, `sort` sırasıyla.
+  List<CategoryInfo> categoriesIn(String section) =>
+      categories.where((c) => c.section == section).toList()..sort((a, b) => a.sort.compareTo(b.sort));
 
   List<Guide> guidesIn(String categorySlug) =>
       guides.where((g) => g.category == categorySlug).toList(growable: false);
@@ -44,6 +48,7 @@ class VehicleInfo {
     this.yearTo,
     required this.engine,
     required this.familyCode,
+    this.bodyType = 'hatchback',
   });
 
   factory VehicleInfo.fromJson(Map<String, dynamic> j) {
@@ -56,6 +61,7 @@ class VehicleInfo {
       yearTo: opt(j, 'year_to'),
       engine: EngineRef.fromJson(e),
       familyCode: req(e, 'family_code'),
+      bodyType: opt<String>(j, 'body_type') ?? 'hatchback',
     );
   }
 
@@ -67,19 +73,36 @@ class VehicleInfo {
   final EngineRef engine;
   final String familyCode;
 
+  /// Silüet için gövde tipi; bilinmiyorsa `hatchback`.
+  final String bodyType;
+
   String get title => '$brand $generation · ${engine.displayName}';
 }
 
 class CategoryInfo {
-  const CategoryInfo({required this.slug, required this.name, required this.icon, required this.sort});
+  const CategoryInfo({
+    required this.slug,
+    required this.name,
+    required this.icon,
+    required this.sort,
+    required this.section,
+  });
 
-  factory CategoryInfo.fromJson(Map<String, dynamic> j) =>
-      CategoryInfo(slug: req(j, 'slug'), name: req(j, 'name'), icon: req(j, 'icon'), sort: req(j, 'sort'));
+  factory CategoryInfo.fromJson(Map<String, dynamic> j) => CategoryInfo(
+    slug: req(j, 'slug'),
+    name: req(j, 'name'),
+    icon: req(j, 'icon'),
+    sort: req(j, 'sort'),
+    section: req(j, 'section'),
+  );
 
   final String slug;
   final String name;
   final String icon;
   final int sort;
+
+  /// `tamir` ya da `bakim`.
+  final String section;
 }
 
 class SpecItem {
@@ -126,19 +149,19 @@ class Guide {
   });
 
   factory Guide.fromJson(Map<String, dynamic> j) => Guide(
-        slug: req(j, 'slug'),
-        category: req(j, 'category'),
-        title: req(j, 'title'),
-        summary: req(j, 'summary'),
-        difficulty: req(j, 'difficulty'),
-        durationMin: req(j, 'duration_min'),
-        diyAllowed: req(j, 'diy_allowed'),
-        safetyNotes: opt(j, 'safety_notes'),
-        version: req(j, 'version'),
-        steps: reqList(j, 'steps', GuideStep.fromJson),
-        tools: reqList(j, 'tools', GuideTool.fromJson),
-        parts: reqList(j, 'parts', GuidePart.fromJson),
-      );
+    slug: req(j, 'slug'),
+    category: req(j, 'category'),
+    title: req(j, 'title'),
+    summary: req(j, 'summary'),
+    difficulty: req(j, 'difficulty'),
+    durationMin: req(j, 'duration_min'),
+    diyAllowed: req(j, 'diy_allowed'),
+    safetyNotes: opt(j, 'safety_notes'),
+    version: req(j, 'version'),
+    steps: reqList(j, 'steps', GuideStep.fromJson),
+    tools: reqList(j, 'tools', GuideTool.fromJson),
+    parts: reqList(j, 'parts', GuidePart.fromJson),
+  );
 
   final String slug;
   final String category;
@@ -157,14 +180,21 @@ class Guide {
 }
 
 class GuideStep {
-  const GuideStep({required this.stepNo, required this.title, required this.bodyMd, this.warning, this.media});
+  const GuideStep({
+    required this.stepNo,
+    required this.title,
+    required this.bodyMd,
+    this.warning,
+    this.media,
+  });
 
   factory GuideStep.fromJson(Map<String, dynamic> j) => GuideStep(
-      stepNo: req(j, 'step_no'),
-      title: req(j, 'title'),
-      bodyMd: req(j, 'body_md'),
-      warning: opt(j, 'warning'),
-      media: _media(j));
+    stepNo: req(j, 'step_no'),
+    title: req(j, 'title'),
+    bodyMd: req(j, 'body_md'),
+    warning: opt(j, 'warning'),
+    media: _media(j),
+  );
 
   final int stepNo;
   final String title;
@@ -209,16 +239,16 @@ class WarningLight {
   });
 
   factory WarningLight.fromJson(Map<String, dynamic> j) => WarningLight(
-        isoCode: req(j, 'iso_code'),
-        name: req(j, 'name'),
-        color: req(j, 'color'),
-        severity: req(j, 'severity'),
-        meaning: req(j, 'meaning'),
-        whatToDo: req(j, 'what_to_do'),
-        canDrive: req(j, 'can_drive'),
-        media: _media(j),
-        notes: req<List<dynamic>>(j, 'notes').cast<String>(),
-      );
+    isoCode: req(j, 'iso_code'),
+    name: req(j, 'name'),
+    color: req(j, 'color'),
+    severity: req(j, 'severity'),
+    meaning: req(j, 'meaning'),
+    whatToDo: req(j, 'what_to_do'),
+    canDrive: req(j, 'can_drive'),
+    media: _media(j),
+    notes: req<List<dynamic>>(j, 'notes').cast<String>(),
+  );
 
   final String isoCode;
   final String name;
@@ -236,16 +266,21 @@ class WarningLight {
 }
 
 class Symptom {
-  const Symptom(
-      {required this.slug, required this.title, required this.category, required this.nodes, required this.handover});
+  const Symptom({
+    required this.slug,
+    required this.title,
+    required this.category,
+    required this.nodes,
+    required this.handover,
+  });
 
   factory Symptom.fromJson(Map<String, dynamic> j) => Symptom(
-        slug: req(j, 'slug'),
-        title: req(j, 'title'),
-        category: req(j, 'category'),
-        nodes: reqList(j, 'nodes', DiagNode.fromJson),
-        handover: reqList(j, 'handover', HandoverItem.fromJson),
-      );
+    slug: req(j, 'slug'),
+    title: req(j, 'title'),
+    category: req(j, 'category'),
+    nodes: reqList(j, 'nodes', DiagNode.fromJson),
+    handover: reqList(j, 'handover', HandoverItem.fromJson),
+  );
 
   final String slug;
   final String title;
@@ -267,15 +302,15 @@ class DiagNode {
   });
 
   factory DiagNode.fromJson(Map<String, dynamic> j) => DiagNode(
-        id: req(j, 'id'),
-        parentId: opt(j, 'parent_id'),
-        sort: req(j, 'sort'),
-        question: opt(j, 'question'),
-        answerLabel: opt(j, 'answer_label'),
-        checkText: opt(j, 'check_text'),
-        resultGuide: opt(j, 'result_guide'),
-        escalate: req(j, 'escalate'),
-      );
+    id: req(j, 'id'),
+    parentId: opt(j, 'parent_id'),
+    sort: req(j, 'sort'),
+    question: opt(j, 'question'),
+    answerLabel: opt(j, 'answer_label'),
+    checkText: opt(j, 'check_text'),
+    resultGuide: opt(j, 'result_guide'),
+    escalate: req(j, 'escalate'),
+  );
 
   final int id;
   final int? parentId;
