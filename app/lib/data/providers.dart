@@ -10,53 +10,99 @@ import '../core/models/vehicle_bundle.dart';
 import 'content_api.dart';
 import 'content_repository.dart';
 import 'content_store.dart';
+import 'garage.dart';
 import 'settings_store.dart';
 
 final settingsStoreProvider = Provider<SettingsStore>((ref) => SettingsStore());
 
-final contentApiProvider = Provider<ContentApi>((ref) => AppConfig.hasBackend
-    ? SupabaseContentApi(Supabase.instance.client)
-    : const UnconfiguredContentApi());
+final contentApiProvider = Provider<ContentApi>(
+  (ref) =>
+      AppConfig.hasBackend ? SupabaseContentApi(Supabase.instance.client) : const UnconfiguredContentApi(),
+);
 
 final contentDirProvider = FutureProvider<Directory>((ref) async {
   final base = await getApplicationSupportDirectory();
   return Directory('${base.path}/content');
 });
 
-final contentRepositoryProvider = FutureProvider<ContentRepository>((ref) async =>
-    ContentRepository(ref.watch(contentApiProvider), ContentStore(await ref.watch(contentDirProvider.future))));
+final contentRepositoryProvider = FutureProvider<ContentRepository>(
+  (ref) async => ContentRepository(
+    ref.watch(contentApiProvider),
+    ContentStore(await ref.watch(contentDirProvider.future)),
+  ),
+);
 
 final catalogProvider = FutureProvider<Catalog>(
-    (ref) async => (await ref.watch(contentRepositoryProvider.future)).loadCatalog());
+  (ref) async => (await ref.watch(contentRepositoryProvider.future)).loadCatalog(),
+);
 
-final disclaimerAcceptedProvider =
-    AsyncNotifierProvider<DisclaimerAccepted, bool>(DisclaimerAccepted.new);
+final agreementAcceptedProvider = AsyncNotifierProvider<AgreementAccepted, bool>(AgreementAccepted.new);
 
-class DisclaimerAccepted extends AsyncNotifier<bool> {
+class AgreementAccepted extends AsyncNotifier<bool> {
   @override
-  Future<bool> build() => ref.watch(settingsStoreProvider).disclaimerAccepted();
+  Future<bool> build() => ref.watch(settingsStoreProvider).agreementAccepted();
 
   Future<void> accept() async {
-    await ref.read(settingsStoreProvider).acceptDisclaimer();
+    await ref.read(settingsStoreProvider).acceptAgreement();
     state = const AsyncData(true);
   }
 }
 
-final selectedEngineProvider = AsyncNotifierProvider<SelectedEngine, String?>(SelectedEngine.new);
+final garageStoreProvider = Provider<GarageStore>((ref) => GarageStore());
 
-class SelectedEngine extends AsyncNotifier<String?> {
+final garageProvider = AsyncNotifierProvider<Garage, GarageState>(Garage.new);
+
+class Garage extends AsyncNotifier<GarageState> {
   @override
-  Future<String?> build() => ref.watch(settingsStoreProvider).selectedEngine();
+  Future<GarageState> build() => ref.watch(garageStoreProvider).load();
 
-  Future<void> select(String? slug) async {
-    await ref.read(settingsStoreProvider).setSelectedEngine(slug);
-    state = AsyncData(slug);
+  Future<void> _pending = Future.value();
+
+  /// Değişiklikler sırayla uygulanır: her biri bir öncekinin sonucundan başlar, eş zamanlı
+  /// çağrılar birbirinin güncellemesini kaybettirmez. Kayıt başarısızsa durum değişmez ve hata
+  /// çağırana iletilir.
+  Future<void> _mutate(GarageState Function(GarageState s) change) {
+    final run = _pending.then((_) async {
+      final next = change(state.value ?? const GarageState());
+      await ref.read(garageStoreProvider).save(next);
+      state = AsyncData(next);
+    });
+    _pending = run.then((_) {}, onError: (_) {});
+    return run;
   }
+
+  /// Aracı ekler ve aktif yapar.
+  Future<void> add(VehicleProfile v) =>
+      _mutate((s) => GarageState(vehicles: [...s.vehicles.where((e) => e.id != v.id), v], activeId: v.id));
+
+  /// Aracı siler; aktif araç silinirse ilk kalan araç aktif olur.
+  Future<void> remove(String id) => _mutate((s) {
+    final rest = s.vehicles.where((e) => e.id != id).toList(growable: false);
+    final activeId = s.activeId == id || !rest.any((e) => e.id == s.activeId)
+        ? (rest.isEmpty ? null : rest.first.id)
+        : s.activeId;
+    return GarageState(vehicles: rest, activeId: activeId);
+  });
+
+  Future<void> setActive(String id) =>
+      _mutate((s) => s.vehicles.any((e) => e.id == id) ? GarageState(vehicles: s.vehicles, activeId: id) : s);
+
+  Future<void> updateKm(String id, int km) => _mutate(
+    (s) => GarageState(
+      vehicles: [
+        for (final v in s.vehicles) v.id == id ? v.copyWith(km: km, kmUpdatedAt: DateTime.now()) : v,
+      ],
+      activeId: s.activeId,
+    ),
+  );
 }
 
-/// Seçili motorun içerik paketi; motor seçilmemişse `null`.
+/// Aktif araç; garaj yüklenmediyse ya da boşsa `null`.
+final activeVehicleProvider = Provider<VehicleProfile?>((ref) => ref.watch(garageProvider).value?.active);
+
+/// Aktif aracın içerik paketi; araç yoksa `null`.
 final bundleProvider = FutureProvider<VehicleBundle?>((ref) async {
-  final slug = await ref.watch(selectedEngineProvider.future);
+  final slug = ref.watch(activeVehicleProvider.select((v) => v?.engineSlug));
   if (slug == null) return null;
   return (await ref.watch(contentRepositoryProvider.future)).loadBundle(slug);
 });

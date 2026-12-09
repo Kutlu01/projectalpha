@@ -8,10 +8,12 @@ Uygulama herhangi bir araç üreticisiyle bağlantılı değildir.
 ## Topladığımız bilgiler
 
 - **Hesap yok.** Uygulama üyelik ya da giriş istemez. Adınız, e-posta adresiniz, telefon numaranız,
-  plakanız veya konumunuz alınmaz.
-- **Cihazınızda saklananlar:** Seçtiğiniz araç (marka/model/motor), feragatname onayınız ve rehber
-  içeriğinin internetsiz kullanılabilmesi için indirilen içerik dosyaları. Bu bilgiler yalnızca
-  cihazınızda tutulur ve bize gönderilmez.
+  plakanız veya konumunuz sunucuya alınmaz.
+- **Cihazınızda saklananlar:** Eklediğiniz araçlar (marka/model/yıl/motor), kullanıcı sözleşmesi
+  onayınız ve rehber içeriğinin internetsiz kullanılabilmesi için indirilen içerik dosyaları. Bu
+  bilgiler yalnızca cihazınızda tutulur ve bize gönderilmez.
+- **Araç bilgileri, kilometre ve (girerseniz) plaka yalnızca cihazınızda saklanır; sunucuya
+  gönderilmez. Aracı sildiğinizde bu bilgiler de silinir.**
 - **İçerik sunucusu:** Rehber içeriği Supabase (AB – Frankfurt) üzerinden indirilir. Bu istekler
   kimlik bilgisi içermez.
 

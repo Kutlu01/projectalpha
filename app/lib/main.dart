@@ -13,10 +13,18 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final problem = AppConfig.configProblem(isRelease: kReleaseMode, hasBackend: AppConfig.hasBackend);
   if (problem != null) {
-    runApp(MaterialApp(home: Scaffold(body: Center(child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Text(problem, textAlign: TextAlign.center),
-    )))));
+    runApp(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(problem, textAlign: TextAlign.center),
+            ),
+          ),
+        ),
+      ),
+    );
     return;
   }
   if (AppConfig.hasBackend) {
@@ -24,11 +32,13 @@ Future<void> main() async {
   }
   // Otomatik yeniden deneme kapalı: hata durumunda kullanıcı "Tekrar dene" ile kendisi dener.
   final ads = GoogleAdsService();
-  runApp(ProviderScope(
-    retry: (_, _) => null,
-    overrides: [adsServiceProvider.overrideWithValue(ads)],
-    child: const ProjectAlphaApp(),
-  ));
+  runApp(
+    ProviderScope(
+      retry: (_, _) => null,
+      overrides: [adsServiceProvider.overrideWithValue(ads)],
+      child: const ProjectAlphaApp(),
+    ),
+  );
   // Onay formu ve reklam SDK'sı açılışı bekletmeden arka planda başlatılır.
   unawaited(ads.init());
 }

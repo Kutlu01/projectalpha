@@ -1,6 +1,6 @@
 begin;
 select plan(7);
-insert into category(slug,name,icon,sort) values ('t','T','x',1);
+insert into category(slug,name,icon,sort,section) values ('t','T','x',1,'tamir');
 insert into guide(slug,category_id,title,summary,difficulty,duration_min,diy_allowed,status) values
   ('pub',(select id from category where slug='t'),'P','S',1,5,true,'published'),
   ('drf',(select id from category where slug='t'),'D','S',1,5,true,'draft');

@@ -71,7 +71,8 @@ class GoogleAdsService extends AdsService {
       final can = await ConsentInformation.instance.canRequestAds();
       if (can && !_canShowAds) await MobileAds.instance.initialize();
       _canShowAds = can;
-      _privacyOptionsRequired = await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() ==
+      _privacyOptionsRequired =
+          await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() ==
           PrivacyOptionsRequirementStatus.required;
     } catch (e) {
       debugPrint('Reklam başlatılamadı: $e');

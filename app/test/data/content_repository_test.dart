@@ -101,7 +101,10 @@ void main() {
   test('sürüm sorgusu asılı kalır ve önbellek yoksa OfflineNoCacheException', () async {
     final r = ContentRepository(api, store, releaseTimeout: const Duration(milliseconds: 50));
     api.hang = true;
-    await expectLater(r.loadBundle(slug).timeout(const Duration(seconds: 2)), throwsA(isA<OfflineNoCacheException>()));
+    await expectLater(
+      r.loadBundle(slug).timeout(const Duration(seconds: 2)),
+      throwsA(isA<OfflineNoCacheException>()),
+    );
   });
 }
 

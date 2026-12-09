@@ -12,22 +12,34 @@ void main() {
     expect(c.findEngine('renault-clio-5-15dci-100')?.fuel, 'dizel');
     expect(c.findEngine('yok'), isNull);
     expect(c.brands.single.models.single.generations.single.yearLabel, '2019–');
+    expect(c.brands.single.models.single.generations.single.bodyTypes, ['hatchback']);
   });
 
   test('yıl etiketi bitiş yılı varsa aralık gösterir', () {
-    final g = GenerationNode.fromJson(
-        {'slug': 'clio-4', 'name': 'Clio 4', 'year_from': 2012, 'year_to': 2019, 'engines': []});
+    final g = GenerationNode.fromJson({
+      'slug': 'clio-4',
+      'name': 'Clio 4',
+      'year_from': 2012,
+      'year_to': 2019,
+      'engines': [],
+    });
     expect(g.yearLabel, '2012–2019');
   });
 
   test('paket fixture çözülür', () {
     final b = VehicleBundle.fromJson(readFixture('bundle_clio5_15dci.json'));
-    expect(b.categories.map((c) => c.slug).toList(), [
-      'motor-bakim', 'uyari-isiklari', 'ekran-multimedya', 'lastik',
-      'genel-bilgi', 'ariza-tespiti', 'ustaya-soyle'
+    expect(b.categories.length, 11);
+    expect(b.guidesIn('bakim-yag').single.steps.map((s) => s.stepNo), [1, 2, 3, 4, 5]);
+    expect(b.guidesIn('tamir-kozmetik'), isEmpty);
+    expect(b.vehicle.bodyType, 'hatchback');
+    expect(b.categoriesIn('tamir').map((c) => c.slug).first, 'tamir-motor');
+    expect(b.categoriesIn('tamir').map((c) => c.slug).last, 'tamir-ariza-tespiti');
+    expect(b.categoriesIn('bakim').map((c) => c.name), [
+      'Motor Bakım',
+      'Yağ Bakım',
+      'İç Aksam Bakım',
+      'Dış Aksam Bakım',
     ]);
-    expect(b.guidesIn('motor-bakim').single.steps.map((s) => s.stepNo), [1, 2, 3, 4, 5]);
-    expect(b.guidesIn('lastik'), isEmpty);
     expect(b.vehicle.title, 'Renault Clio 5 · 1.5 dCi 100 hp');
     expect(b.vehicle.familyCode, 'K9K');
     expect(b.warningLights.first.color, 'kirmizi');

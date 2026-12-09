@@ -21,7 +21,10 @@
                 }
               ],
               "year_to": null,
-              "year_from": 2019
+              "year_from": 2019,
+              "body_types": [
+                "hatchback"
+              ]
             }
           ]
         }

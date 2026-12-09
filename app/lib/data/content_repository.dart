@@ -41,11 +41,11 @@ class ContentRepository {
       _load('catalog', Catalog.fromJson, (c) => c.release, () => _api.fetchCatalog());
 
   Future<VehicleBundle> loadBundle(String engineSlug) => _load(
-        'bundle_$engineSlug',
-        VehicleBundle.fromJson,
-        (b) => b.release,
-        () async => await _api.fetchBundle(engineSlug) ?? (throw EngineNotFoundException(engineSlug)),
-      );
+    'bundle_$engineSlug',
+    VehicleBundle.fromJson,
+    (b) => b.release,
+    () async => await _api.fetchBundle(engineSlug) ?? (throw EngineNotFoundException(engineSlug)),
+  );
 
   Future<T> _load<T>(
     String key,

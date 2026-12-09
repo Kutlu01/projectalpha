@@ -10,7 +10,7 @@ insert into engine_family(code,name,fuel) values ('F1','F1','dizel'),('F2','F2',
 insert into engine(generation_id,engine_family_id,slug,display_name)
   select g.id, f.id, 'b-m-g-'||lower(replace(f.code,'F','e')), f.code
   from generation g, engine_family f where g.slug='g' and f.code in ('F1','F2');
-insert into category(slug,name,icon,sort) values ('t-rpc','T','x',99);
+insert into category(slug,name,icon,sort,section) values ('t-rpc','T','x',99,'tamir');
 insert into guide(slug,category_id,title,summary,difficulty,duration_min,diy_allowed,status)
   select s, (select id from category where slug='t-rpc'), s, 'S', 1, 5, true, st
   from (values ('r-all','published'),('r-fam','published'),('r-e2','published'),('r-draft','draft')) v(s,st);

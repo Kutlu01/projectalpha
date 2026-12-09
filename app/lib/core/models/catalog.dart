@@ -27,8 +27,8 @@ class Catalog {
 class BrandNode {
   const BrandNode({required this.slug, required this.name, required this.models});
 
-  factory BrandNode.fromJson(Map<String, dynamic> j) => BrandNode(
-      slug: req(j, 'slug'), name: req(j, 'name'), models: reqList(j, 'models', ModelNode.fromJson));
+  factory BrandNode.fromJson(Map<String, dynamic> j) =>
+      BrandNode(slug: req(j, 'slug'), name: req(j, 'name'), models: reqList(j, 'models', ModelNode.fromJson));
 
   final String slug;
   final String name;
@@ -39,9 +39,10 @@ class ModelNode {
   const ModelNode({required this.slug, required this.name, required this.generations});
 
   factory ModelNode.fromJson(Map<String, dynamic> j) => ModelNode(
-      slug: req(j, 'slug'),
-      name: req(j, 'name'),
-      generations: reqList(j, 'generations', GenerationNode.fromJson));
+    slug: req(j, 'slug'),
+    name: req(j, 'name'),
+    generations: reqList(j, 'generations', GenerationNode.fromJson),
+  );
 
   final String slug;
   final String name;
@@ -49,35 +50,52 @@ class ModelNode {
 }
 
 class GenerationNode {
-  const GenerationNode(
-      {required this.slug, required this.name, required this.yearFrom, this.yearTo, required this.engines});
+  const GenerationNode({
+    required this.slug,
+    required this.name,
+    required this.yearFrom,
+    this.yearTo,
+    this.bodyTypes = const [],
+    required this.engines,
+  });
 
   factory GenerationNode.fromJson(Map<String, dynamic> j) => GenerationNode(
-      slug: req(j, 'slug'),
-      name: req(j, 'name'),
-      yearFrom: req(j, 'year_from'),
-      yearTo: opt(j, 'year_to'),
-      engines: reqList(j, 'engines', EngineRef.fromJson));
+    slug: req(j, 'slug'),
+    name: req(j, 'name'),
+    yearFrom: req(j, 'year_from'),
+    yearTo: opt(j, 'year_to'),
+    bodyTypes: (opt<List<dynamic>>(j, 'body_types') ?? const []).cast<String>(),
+    engines: reqList(j, 'engines', EngineRef.fromJson),
+  );
 
   final String slug;
   final String name;
   final int yearFrom;
   final int? yearTo;
+
+  /// Gövde tipleri (`hatchback`, `sedan`, `suv`, `wagon`); eski önbellekte yoksa boş.
+  final List<String> bodyTypes;
   final List<EngineRef> engines;
 
   String get yearLabel => '$yearFrom–${yearTo ?? ''}';
 }
 
 class EngineRef {
-  const EngineRef(
-      {required this.slug, required this.displayName, this.powerHp, this.transmission, required this.fuel});
+  const EngineRef({
+    required this.slug,
+    required this.displayName,
+    this.powerHp,
+    this.transmission,
+    required this.fuel,
+  });
 
   factory EngineRef.fromJson(Map<String, dynamic> j) => EngineRef(
-      slug: req(j, 'slug'),
-      displayName: req(j, 'display_name'),
-      powerHp: opt(j, 'power_hp'),
-      transmission: opt(j, 'transmission'),
-      fuel: req(j, 'fuel'));
+    slug: req(j, 'slug'),
+    displayName: req(j, 'display_name'),
+    powerHp: opt(j, 'power_hp'),
+    transmission: opt(j, 'transmission'),
+    fuel: req(j, 'fuel'),
+  );
 
   final String slug;
   final String displayName;

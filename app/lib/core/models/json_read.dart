@@ -13,7 +13,9 @@ T? opt<T>(Map<String, dynamic> j, String key) {
 }
 
 List<R> reqList<R>(Map<String, dynamic> j, String key, R Function(Map<String, dynamic>) f) =>
-    req<List<dynamic>>(j, key).map((e) {
-      if (e is Map<String, dynamic>) return f(e);
-      throw FormatException('"$key" listesinde hatalı öğe');
-    }).toList(growable: false);
+    req<List<dynamic>>(j, key)
+        .map((e) {
+          if (e is Map<String, dynamic>) return f(e);
+          throw FormatException('"$key" listesinde hatalı öğe');
+        })
+        .toList(growable: false);

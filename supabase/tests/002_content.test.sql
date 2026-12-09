@@ -4,7 +4,7 @@ select has_table('guide');
 select has_table('guide_applicability');
 select has_table('diag_node');
 select has_table('content_release');
-insert into category(slug,name,icon,sort) values ('t','T','x',1);
+insert into category(slug,name,icon,sort,section) values ('t','T','x',1,'tamir');
 insert into guide(slug,category_id,title,summary,difficulty,duration_min,diy_allowed)
   values ('g', (select id from category where slug='t'), 'G','S',1,5,true);
 select throws_ok($$insert into guide_applicability(guide_id,scope,scope_id)

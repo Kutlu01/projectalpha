@@ -1,0 +1,5 @@
+tags:
+  # Ekran görüntüleri normal test çalıştırmasında atlanır. Üretmek için:
+  # flutter test --update-goldens --run-skipped --tags screenshots
+  screenshots:
+    skip: "Ekran görüntüsü üretimi; --run-skipped --tags screenshots ile çalıştırın"
