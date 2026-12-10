@@ -7,6 +7,7 @@ akis:
   cevaplar:
     - etiket: "Belirli bir hızda (genellikle otoyol hızında)"
       kontrol: "En sık neden tekerlek balansının bozulmasıdır. Lastiklerde şişlik, yırtık ya da düzensiz aşınma var mı bakın; şişlik varsa o lastikle yola devam etmeyin ve stepneyi takın. Yoksa lastikçiye ya da ustaya balans yaptırın."
+      rehber: stepne-ve-tamir-kiti
     - etiket: "Yalnızca frene basınca"
       kontrol: "Fren diskleri eğilmiş olabilir. Sert frenlemeden kaçının ve en kısa sürede ustaya gidin."
     - etiket: "Her hızda ve gittikçe artıyor"
@@ -14,6 +15,7 @@ akis:
       ustaya_git: true
     - etiket: "Çukura ya da kaldırıma çarptıktan sonra başladı"
       kontrol: "Jant eğilmiş, lastik zarar görmüş ya da ön düzen bozulmuş olabilir. Lastikte şişlik varsa stepneyi takın. Ardından ustaya ön düzen ve süspansiyon kontrolü yaptırın."
+      rehber: stepne-ve-tamir-kiti
 ustaya_soyle:
   - etiket: "Titreme hangi hızda başlıyor?"
     ipucu: "Yaklaşık hız ve hız artınca geçip geçmediği"

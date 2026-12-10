@@ -1,0 +1,30 @@
+slug: silecek-degisimi
+durum: taslak
+inceleme_notu: "Clio 5'te silecekleri kaldırmak için servis konumu gerekip gerekmediği kılavuzdan teyit edilmeli."
+kategori: bakim-dis-aksam
+baslik: "Silecek lastiği değişimi"
+ozet: "Çizgi bırakan, tıkırdayan ya da camı temizlemeyen silecekleri birkaç dakikada değiştirin."
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+uygulanir:
+  - nesil: renault/clio/clio-5
+aletler:
+  - ad: Temiz bez
+    not: "camı ve kolu korumak için"
+parcalar:
+  - tur: "Silecek lastiği (silecek süpürgesi)"
+    ozellik: "araca uygun boy ve bağlantı tipi"
+    miktar: "1 takım"
+adimlar:
+  - baslik: "Doğru ölçüyü alın"
+    metin: "Eski silecekleri ölçün ya da yedek parçacıya aracın modelini ve yılını söyleyin. Sürücü ve yolcu tarafının boyu genellikle farklıdır."
+  - baslik: "Silecek kolunu kaldırın"
+    metin: "Kontak kapalıyken silecek kolunu camdan dikkatlice kaldırın. Bazı araçlarda kollar ancak servis konumuna alınınca kalkar; kılavuza bakın."
+    uyari: "Kol camdan kalkıkken kontrolsüz düşerse camı çatlatabilir. Cama katlanmış bir bez koyun."
+  - baslik: "Eski sileceği çıkarın"
+    metin: "Silecek ile kolun birleştiği yerdeki tırnağa basın ve sileceği kolun ucundan kaydırarak çıkarın."
+  - baslik: "Yenisini takın"
+    metin: "Yeni sileceği aynı yönde kola geçirip 'klik' sesi gelene kadar itin. Hafifçe çekerek oturduğunu kontrol edin."
+  - baslik: "Kolu indirin ve deneyin"
+    metin: "Kolu yavaşça cama indirin. Cam suyuyla çalıştırıp çizgi bırakmadan sildiğini kontrol edin."

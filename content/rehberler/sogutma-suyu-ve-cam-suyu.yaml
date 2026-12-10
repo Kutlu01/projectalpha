@@ -1,0 +1,26 @@
+slug: sogutma-suyu-ve-cam-suyu
+durum: taslak
+kategori: bakim-motor
+baslik: "Soğutma suyu ve cam suyu kontrolü"
+ozet: "Soğutma suyu ve cam suyu seviyelerini kontrol edin ve gerektiğinde güvenle tamamlayın."
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+guvenlik: "Soğutma suyu zehirlidir; tatlı tadı çocukları ve hayvanları çekebilir. Döktüyseniz silin, kabını kapalı ve ulaşılamaz bir yerde saklayın."
+uygulanir:
+  - nesil: renault/clio/clio-5
+aletler:
+  - Temiz bez
+  - İş eldiveni
+adimlar:
+  - baslik: "Motor soğukken bakın"
+    metin: "Aracı düz bir yere park edin ve motoru kapatın. Soğutma suyunu **yalnızca motor tamamen soğukken** kontrol edin."
+    uyari: "Sıcak motorda genleşme kabının kapağını açmayın; kaynar su ve buhar fışkırabilir."
+  - baslik: "Soğutma suyu seviyesine bakın"
+    metin: "Kaputu açın. Soğutma suyu, üzerinde MIN ve MAX çizgileri olan yarı saydam genleşme kabındadır. Seviye bu iki çizgi arasında olmalıdır."
+  - baslik: "Gerekirse tamamlayın"
+    metin: "Seviye MIN'e yakınsa kapağı yavaşça açın ve kılavuzda önerilen tipte, antifrizli soğutma suyuyla MAX çizgisine kadar tamamlayın. Farklı renkte ya da tipte sıvıları karıştırmayın."
+  - baslik: "Sık eksiliyorsa"
+    metin: "Soğutma suyu sık sık azalıyorsa bir yerden sızıyordur ya da motor içinde yanıyordur. Aracın altında renkli bir damla var mı bakın ve ustaya gösterin."
+  - baslik: "Cam suyunu kontrol edin"
+    metin: "Cam suyu deposunun kapağında cam ve fıskiye simgesi bulunur. Depoyu cam suyuyla doldurun. Kışın donmaya karşı antifrizli cam suyu kullanın; yalnızca su kullanmayın."

@@ -1,0 +1,27 @@
+slug: lastik-basinci-ve-tpms
+durum: taslak
+inceleme_notu: "Clio 5'te lastik basıncı uyarısının sıfırlama menüsünün adı ve yeri kılavuzdan teyit edilmeli."
+kategori: bakim-dis-aksam
+baslik: "Lastik basıncı kontrolü ve uyarı sıfırlama"
+ozet: "Doğru lastik basıncı güvenliği artırır, yakıt tüketimini düşürür ve lastiğin ömrünü uzatır."
+zorluk: 1
+sure_dk: 15
+kendin_yap: true
+uygulanir:
+  - nesil: renault/clio/clio-5
+aletler:
+  - ad: Lastik basınç göstergesi
+    not: "akaryakıt istasyonundaki hava makinesi de olur"
+adimlar:
+  - baslik: "Doğru değeri bulun"
+    metin: "Önerilen basınç değerleri sürücü kapısının kenarındaki etikette ve kılavuzda yazar. Ön ve arka, yüklü ve yüksüz değerler farklı olabilir."
+  - baslik: "Lastikler soğukken ölçün"
+    metin: "Basıncı araç birkaç saat durduktan sonra ya da yalnızca kısa bir mesafe sürüldükten sonra ölçün. Sıcak lastik daha yüksek gösterir."
+  - baslik: "Ölçün ve tamamlayın"
+    metin: "Sibop kapağını sökün, göstergeyi sibopa sıkıca bastırın ve değeri okuyun. Gerekirse etiketteki değere kadar hava ekleyin ya da boşaltın. Kapağı geri takın."
+  - baslik: "Lastiği gözle kontrol edin"
+    metin: "Lastik yanaklarında şişlik, kesik ya da çatlak; diş yüzeyinde çivi ya da düzensiz aşınma olup olmadığına bakın. Şişlik varsa o lastikle sürmeyin."
+  - baslik: "Uyarı sistemini sıfırlayın"
+    metin: "Basınçları ayarladıktan sonra lastik basıncı uyarı sistemini sıfırlayın. Clio 5'te bu genellikle gösterge ya da multimedya ekranındaki araç ayarları menüsünden yapılır; adımlar kılavuzda yazar. **Sıfırlamayı yalnızca basınçlar doğruyken yapın.**"
+  - baslik: "Uyarı yeniden yanarsa"
+    metin: "Kısa süre sonra uyarı yeniden yanıyorsa lastiklerden biri hava kaçırıyordur. Lastikçiye ya da ustaya gösterin."

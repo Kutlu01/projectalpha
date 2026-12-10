@@ -7,8 +7,10 @@ akis:
   cevaplar:
     - etiket: "Hiçbir şey olmuyor, göstergeler de yanmıyor"
       kontrol: "Akü tamamen boşalmış ya da akü kutup başı gevşemiş olabilir. Farları ya da iç lambayı açık unuttuysanız akü takviyesi çoğu zaman yeter; takviyeyi bilen birinden yardım alın. Takviyeyle de çalışmıyorsa ya da akü sık sık bitiyorsa ustaya gösterin."
+      rehber: aku-kontrolu-ve-takviye
     - etiket: "Göstergeler yanıyor ama tık tık sesi geliyor ya da marş çok yavaş dönüyor"
       kontrol: "Akü zayıflamış olabilir. Özellikle soğuk havada sık görülür. Akü takviyesiyle çalıştırmayı deneyin. Araç çalışırsa durmadan en az yarım saat sürün ve aküyü ustaya ölçtürün."
+      rehber: aku-kontrolu-ve-takviye
     - etiket: "Marş normal dönüyor ama motor çalışmıyor"
       soru: "Yakıt göstergesi ne gösteriyor?"
       cevaplar:

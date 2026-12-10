@@ -1,0 +1,34 @@
+slug: hava-filtresi-degisimi
+durum: taslak
+inceleme_notu: "Clio 5 1.5 dCi'de filtre kutusunun yeri ve açılış şekli (mandal/vida) bir araç üzerinde teyit edilmeli."
+kategori: bakim-motor
+baslik: "Motor hava filtresi değişimi"
+ozet: "Tıkanmış hava filtresi yakıt tüketimini artırır ve motor gücünü düşürür. Filtre kutusu çoğu zaman alet gerektirmeden açılır."
+zorluk: 2
+sure_dk: 20
+kendin_yap: true
+uygulanir:
+  - motor_ailesi: K9K
+aletler:
+  - İş eldiveni
+  - Temiz bez
+  - ad: Tornavida
+    not: "filtre kutusu vidalıysa"
+parcalar:
+  - tur: "Hava filtresi"
+    ozellik: "araca ve motora uygun (parça numarasını servis ya da yedek parçacıyla doğrulayın)"
+    miktar: "1 adet"
+adimlar:
+  - baslik: "Motoru kapatın"
+    metin: "Aracı düz bir yere park edin, motoru kapatın ve anahtarı araçtan uzaklaştırın. Motorun soğumasını bekleyin."
+  - baslik: "Filtre kutusunu bulun"
+    metin: "Kaputu açın. Hava filtresi, motorun üstünde ya da yanında duran, büyük bir hortumla motora bağlı plastik kutunun içindedir."
+  - baslik: "Kutuyu açın"
+    metin: "Kutunun kapağındaki mandalları açın ya da vidalarını sökün. Hortumları ve kabloları zorlamayın; gerekiyorsa kapağı yalnızca filtre çıkacak kadar kaldırın."
+  - baslik: "Eski filtreyi çıkarın"
+    metin: "Filtrenin hangi yönde durduğuna dikkat edin, sonra çıkarın. Kutunun içindeki yaprak ve tozu nemli bir bezle silin."
+    uyari: "Kutunun motora giden ağzına bir şey düşürmeyin."
+  - baslik: "Yeni filtreyi takın"
+    metin: "Yeni filtreyi eskisiyle aynı yönde, kenarları tam oturacak şekilde yerleştirin. Kapağı kapatıp bütün mandalların ya da vidaların yerine oturduğunu kontrol edin."
+  - baslik: "Kontrol edin"
+    metin: "Motoru çalıştırın. Alışılmadık bir ıslık sesi geliyorsa kapak tam kapanmamıştır; motoru kapatıp yeniden kontrol edin."

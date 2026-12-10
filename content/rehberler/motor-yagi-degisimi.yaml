@@ -1,12 +1,22 @@
 slug: motor-yagi-degisimi
 durum: taslak
-inceleme_notu: Adımlar henüz yazılmadı.
+inceleme_notu: "Bu motor için yağ özelliği ve değişim aralığı kılavuzdan teyit edilip istenirse araç değerlerine eklenebilir."
 kategori: bakim-yag
-baslik: Motor yağı değişimi
-ozet: Taslak — içerik hazırlanıyor.
+baslik: "Motor yağı değişimi (ustaya bırakın)"
+ozet: "Yağ değişimi aracın altına girmeyi gerektirir. Ustaya ne yaptıracağınızı ve neyi kontrol edeceğinizi öğrenin."
 zorluk: 3
-sure_dk: 60
+sure_dk: 45
 kendin_yap: false
 uygulanir:
   - motor_ailesi: K9K
-adimlar: []
+adimlar:
+  - baslik: "Zamanını takip edin"
+    metin: "Yağ değişimi kılavuzdaki bakım aralığında ya da gösterge bakım uyarısı verdiğinde yapılır. Kısa şehir içi yollarda ve tozlu ortamda daha sık değiştirmek gerekebilir; bunu ustanıza sorun."
+  - baslik: "Doğru yağı isteyin"
+    metin: "Kılavuzdaki **yağ özelliğini** (viskozite ve onay kodu) ustaya söyleyin. Bu motor, partikül filtreli dizel motorlar için onaylı yağ ister; yanlış yağ filtreye zarar verebilir."
+  - baslik: "Yağ filtresini de değiştirtin"
+    metin: "Her yağ değişiminde yağ filtresi de değişmelidir. Ustadan eski filtreyi ve boşaltılan yağı görmek isteyebilirsiniz."
+  - baslik: "Teslim alırken kontrol edin"
+    metin: "Araç düz bir yerdeyken ve motor birkaç dakika durmuşken yağ çubuğuyla seviyeye bakın. Seviye MIN ile MAX arasında olmalıdır. Aracın altında yağ damlası olmamalıdır."
+  - baslik: "Bakım uyarısını sıfırlatın"
+    metin: "Ustadan gösterge bakım uyarısını sıfırlamasını isteyin. Fatura ya da servis kaydında kullanılan yağın adı, miktarı ve aracın km'si yazmalıdır."

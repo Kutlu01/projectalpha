@@ -1,0 +1,30 @@
+slug: polen-filtresi-degisimi
+durum: taslak
+inceleme_notu: "Clio 5'te filtreye erişim yolu (torpido indirme mi, alt kapak mı) kılavuzdan teyit edilmeli."
+kategori: bakim-ic-aksam
+baslik: "Polen (kabin) filtresi değişimi"
+ozet: "Polen filtresi araca giren havayı temizler. Tıkanınca camlar buğulanır, fan zayıf üfler ve kötü koku gelir."
+zorluk: 2
+sure_dk: 20
+kendin_yap: true
+uygulanir:
+  - nesil: renault/clio/clio-5
+aletler:
+  - İş eldiveni
+  - ad: El feneri
+    not: "torpido arkası karanlıktır"
+parcalar:
+  - tur: "Polen filtresi"
+    ozellik: "araca uygun; aktif karbonlu olanı koku ve toza karşı daha etkilidir"
+    miktar: "1 adet"
+adimlar:
+  - baslik: "Yerini bulun"
+    metin: "Polen filtresi ön yolcu tarafında, torpido gözünün arkasında ya da altında bulunan bir kapağın içindedir. Kılavuzun bakım bölümünde yeri gösterilir."
+  - baslik: "Kapağa ulaşın"
+    metin: "Torpido gözünü boşaltın. Kılavuzun anlattığı şekilde torpidoyu indirin ya da alttaki kapağı açın. Klipsleri zorlamadan, yavaşça bastırarak açın."
+  - baslik: "Eski filtreyi çıkarın"
+    metin: "Filtrenin üstündeki **hava akış okunun** yönüne bakın. Filtreyi yavaşça çekip çıkarın; dökülen yaprak ve tozu temizleyin."
+  - baslik: "Yenisini takın"
+    metin: "Yeni filtreyi ok aynı yönü gösterecek şekilde yerine itin. Kenarlarının bükülmediğinden emin olun."
+  - baslik: "Kapatın ve deneyin"
+    metin: "Kapağı ve torpido gözünü yerine takın. Fanı açıp havanın güçlü ve kokusuz geldiğini kontrol edin."

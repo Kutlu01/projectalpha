@@ -3,3 +3,15 @@ aletler:
     simge: cloth
   - ad: İş eldiveni
     simge: glove
+  - ad: Tornavida
+    simge: screwdriver
+  - ad: El feneri
+    simge: flashlight
+  - ad: Takviye kablosu
+    simge: jumper-cables
+  - ad: Lastik basınç göstergesi
+    simge: tire-gauge
+  - ad: Reflektör (üçgen)
+    simge: warning-triangle
+  - ad: Kriko ve bijon anahtarı
+    simge: jack

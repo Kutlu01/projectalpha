@@ -1,0 +1,26 @@
+slug: telefon-esleme-ve-saat
+durum: taslak
+inceleme_notu: "Clio 5 multimedya (Easy Link) menü adları kılavuzdan teyit edilmeli."
+kategori: bakim-ic-aksam
+baslik: "Telefon eşleme ve saat ayarı"
+ozet: "Telefonunuzu aracın multimedya sistemine Bluetooth ile bağlayın ve saati ayarlayın."
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+uygulanir:
+  - nesil: renault/clio/clio-5
+adimlar:
+  - baslik: "Aracı güvenli hâle getirin"
+    metin: "Bu işlemleri yalnızca araç park hâlindeyken yapın. Birçok araç sürüş sırasında eşlemeye izin vermez."
+  - baslik: "Telefonda Bluetooth'u açın"
+    metin: "Telefonunuzun ayarlarından Bluetooth'u açın ve telefonun görünür olduğundan emin olun."
+  - baslik: "Araçta eşlemeyi başlatın"
+    metin: "Multimedya ekranında telefon ya da bağlantı menüsünü açın ve yeni cihaz ekleme seçeneğini seçin. Ekranda aracın adı görünecektir."
+  - baslik: "Telefonda aracı seçin"
+    metin: "Telefonunuzun Bluetooth listesinde aracın adını seçin. Telefonda ve ekranda görünen kodların aynı olduğunu kontrol edip onaylayın. Rehber ve mesaj erişimi isteniyorsa tercihinize göre izin verin."
+  - baslik: "Kablolu bağlantı"
+    metin: "Donanıma göre telefonunuzu USB kablosuyla bağlayıp Android Auto ya da Apple CarPlay kullanabilirsiniz. Telefon ekranındaki izinleri onaylayın."
+  - baslik: "Saati ayarlayın"
+    metin: "Saat çoğu zaman telefondan ya da GPS'ten kendiliğinden alınır. Yanlışsa multimedya ekranındaki sistem ya da tarih/saat ayarlarından otomatik ayarı açın ya da saati elle girin."
+  - baslik: "Bağlanmıyorsa"
+    metin: "Telefonda ve araçta eski eşleşmeyi silip yeniden deneyin. Telefonun ve aracın yazılımı güncel değilse sorun çıkabilir; sürmüyorsa yetkili servise sorun."

@@ -13,6 +13,7 @@ akis:
       cevaplar:
         - etiket: "MIN çizgisinin altında"
           kontrol: "Soğutma suyu eksilmiş. Motor soğukken aracınıza uygun antifrizli soğutma suyuyla MAX çizgisine kadar tamamlayın. Soğutma suyu bir yerden sızıyor olabilir; aracın altına su damlıyorsa ya da seviye yeniden düşüyorsa ustaya gösterin."
+          rehber: sogutma-suyu-ve-cam-suyu
         - etiket: "MIN ile MAX arasında"
           kontrol: "Seviye normalse soğutma fanı, termostat ya da su pompası arızalı olabilir. Uzun yola ve yokuşlu yola çıkmayın; göstergeyi izleyerek ustaya gidin."
     - etiket: "Kaputtan buhar ya da tatlımsı bir koku geliyor"

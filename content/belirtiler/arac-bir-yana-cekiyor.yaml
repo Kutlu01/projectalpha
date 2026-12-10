@@ -10,6 +10,7 @@ akis:
       cevaplar:
         - etiket: "Bir lastiğin basıncı düşük"
           kontrol: "Düşük basınç aracı o tarafa çeker. Basıncı soğukken, sürücü kapısı kenarındaki etikette yazan değere getirin. Basınç yeniden düşüyorsa lastikte çivi ya da kaçak olabilir; lastikçiye ya da ustaya gösterin."
+          rehber: lastik-basinci-ve-tpms
         - etiket: "Basınçlar doğru"
           kontrol: "Ön düzen ayarı bozulmuş olabilir. Lastiklerin iç ya da dış kenarı daha fazla aşınıyorsa bu belirgindir. Ustaya ön düzen kontrolü yaptırın."
     - etiket: "Yalnızca frene basınca"

@@ -1,0 +1,33 @@
+slug: stepne-ve-tamir-kiti
+durum: taslak
+inceleme_notu: "Clio 5'te stepne/kit donanımı ve kriko kaldırma noktaları kılavuzdan teyit edilmeli."
+kategori: tamir-yuruyen
+baslik: "Patlak lastik: stepne ya da tamir kiti"
+ozet: "Lastik patladığında güvenle durun, aracınızda stepne mi yoksa tamir kiti mi olduğunu öğrenin ve kullanın."
+zorluk: 2
+sure_dk: 30
+kendin_yap: true
+guvenlik: "Trafiğin aktığı tarafta çalışmayın. Kendinizi güvende hissetmiyorsanız yol yardımını arayın."
+uygulanir:
+  - nesil: renault/clio/clio-5
+aletler:
+  - İş eldiveni
+  - ad: Reflektör (üçgen)
+    not: "araçta bulunmalıdır"
+  - ad: Kriko ve bijon anahtarı
+    not: "stepneli araçlarda bagajdadır"
+adimlar:
+  - baslik: "Güvenli yerde durun"
+    metin: "Dörtlüleri yakın ve trafikten uzak, düz ve sağlam bir yerde durun. Otoyolda emniyet şeridinde değil, mümkünse bir cep ya da çıkışta durun. Yolcuları araçtan indirip bariyerin arkasına alın."
+  - baslik: "Reflektörü koyun"
+    metin: "Reflektörü aracın arkasına, gelen sürücülerin rahatça görebileceği uzaklığa yerleştirin. Gece reflektif yelek giyin."
+  - baslik: "Ne olduğunu bulun"
+    metin: "Bagaj tabanının altına bakın. Clio 5'te donanıma göre **stepne** ya da **lastik tamir kiti** (kompresör ve sıvı) bulunur."
+  - baslik: "Tamir kiti ile"
+    metin: "Kitin üzerindeki talimatı izleyin: sıvıyı sibopa bağlayın, kompresörü aracın prizine takın ve lastiği şişirin. Ardından kısa bir mesafe yavaşça sürüp basıncı yeniden kontrol edin. Kit yanakta yırtık ya da büyük delik olan lastiği onarmaz."
+    uyari: "Tamir kitiyle onarılan lastik geçicidir. Yavaş sürün ve ilk fırsatta lastikçiye gidin."
+  - baslik: "Stepne ile"
+    metin: "El frenini çekin ve vitese alın. Bijonları kriko kaldırmadan önce yarım tur gevşetin. Krikoyu kılavuzda gösterilen kaldırma noktasına yerleştirip lastik yerden kalkana kadar kaldırın, bijonları sökün, stepneyi takın ve bijonları çapraz sırayla sıkın. Aracı indirdikten sonra bijonları yeniden sıkın."
+    uyari: "**Kriko ile kalkmış aracın altına hiçbir zaman girmeyin.** Krikoyu yalnızca düz ve sağlam zeminde kullanın."
+  - baslik: "Lastikçiye gidin"
+    metin: "İnce (yedek tipi) stepnelerde hız sınırı üzerinde yazar. İlk fırsatta lastikçiye gidin ve bijon sıkılığını kontrol ettirin."

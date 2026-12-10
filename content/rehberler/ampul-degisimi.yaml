@@ -1,0 +1,31 @@
+slug: ampul-degisimi
+durum: taslak
+kategori: tamir-dis-aksam
+baslik: "Ampul değişimi"
+ozet: "Yanmayan bir ampul hem görüşü hem görünürlüğü azaltır. Hangi lambanın değiştirilebileceğini öğrenin ve basit olanları kendiniz değiştirin."
+zorluk: 2
+sure_dk: 20
+kendin_yap: true
+uygulanir:
+  - nesil: renault/clio/clio-5
+aletler:
+  - İş eldiveni
+  - Temiz bez
+parcalar:
+  - tur: "Ampul"
+    ozellik: "kılavuzdaki ampul tablosuna uygun tip"
+    miktar: "gerektiği kadar"
+adimlar:
+  - baslik: "Hangi lamba yanmıyor?"
+    metin: "Lambaları tek tek açın ve aracın çevresinde dolaşın ya da birinden bakmasını isteyin. Fren lambası için birinin frene basması gerekir."
+  - baslik: "Değiştirilebilir mi, bakın"
+    metin: "Clio 5'te donanıma göre farların bir kısmı **LED**'dir. LED lambalar ampul olarak değişmez; bütün ünite değişir ve bu ustaya bırakılır. Kılavuzun ampul tablosunda hangi lambanın ampullü olduğu yazar."
+  - baslik: "Doğru ampulü alın"
+    metin: "Kılavuzdaki ampul tipini (ör. H7, W5W gibi kod) yedek parçacıya söyleyin ya da eski ampulü yanınızda götürün."
+  - baslik: "Lambaya ulaşın"
+    metin: "Kontağı ve lambaları kapatın. Ön lambalar çoğu zaman kaputun içinden, farın arkasındaki kapaktan; arka lambalar bagajın içindeki kapaktan ulaşılır."
+  - baslik: "Ampulü değiştirin"
+    metin: "Duyu çevirerek ya da mandalını açarak çıkarın, eski ampulü çekin ve yenisini takın. **Halojen ampulün camına çıplak elle dokunmayın**; parmak izindeki yağ ampulün erken yanmasına yol açar."
+    uyari: "Ampul yeni kapatıldıysa sıcak olabilir; birkaç dakika bekleyin."
+  - baslik: "Deneyin"
+    metin: "Kapağı takmadan önce lambayı yakıp deneyin. Çalışıyorsa kapağı sıkıca kapatın; açık kalan kapaktan farın içine nem girer."

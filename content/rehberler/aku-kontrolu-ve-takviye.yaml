@@ -1,0 +1,32 @@
+slug: aku-kontrolu-ve-takviye
+durum: taslak
+inceleme_notu: "Clio 5'te akünün ve takviye bağlantı noktalarının (artı ucu, şase noktası) yeri kılavuzdan teyit edilmeli."
+kategori: bakim-motor
+baslik: "Akü kontrolü ve takviye ile çalıştırma"
+ozet: "Akünün durumunu gözle kontrol edin ve akü bittiğinde aracı takviye kablosuyla güvenle çalıştırın."
+zorluk: 2
+sure_dk: 20
+kendin_yap: true
+guvenlik: "Akü patlayıcı gaz ve aşındırıcı asit içerebilir. Gözlük ve eldiven kullanın. Kablo uçlarını birbirine ya da araca rastgele değdirmeyin."
+uygulanir:
+  - nesil: renault/clio/clio-5
+aletler:
+  - İş eldiveni
+  - ad: Takviye kablosu
+    not: "araçta bulundurmanız önerilir"
+adimlar:
+  - baslik: "Aküyü gözle kontrol edin"
+    metin: "Kaputu açın. Akü kutup başlarında beyaz ya da yeşil bir tortu, gevşeklik ya da akü kasasında şişme ve çatlak olmamalıdır. Şişme ya da çatlak varsa aküye dokunmayın ve ustaya gösterin."
+  - baslik: "Takviye için hazırlanın"
+    metin: "Yardım edecek aracı, kablolar yetişecek kadar yaklaştırın; araçlar birbirine değmesin. İki aracın da kontağını kapatın, farları ve tüketicileri kapatın."
+    uyari: "Akünün yakınında sigara içmeyin, kıvılcım çıkarmayın."
+  - baslik: "Kırmızı kabloyu bağlayın"
+    metin: "Kırmızı kablonun bir ucunu biten akünün **artı (+)** kutbuna, diğer ucunu yardım eden aracın akü artı (+) kutbuna bağlayın."
+  - baslik: "Siyah kabloyu bağlayın"
+    metin: "Siyah kablonun bir ucunu yardım eden aracın akü **eksi (−)** kutbuna bağlayın. Diğer ucunu biten aracın motorunda boyasız, metal bir noktaya ya da kılavuzun gösterdiği şase noktasına bağlayın; doğrudan biten akünün eksi kutbuna bağlamayın."
+  - baslik: "Çalıştırın"
+    metin: "Önce yardım eden aracı çalıştırıp birkaç dakika bekleyin. Sonra kendi aracınızı çalıştırın. Çalışmazsa marşa uzun süre basmayın; birkaç dakika bekleyip yeniden deneyin."
+  - baslik: "Kabloları sökün"
+    metin: "Kabloları **bağladığınız sıranın tersiyle** sökün: önce siyahın şase ucu, sonra siyahın diğer ucu, sonra kırmızılar. Uçları birbirine değdirmeyin."
+  - baslik: "Aküyü şarj ettirin"
+    metin: "Aracı durdurmadan en az yarım saat sürün. Akü kısa sürede yine biterse ustaya akü ve şarj sistemini ölçtürün."

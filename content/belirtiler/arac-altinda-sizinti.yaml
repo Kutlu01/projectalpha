@@ -9,6 +9,7 @@ akis:
       kontrol: "Klima çalıştıktan sonra aracın önünden su damlaması normaldir; klimanın yoğuşma suyudur. Klima çalışmadığı hâlde damlıyorsa ustaya gösterin."
     - etiket: "Yeşil, pembe, turuncu ya da mavi; tatlımsı kokulu"
       kontrol: "Soğutma suyu sızıyor. Motor soğukken genleşme kabındaki seviyeyi kontrol edin ve sıcaklık göstergesini izleyin. Seviye düşüyorsa aracı ustaya gösterin. **Soğutma suyu zehirlidir; çocukları ve hayvanları uzak tutun.**"
+      rehber: sogutma-suyu-ve-cam-suyu
     - etiket: "Kahverengi ya da siyah, yağlı"
       kontrol: "Motor yağı sızıyor olabilir. Yağ seviyesini kontrol edin; azsa tamamlayın ve aracı ustaya gösterin. Yağ basıncı ışığı yanarsa hemen durun."
       rehber: "motor-yagi-seviye-kontrolu"
