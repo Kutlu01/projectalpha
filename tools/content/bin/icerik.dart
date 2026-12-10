@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:args/args.dart';
 import 'package:icerik/src/bulgu.dart';
 import 'package:icerik/src/kok.dart';
+import 'package:icerik/src/kontrol.dart';
 import 'package:icerik/src/yukle.dart';
 
 const _kullanim = '''Kullanım: dart run bin/icerik.dart <komut>
@@ -32,9 +33,10 @@ Future<void> main(List<String> argumanlar) async {
 
 int _kontrol(String kok) {
   final r = yukle(kok);
-  for (final b in r.bulgular) {
+  final bulgular = [...r.bulgular, ...kontrolEt(r.depo)];
+  for (final b in bulgular) {
     stdout.writeln(b);
   }
-  stdout.writeln('${hataSayisi(r.bulgular)} hata, ${uyariSayisi(r.bulgular)} uyarı');
-  return hataSayisi(r.bulgular) > 0 ? 1 : 0;
+  stdout.writeln('${hataSayisi(bulgular)} hata, ${uyariSayisi(bulgular)} uyarı');
+  return hataSayisi(bulgular) > 0 ? 1 : 0;
 }
