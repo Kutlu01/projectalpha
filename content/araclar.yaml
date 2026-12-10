@@ -32,20 +32,16 @@ markalar:
                 guc_hp: 100
                 sanziman: manuel
                 # Araca özel değerler (yağ kapasitesi vb.) doğrulanmış bir kaynakla eklenecek.
-              # Henüz rehberleri hazır değil: yayinda: false.
               - slug: renault-clio-5-10tce-100
                 ad: 1.0 TCe 100 hp
                 aile: H4D
                 guc_hp: 100
                 sanziman: manuel
-                yayinda: false
-          # Henüz rehberleri hazır değil: bütün nesil gizli.
           - slug: clio-4
             ad: Clio 4
             yil_baslangic: 2012
             yil_bitis: 2019
             govde: [hatchback, sw]
-            yayinda: false
             motorlar:
               - slug: renault-clio-4-15dci-90
                 ad: 1.5 dCi 90 hp

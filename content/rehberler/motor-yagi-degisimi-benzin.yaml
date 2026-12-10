@@ -1,5 +1,5 @@
 slug: motor-yagi-degisimi-benzin
-durum: taslak
+durum: onaylandi
 inceleme_notu: "0.9 TCe ve 1.0 TCe için yağ özelliği ve değişim aralığı kılavuzdan teyit edilmeli."
 kategori: bakim-yag
 baslik: "Motor yağı değişimi (ustaya bırakın)"
@@ -23,3 +23,7 @@ adimlar:
     metin: "Ustadan gösterge bakım uyarısını sıfırlamasını isteyin. Fatura ya da servis kaydında kullanılan yağın adı, miktarı ve aracın km'si yazmalıdır."
   - baslik: "Turboyu koruyun"
     metin: "Uzun ve hızlı bir yolculuktan hemen sonra motoru kapatmak yerine birkaç saniye rölantide bekletmek turbonun soğumasına yardım eder. Motor soğukken de ilk dakikalarda yüksek devirden kaçının."
+onay:
+  tarih: 2026-12-10
+  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
+  ozet_hash: 1152ad5bb4fa5e42

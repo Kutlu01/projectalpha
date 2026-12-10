@@ -1,5 +1,5 @@
 slug: buji-degisimi
-durum: taslak
+durum: onaylandi
 inceleme_notu: "0.9 TCe ve 1.0 TCe için buji tipi ve değişim aralığı kılavuzdan teyit edilmeli."
 kategori: bakim-motor
 baslik: "Buji değişimi (ustaya bırakın)"
@@ -21,3 +21,7 @@ adimlar:
     metin: "Ustadan aracınızın motoruna uygun, kılavuzda belirtilen tipte buji takmasını isteyin. Motordaki bütün bujiler aynı anda değişmelidir."
   - baslik: "Teslim alırken kontrol edin"
     metin: "Motor ilk çalıştırmada düzgün ve sarsıntısız çalışmalı, motor arıza lambası yanmamalıdır. Değişimi ve km'yi servis kaydına yazdırın."
+onay:
+  tarih: 2026-12-10
+  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
+  ozet_hash: c1163f7a62274f44

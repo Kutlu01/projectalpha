@@ -29,5 +29,5 @@ adimlar:
     uyari: "Fazla yağ da motora zarar verir."
 onay:
   tarih: 2026-12-10
-  not: seed.sql'den taşındı
-  ozet_hash: 14f476bbf3c5847f
+  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
+  ozet_hash: c9721112a173513d
