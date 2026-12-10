@@ -13,7 +13,7 @@ adimlar:
   - baslik: "Zamanını takip edin"
     metin: "Yağ değişimi kılavuzdaki bakım aralığında ya da gösterge bakım uyarısı verdiğinde yapılır. Kısa şehir içi yollarda ve tozlu ortamda daha sık değiştirmek gerekebilir; bunu ustanıza sorun."
   - baslik: "Doğru yağı isteyin"
-    metin: "Kılavuzdaki **yağ özelliğini** (viskozite ve onay kodu) ustaya söyleyin. Bu motor, partikül filtreli dizel motorlar için onaylı yağ ister; yanlış yağ filtreye zarar verebilir."
+    metin: "Kılavuzdaki **yağ özelliğini** (viskozite ve onay kodu) ustaya söyleyin. Partikül filtresi (DPF) olan dizel motorlar buna uygun onaylı yağ ister; yanlış yağ filtreye zarar verebilir."
   - baslik: "Yağ filtresini de değiştirtin"
     metin: "Her yağ değişiminde yağ filtresi de değişmelidir. Ustadan eski filtreyi ve boşaltılan yağı görmek isteyebilirsiniz."
   - baslik: "Teslim alırken kontrol edin"

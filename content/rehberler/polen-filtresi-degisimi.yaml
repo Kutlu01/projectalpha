@@ -1,6 +1,6 @@
 slug: polen-filtresi-degisimi
 durum: onaylandi
-inceleme_notu: "Clio 5'te filtreye erişim yolu (torpido indirme mi, alt kapak mı) kılavuzdan teyit edilmeli."
+inceleme_notu: "Clio 4 ve Clio 5'te filtreye erişim yolu (torpido indirme mi, alt kapak mı) kılavuzdan teyit edilmeli."
 kategori: bakim-ic-aksam
 baslik: "Polen (kabin) filtresi değişimi"
 ozet: "Polen filtresi araca giren havayı temizler. Tıkanınca camlar buğulanır, fan zayıf üfler ve kötü koku gelir."
@@ -9,6 +9,7 @@ sure_dk: 20
 kendin_yap: true
 uygulanir:
   - nesil: renault/clio/clio-5
+  - nesil: renault/clio/clio-4
 aletler:
   - İş eldiveni
   - ad: El feneri

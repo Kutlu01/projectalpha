@@ -1,6 +1,6 @@
 slug: bakim-uyarisi-sifirlama
 durum: onaylandi
-inceleme_notu: "Clio 5'te bakım uyarısını sıfırlama menüsü ve adımları kılavuzdan teyit edilip somut adımlar yazılmalı."
+inceleme_notu: "Clio 4 ve Clio 5'te bakım uyarısını sıfırlama menüsü ve adımları kılavuzdan teyit edilip somut adımlar yazılmalı."
 kategori: bakim-ic-aksam
 baslik: "Bakım uyarısı sıfırlama"
 ozet: "Bakım yapıldıktan sonra göstergedeki bakım hatırlatıcısını sıfırlayın."
@@ -9,11 +9,12 @@ sure_dk: 5
 kendin_yap: true
 uygulanir:
   - nesil: renault/clio/clio-5
+  - nesil: renault/clio/clio-4
 adimlar:
   - baslik: "Bakımın yapıldığından emin olun"
     metin: "Bakım uyarısını yalnızca bakım gerçekten yapıldıktan sonra sıfırlayın. Sıfırlanan uyarı bir sonraki bakımı yeni tarihten itibaren hesaplar."
   - baslik: "Menüyü bulun"
-    metin: "Clio 5'te bakım bilgisi gösterge ekranında ya da multimedya ekranının araç ayarları bölümünde bulunur. Kılavuzun gösterge bölümünde menünün adı ve sıfırlama adımları yazar."
+    metin: "Bakım bilgisi gösterge ekranındaki menüde ya da, multimedya ekranı olan araçlarda, araç ayarları bölümünde bulunur. Kılavuzun gösterge bölümünde menünün adı ve sıfırlama adımları yazar."
   - baslik: "Sıfırlayın"
     metin: "Bakım menüsünde sıfırlama seçeneğini seçin ve onaylayın. Bazı araçlarda bunun için kontak açıkken ve motor çalışmıyorken bir düğmeye birkaç saniye basılı tutmak gerekir."
   - baslik: "Kontrol edin"

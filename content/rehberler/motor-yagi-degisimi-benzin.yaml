@@ -1,0 +1,25 @@
+slug: motor-yagi-degisimi-benzin
+durum: taslak
+inceleme_notu: "0.9 TCe ve 1.0 TCe için yağ özelliği ve değişim aralığı kılavuzdan teyit edilmeli."
+kategori: bakim-yag
+baslik: "Motor yağı değişimi (ustaya bırakın)"
+ozet: "Yağ değişimi aracın altına girmeyi gerektirir. Turbolu benzinli motorunuz için ustaya ne yaptıracağınızı ve neyi kontrol edeceğinizi öğrenin."
+zorluk: 3
+sure_dk: 45
+kendin_yap: false
+uygulanir:
+  - motor_ailesi: H4B
+  - motor_ailesi: H4D
+adimlar:
+  - baslik: "Zamanını takip edin"
+    metin: "Yağ değişimi kılavuzdaki bakım aralığında ya da gösterge bakım uyarısı verdiğinde yapılır. Kısa şehir içi yollarda, dur-kalk trafikte ve tozlu ortamda daha sık değiştirmek gerekebilir; bunu ustanıza sorun."
+  - baslik: "Doğru yağı isteyin"
+    metin: "Kılavuzdaki **yağ özelliğini** (viskozite ve onay kodu) ustaya söyleyin. Turbolu benzinli motorlar yüksek sıcaklıkta çalışır; onaysız ya da yanlış viskozitede yağ turboya ve motora zarar verebilir."
+  - baslik: "Yağ filtresini de değiştirtin"
+    metin: "Her yağ değişiminde yağ filtresi de değişmelidir. Ustadan eski filtreyi ve boşaltılan yağı görmek isteyebilirsiniz."
+  - baslik: "Teslim alırken kontrol edin"
+    metin: "Araç düz bir yerdeyken ve motor birkaç dakika durmuşken yağ çubuğuyla seviyeye bakın. Seviye MIN ile MAX arasında olmalıdır. Aracın altında yağ damlası olmamalıdır."
+  - baslik: "Bakım uyarısını sıfırlatın"
+    metin: "Ustadan gösterge bakım uyarısını sıfırlamasını isteyin. Fatura ya da servis kaydında kullanılan yağın adı, miktarı ve aracın km'si yazmalıdır."
+  - baslik: "Turboyu koruyun"
+    metin: "Uzun ve hızlı bir yolculuktan hemen sonra motoru kapatmak yerine birkaç saniye rölantide bekletmek turbonun soğumasına yardım eder. Motor soğukken de ilk dakikalarda yüksek devirden kaçının."

@@ -1,6 +1,6 @@
 slug: aku-kontrolu-ve-takviye
 durum: onaylandi
-inceleme_notu: "Clio 5'te akünün ve takviye bağlantı noktalarının (artı ucu, şase noktası) yeri kılavuzdan teyit edilmeli."
+inceleme_notu: "Clio 4 ve Clio 5'te akünün ve takviye bağlantı noktalarının (artı ucu, şase noktası) yeri kılavuzdan teyit edilmeli."
 kategori: bakim-motor
 baslik: "Akü kontrolü ve takviye ile çalıştırma"
 ozet: "Akünün durumunu gözle kontrol edin ve akü bittiğinde aracı takviye kablosuyla güvenle çalıştırın."
@@ -10,6 +10,7 @@ kendin_yap: true
 guvenlik: "Akü patlayıcı gaz ve aşındırıcı asit içerebilir. Gözlük ve eldiven kullanın. Kablo uçlarını birbirine ya da araca rastgele değdirmeyin."
 uygulanir:
   - nesil: renault/clio/clio-5
+  - nesil: renault/clio/clio-4
 aletler:
   - İş eldiveni
   - ad: Takviye kablosu

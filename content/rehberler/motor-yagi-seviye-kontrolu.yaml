@@ -9,6 +9,8 @@ kendin_yap: true
 guvenlik: "Motor sıcakken egzoz ve motor parçaları yakabilir. Motor kapalıyken bile radyatör fanı kendiliğinden çalışabilir; ellerinizi ve kıyafetinizi fandan uzak tutun."
 uygulanir:
   - motor_ailesi: K9K
+  - motor_ailesi: H4B
+  - motor_ailesi: H4D
 aletler:
   - Temiz bez
   - İş eldiveni

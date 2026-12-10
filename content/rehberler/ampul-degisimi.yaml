@@ -8,6 +8,7 @@ sure_dk: 20
 kendin_yap: true
 uygulanir:
   - nesil: renault/clio/clio-5
+  - nesil: renault/clio/clio-4
 aletler:
   - İş eldiveni
   - Temiz bez
@@ -19,7 +20,7 @@ adimlar:
   - baslik: "Hangi lamba yanmıyor?"
     metin: "Lambaları tek tek açın ve aracın çevresinde dolaşın ya da birinden bakmasını isteyin. Fren lambası için birinin frene basması gerekir."
   - baslik: "Değiştirilebilir mi, bakın"
-    metin: "Clio 5'te donanıma göre farların bir kısmı **LED**'dir. LED lambalar ampul olarak değişmez; bütün ünite değişir ve bu ustaya bırakılır. Kılavuzun ampul tablosunda hangi lambanın ampullü olduğu yazar."
+    metin: "Donanıma göre farların ya da gündüz farlarının bir kısmı **LED** olabilir; Clio 5'te LED far yaygındır. LED lambalar ampul olarak değişmez; bütün ünite değişir ve bu ustaya bırakılır. Kılavuzun ampul tablosunda hangi lambanın ampullü olduğu yazar."
   - baslik: "Doğru ampulü alın"
     metin: "Kılavuzdaki ampul tipini (ör. H7, W5W gibi kod) yedek parçacıya söyleyin ya da eski ampulü yanınızda götürün."
   - baslik: "Lambaya ulaşın"

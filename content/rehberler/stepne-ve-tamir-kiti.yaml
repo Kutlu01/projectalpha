@@ -1,6 +1,6 @@
 slug: stepne-ve-tamir-kiti
 durum: onaylandi
-inceleme_notu: "Clio 5'te stepne/kit donanımı ve kriko kaldırma noktaları kılavuzdan teyit edilmeli."
+inceleme_notu: "Clio 4 ve Clio 5'te stepne/kit donanımı ve kriko kaldırma noktaları kılavuzdan teyit edilmeli."
 kategori: tamir-yuruyen
 baslik: "Patlak lastik: stepne ya da tamir kiti"
 ozet: "Lastik patladığında güvenle durun, aracınızda stepne mi yoksa tamir kiti mi olduğunu öğrenin ve kullanın."
@@ -10,6 +10,7 @@ kendin_yap: true
 guvenlik: "Trafiğin aktığı tarafta çalışmayın. Kendinizi güvende hissetmiyorsanız yol yardımını arayın."
 uygulanir:
   - nesil: renault/clio/clio-5
+  - nesil: renault/clio/clio-4
 aletler:
   - İş eldiveni
   - ad: Reflektör (üçgen)
@@ -22,7 +23,7 @@ adimlar:
   - baslik: "Reflektörü koyun"
     metin: "Reflektörü aracın arkasına, gelen sürücülerin rahatça görebileceği uzaklığa yerleştirin. Gece reflektif yelek giyin."
   - baslik: "Ne olduğunu bulun"
-    metin: "Bagaj tabanının altına bakın. Clio 5'te donanıma göre **stepne** ya da **lastik tamir kiti** (kompresör ve sıvı) bulunur."
+    metin: "Bagaj tabanının altına bakın. Donanıma göre **stepne** ya da **lastik tamir kiti** (kompresör ve sıvı) bulunur."
   - baslik: "Tamir kiti ile"
     metin: "Kitin üzerindeki talimatı izleyin: sıvıyı sibopa bağlayın, kompresörü aracın prizine takın ve lastiği şişirin. Ardından kısa bir mesafe yavaşça sürüp basıncı yeniden kontrol edin. Kit yanakta yırtık ya da büyük delik olan lastiği onarmaz."
     uyari: "Tamir kitiyle onarılan lastik geçicidir. Yavaş sürün ve ilk fırsatta lastikçiye gidin."

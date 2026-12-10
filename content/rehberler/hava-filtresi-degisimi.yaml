@@ -1,6 +1,6 @@
 slug: hava-filtresi-degisimi
 durum: onaylandi
-inceleme_notu: "Clio 5 1.5 dCi'de filtre kutusunun yeri ve açılış şekli (mandal/vida) bir araç üzerinde teyit edilmeli."
+inceleme_notu: "1.5 dCi, 0.9 TCe ve 1.0 TCe motorlarda filtre kutusunun yeri ve açılış şekli (mandal/vida) bir araç üzerinde teyit edilmeli."
 kategori: bakim-motor
 baslik: "Motor hava filtresi değişimi"
 ozet: "Tıkanmış hava filtresi yakıt tüketimini artırır ve motor gücünü düşürür. Filtre kutusu çoğu zaman alet gerektirmeden açılır."
@@ -9,6 +9,8 @@ sure_dk: 20
 kendin_yap: true
 uygulanir:
   - motor_ailesi: K9K
+  - motor_ailesi: H4B
+  - motor_ailesi: H4D
 aletler:
   - İş eldiveni
   - Temiz bez

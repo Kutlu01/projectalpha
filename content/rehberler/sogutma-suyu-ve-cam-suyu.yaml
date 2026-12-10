@@ -9,6 +9,7 @@ kendin_yap: true
 guvenlik: "Soğutma suyu zehirlidir; tatlı tadı çocukları ve hayvanları çekebilir. Döktüyseniz silin, kabını kapalı ve ulaşılamaz bir yerde saklayın."
 uygulanir:
   - nesil: renault/clio/clio-5
+  - nesil: renault/clio/clio-4
 aletler:
   - Temiz bez
   - İş eldiveni
