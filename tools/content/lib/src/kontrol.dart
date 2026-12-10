@@ -231,7 +231,15 @@ List<Bulgu> kontrolEt(IcerikDeposu depo) {
           if (hedef == null) {
             hata(d, n.satir, 'bilinmeyen rehber: ${n.rehber}');
           } else if (s.durum == Durum.onaylandi && !hedef.onayli) {
-            hata(d, n.satir, 'onaylı içerik onaysız rehbere başvuruyor: ${n.rehber}');
+            b.add(
+              Bulgu(
+                Seviye.hata,
+                d,
+                n.satir,
+                'onaylı içerik onaysız rehbere başvuruyor: ${n.rehber}',
+                rehber: n.rehber,
+              ),
+            );
           }
         }
       }

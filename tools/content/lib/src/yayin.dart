@@ -14,6 +14,7 @@ class YayinPlani {
     required this.onayBekleyen,
     required this.canlidaTaslak,
     required this.aracFazla,
+    required this.aracGizli,
     required this.release,
     required this.sil,
     required this.ozetler,
@@ -37,6 +38,9 @@ class YayinPlani {
   /// Veritabanında olup dosyada olmayan araç düğümleri: silinmez, raporlanır.
   final List<String> aracFazla;
 
+  /// Veritabanında bulunan ama dosyada `yayinda: false` olan araç düğümleri: gizlenmez, silinmez.
+  final List<String> aracGizli;
+
   /// Planın dayandığı `content_release` değeri.
   final int release;
   final bool sil;
@@ -48,9 +52,12 @@ class YayinPlani {
 }
 
 class YayinSonucu {
-  YayinSonucu(this.plan, this.sql, this.dogrulama);
+  YayinSonucu(this.plan, this.sql, this.dogrulama, {this.dogrulamaHatasi});
   final YayinPlani plan;
   final String sql;
+
+  /// Yayın uygulandı ama doğrulama sorgusu okunamadıysa nedeni.
+  final String? dogrulamaHatasi;
 
   /// `{release, motorlar: {slug: rehber sayısı}}`; kuru çalıştırmada null.
   final Map<String, Object?>? dogrulama;
@@ -106,7 +113,7 @@ YayinPlani planla(IcerikDeposu depo, Map<String, Object?> dbDurum, {bool sil = f
   ];
   final canlidaTaslak = [
     for (final e in durumlar.entries)
-      if (e.value != 'published') e.key,
+      if (e.value != 'published' && !yazilacak.contains('rehber/${e.key}')) e.key,
   ];
 
   return YayinPlani(
@@ -116,6 +123,7 @@ YayinPlani planla(IcerikDeposu depo, Map<String, Object?> dbDurum, {bool sil = f
     onayBekleyen: onayBekleyen,
     canlidaTaslak: canlidaTaslak,
     aracFazla: (dbDurum['arac_fazla'] as List? ?? const []).cast<String>(),
+    aracGizli: (dbDurum['arac_gizli'] as List? ?? const []).cast<String>(),
     release: (dbDurum['release'] as num).toInt(),
     sil: sil,
     ozetler: ozetler,
@@ -407,22 +415,60 @@ Future<YayinSonucu> yayinla(
     for (final o in depo.onayliOgeler)
       if (o.onayli) o.dosya,
   };
-  final hatalar = kontrolEt(depo)
-      .where((b) => b.seviye == Seviye.hata && yayinDosyalari.contains(b.dosya))
-      .toList();
-  if (hatalar.isNotEmpty) {
-    throw HedefHatasi('yayınlanacak içerikte kontrol hatası var; yayın yapılmadı:\n${hatalar.join('\n')}');
+  final hatalar = kontrolEt(depo).where((b) => b.seviye == Seviye.hata && yayinDosyalari.contains(b.dosya));
+  // Onaysız bir rehbere bağ: rehberin eski onaylı hâli canlıdaysa yayın sürer (spec 7.5), değilse durur.
+  final kesin = hatalar.where((b) => b.rehber == null).toList();
+  if (kesin.isNotEmpty) {
+    throw HedefHatasi('yayınlanacak içerikte kontrol hatası var; yayın yapılmadı:\n${kesin.join('\n')}');
   }
 
-  final dbDurum = dbProjeksiyonunuDuzenle(
-    (await hedef.jsonSorgu(dbDurumSql(depo)) as Map).cast<String, Object?>(),
-  );
+  final ham = await hedef.jsonSorgu(dbDurumSql(depo));
+  if (ham is! Map) throw HedefHatasi('veritabanı durumu okunamadı (${hedef.ad})');
+  final dbDurum = dbProjeksiyonunuDuzenle(ham.cast<String, Object?>());
+  final durumlar = (dbDurum['rehber_durumlari'] as Map? ?? const {});
+  final baglar = hatalar.where((b) => b.rehber != null && durumlar[b.rehber] != 'published').toList();
+  if (baglar.isNotEmpty) {
+    throw HedefHatasi(
+      'onaylı içerik, canlıda hiç yayınlanmamış onaysız rehbere bağlı; yayın yapılmadı:\n'
+      '${baglar.join('\n')}',
+    );
+  }
   final plan = planla(depo, dbDurum, sil: sil);
+  if (sil) {
+    final rehberBaglari = (dbDurum['rehber_baglari'] as Map? ?? const {});
+    final silinen = plan.silinecek.toSet();
+    for (final k in plan.silinecek.where((k) => k.startsWith('rehber/'))) {
+      final kalan = [
+        for (final s in (rehberBaglari[k.substring(7)] as List? ?? const []))
+          if (!silinen.contains('belirti/$s')) s,
+      ];
+      if (kalan.isNotEmpty) {
+        throw HedefHatasi(
+          '$k silinemez: canlıdaki şu arıza akışları bu rehbere bağlı: ${kalan.join(', ')}. '
+          'Önce o akışları düzeltip yayınlayın.',
+        );
+      }
+    }
+  }
   final sql = yayinSql(depo, plan);
   if (kuru) return YayinSonucu(plan, sql, null);
   if (plan.degisiklikVar || plan.eslesen.isNotEmpty || plan.ozetler.isNotEmpty) {
-    await hedef.uygula(sql);
+    try {
+      await hedef.uygula(sql);
+    } on HedefHatasi catch (e) {
+      if (!e.belirsiz) rethrow;
+      throw HedefHatasi(
+        'yayının sonucu bilinmiyor (${e.mesaj}); uygulanmış olabilir. '
+        'Durumu görmek için --kuru ile yeniden çalıştırın.',
+        belirsiz: true,
+      );
+    }
   }
-  final d = await hedef.jsonSorgu(dogrulama ?? dogrulamaSql);
-  return YayinSonucu(plan, sql, (d as Map).cast<String, Object?>());
+  try {
+    final d = await hedef.jsonSorgu(dogrulama ?? dogrulamaSql);
+    if (d is! Map) throw HedefHatasi('doğrulama sonucu boş');
+    return YayinSonucu(plan, sql, d.cast<String, Object?>());
+  } on HedefHatasi catch (e) {
+    return YayinSonucu(plan, sql, null, dogrulamaHatasi: e.mesaj);
+  }
 }

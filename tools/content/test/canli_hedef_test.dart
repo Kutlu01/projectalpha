@@ -94,4 +94,46 @@ void main() {
     expect(v.token, 'proxy');
     expect(v.ad, contains('piagwjkicetmveipjvhx'));
   });
+
+  test('ag hatasi sonucu belirsiz sayilir', () async {
+    final h = CanliHedef(
+      ref: 'abc',
+      token: 't',
+      istemci: MockClient((_) async => throw http.ClientException('koptu')),
+    );
+    expect(h.uygula('select 1'), throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isTrue)));
+  });
+
+  test('json olmayan 2xx yanit anlasilir hata verir', () async {
+    final h = CanliHedef(
+      ref: 'abc',
+      token: 't',
+      istemci: MockClient((_) async => http.Response('<html>proxy</html>', 200)),
+    );
+    expect(
+      h.jsonSorgu('select 1'),
+      throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isTrue)),
+    );
+  });
+
+  test('zaman asimi', () async {
+    final h = CanliHedef(
+      ref: 'abc',
+      token: 't',
+      zamanAsimi: const Duration(milliseconds: 50),
+      istemci: MockClient((_) async {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        return http.Response('[]', 200);
+      }),
+    );
+    expect(
+      h.uygula('select 1'),
+      throwsA(isA<HedefHatasi>().having((e) => e.mesaj, 'mesaj', contains('zaman aşımı'))),
+    );
+  });
+
+  test('401 belirsiz degildir', () async {
+    final h = CanliHedef(ref: 'abc', token: 't', istemci: MockClient((_) async => http.Response('{}', 401)));
+    expect(h.uygula('select 1'), throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isFalse)));
+  });
 }

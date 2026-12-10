@@ -106,7 +106,7 @@ Future<int> _yayinla(String kok, ArgResults a) async {
     if (a.flag('kuru')) stdout.write('\n${s.sql}');
     return 0;
   } on HedefHatasi catch (e) {
-    stderr.writeln('YAYIN YAPILMADI: ${e.mesaj}');
+    stderr.writeln('${e.belirsiz ? 'YAYIN SONUCU BİLİNMİYOR' : 'YAYIN YAPILMADI'}: ${e.mesaj}');
     return 3;
   }
 }
@@ -127,10 +127,15 @@ void yayinRaporu(YayinSonucu s, IOSink o) {
   liste('Canlıda taslak (dokunulmadı)', p.canlidaTaslak);
   liste(p.sil ? 'Silindi' : 'Silinecek (--sil ile silinir)', p.silinecek);
   liste('Araç ağacında dosyada olmayan (silinmez)', p.aracFazla);
+  liste('Canlıda ama dosyada yayinda: false (gizlenmez, silinmez)', p.aracGizli);
   if (p.yazilacak.isEmpty && p.eslesen.isEmpty && !(p.sil && p.silinecek.isNotEmpty)) {
     o.writeln('Değişiklik yok.');
   }
   final d = s.dogrulama;
+  if (s.dogrulamaHatasi != null) {
+    o.writeln('Yayın uygulandı, ancak doğrulama okunamadı: ${s.dogrulamaHatasi}');
+    return;
+  }
   if (d == null) {
     o.writeln(
       'release: ${p.release} → ${p.release + (p.degisiklikVar ? 1 : 0)} (kuru çalıştırma, yazılmadı)',

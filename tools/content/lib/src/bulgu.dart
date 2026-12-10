@@ -2,12 +2,15 @@ enum Seviye { hata, uyari }
 
 /// Kontrol ya da yükleme sırasında bulunan bir sorun. [dosya] repo köküne göredir.
 class Bulgu {
-  Bulgu(this.seviye, this.dosya, this.satir, this.mesaj);
+  Bulgu(this.seviye, this.dosya, this.satir, this.mesaj, {this.rehber});
 
   final Seviye seviye;
   final String dosya;
   final int? satir;
   final String mesaj;
+
+  /// "onaylı içerik onaysız rehbere başvuruyor" bulgusunda başvurulan rehberin slug'ı.
+  final String? rehber;
 
   @override
   String toString() =>

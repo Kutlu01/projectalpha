@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -17,8 +18,11 @@ abstract class Hedef {
 }
 
 class HedefHatasi implements Exception {
-  HedefHatasi(this.mesaj);
+  HedefHatasi(this.mesaj, {this.belirsiz = false});
   final String mesaj;
+
+  /// İstek gönderildikten sonra yanıt alınamadı: işlem uygulanmış da olabilir, uygulanmamış da.
+  final bool belirsiz;
   @override
   String toString() => mesaj;
 }
@@ -78,13 +82,19 @@ class YerelHedef implements Hedef {
 /// Proje kimliği gizli değildir. Yetki `SUPABASE_ACCESS_TOKEN`'dan okunur; yoksa `proxy` gönderilir
 /// (bulut oturumunda başlığı ağ proxy'si ekler).
 class CanliHedef implements Hedef {
-  CanliHedef({String? ref, String? token, http.Client? istemci, Map<String, String>? ortam})
-    : ref = ref ?? (ortam ?? Platform.environment)['SUPABASE_PROJECT_REF'] ?? 'piagwjkicetmveipjvhx',
-      token = token ?? (ortam ?? Platform.environment)['SUPABASE_ACCESS_TOKEN'] ?? 'proxy',
-      _istemci = istemci ?? _varsayilanIstemci();
+  CanliHedef({
+    String? ref,
+    String? token,
+    http.Client? istemci,
+    Map<String, String>? ortam,
+    this.zamanAsimi = const Duration(minutes: 2),
+  }) : ref = ref ?? (ortam ?? Platform.environment)['SUPABASE_PROJECT_REF'] ?? 'piagwjkicetmveipjvhx',
+       token = token ?? (ortam ?? Platform.environment)['SUPABASE_ACCESS_TOKEN'] ?? 'proxy',
+       _istemci = istemci ?? _varsayilanIstemci();
 
   final String ref;
   final String token;
+  final Duration zamanAsimi;
   final http.Client _istemci;
 
   @override
@@ -100,13 +110,17 @@ class CanliHedef implements Hedef {
   Future<List<Object?>> _sorgu(String sql) async {
     http.Response r;
     try {
-      r = await _istemci.post(
-        Uri.parse('https://api.supabase.com/v1/projects/$ref/database/query'),
-        headers: {'Authorization': 'Bearer $token', 'Content-Type': 'application/json'},
-        body: jsonEncode({'query': sql}),
-      );
+      r = await _istemci
+          .post(
+            Uri.parse('https://api.supabase.com/v1/projects/$ref/database/query'),
+            headers: {'Authorization': 'Bearer $token', 'Content-Type': 'application/json'},
+            body: jsonEncode({'query': sql}),
+          )
+          .timeout(zamanAsimi);
+    } on TimeoutException {
+      throw HedefHatasi('canlı istek zaman aşımına uğradı (${zamanAsimi.inSeconds} sn)', belirsiz: true);
     } on Exception catch (e) {
-      throw HedefHatasi("Supabase'e bağlanılamadı: $e");
+      throw HedefHatasi("Supabase'e bağlanılamadı: $e", belirsiz: true);
     }
     final govde = utf8.decode(r.bodyBytes);
     if (r.statusCode == 401 || r.statusCode == 403) {
@@ -124,8 +138,13 @@ class CanliHedef implements Hedef {
       }
       throw HedefHatasi('canlı sorgu hatası (${r.statusCode}): $mesaj');
     }
-    final j = jsonDecode(govde);
-    return j is List ? j : const [];
+    try {
+      final j = jsonDecode(govde);
+      return j is List ? j : const [];
+    } on FormatException {
+      final kisa = govde.length > 200 ? '${govde.substring(0, 200)}…' : govde;
+      throw HedefHatasi('canlı yanıt okunamadı (${r.statusCode}): $kisa', belirsiz: true);
+    }
   }
 
   @override

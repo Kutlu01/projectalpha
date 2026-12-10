@@ -136,6 +136,15 @@ void main() {
       expect(planla(gercek, durum, sil: true).degisiklikVar, isTrue);
     });
 
+    test('bu yayinda yayinlanan taslak canlidaTaslak listesinde gorunmez', () {
+      final p = planla(
+        gercek,
+        bosDurum(ogeler: dosya, rehberDurumlari: {'motor-yagi-seviye-kontrolu': 'draft'}),
+      );
+      expect(p.yazilacak, ['rehber/motor-yagi-seviye-kontrolu']);
+      expect(p.canlidaTaslak, isEmpty);
+    });
+
     test('canlidaki taslak dokunulmaz ve silinmez', () {
       final p = planla(gercek, bosDurum(rehberDurumlari: {'baska-taslak': 'review'}), sil: true);
       expect(p.canlidaTaslak, ['baska-taslak']);
@@ -304,6 +313,64 @@ void main() {
         ),
       );
       expect(await db.jsonSorgu('select count(*) from guide'), 0);
+    });
+
+    test('onaysiz hale gelen bagli rehber diger yayinlari durdurmaz', () async {
+      final db = await testDb('icerik_yayin_bagli');
+      await yayinla(db, gercek);
+      final kok = gercekIcerikKopyasi(gercekKok);
+      degistir(kok, _rehber, 'tekrar çıkarın.', 'yeniden çıkarın.');
+      degistir(kok, 'content/isiklar/motor-ariza.yaml', 'bir arıza kaydetti.', 'bir arıza kaydetmiş.');
+      onayla(kok, ['motor-ariza'], tarih: '2026-12-10');
+      final s = await yayinla(db, yukle(kok).depo);
+      expect(s.plan.yazilacak, ['isik/motor-ariza']);
+      expect(s.plan.onayBekleyen, contains('rehber/motor-yagi-seviye-kontrolu'));
+    });
+
+    test('hic yayinlanmamis onaysiz rehbere bag yayini durdurur', () async {
+      final db = await testDb('icerik_yayin_bagli_yeni', seed: false);
+      final kok = gercekIcerikKopyasi(gercekKok);
+      degistir(kok, _rehber, 'tekrar çıkarın.', 'yeniden çıkarın.');
+      await expectLater(
+        yayinla(db, yukle(kok).depo),
+        throwsA(isA<HedefHatasi>().having((e) => e.mesaj, 'mesaj', contains('onaysız rehbere'))),
+      );
+      expect(await db.jsonSorgu('select count(*) from symptom'), 0);
+    });
+
+    test('dogrulama okunamazsa yayin uygulandi diye raporlanir', () async {
+      final db = await testDb('icerik_yayin_dogrulama', seed: false);
+      final s = await yayinla(db, gercek, dogrulama: 'select 1/0');
+      expect(s.dogrulama, isNull);
+      expect(s.dogrulamaHatasi, contains('division by zero'));
+      expect(await db.jsonSorgu('select get_content_release()'), 1);
+    });
+
+    test('canlida olan motor yayinda false olunca raporlanir', () async {
+      final db = await testDb('icerik_yayin_gizli');
+      await yayinla(db, gercek);
+      final kok = gercekIcerikKopyasi(gercekKok);
+      degistir(
+        kok,
+        'content/araclar.yaml',
+        '                sanziman: manuel\n',
+        '                sanziman: manuel\n                yayinda: false\n',
+      );
+      final s = await yayinla(db, yukle(kok).depo, kuru: true);
+      expect(s.plan.aracGizli, ['motor:$_motor']);
+    });
+
+    test('bagli rehber silinirken canli akis kopmaz', () async {
+      final db = await testDb('icerik_yayin_sil_bag');
+      await yayinla(db, gercek);
+      final kok = gercekIcerikKopyasi(gercekKok);
+      degistir(kok, 'content/belirtiler/yag-uyari-isigi-yandi.yaml', 'durum: onaylandi', 'durum: taslak');
+      File('$kok/$_rehber').deleteSync();
+      await expectLater(
+        yayinla(db, yukle(kok).depo, sil: true),
+        throwsA(isA<HedefHatasi>().having((e) => e.mesaj, 'mesaj', contains('yag-uyari-isigi-yandi'))),
+      );
+      expect(await db.jsonSorgu("select count(*) from guide where slug = 'motor-yagi-seviye-kontrolu'"), 1);
     });
   });
 }

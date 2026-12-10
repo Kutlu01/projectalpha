@@ -230,6 +230,19 @@ select jsonb_build_object(
   'isiklar', coalesce((select jsonb_agg(iso_code) from warning_light), '[]'::jsonb),
   'belirtiler', coalesce((select jsonb_agg(slug) from symptom), '[]'::jsonb),
   'sync', coalesce((select jsonb_object_agg(tur || '/' || anahtar, ozet) from content_sync), '{}'::jsonb),
+  'rehber_baglari', coalesce((select jsonb_object_agg(gslug, slist) from (
+      select g.slug as gslug, jsonb_agg(distinct s.slug) as slist from diag_node n
+      join guide g on g.id = n.result_guide_id join symptom s on s.id = n.symptom_id group by g.slug) x), '{}'::jsonb),
+  'arac_gizli', coalesce((select jsonb_agg(x) from (
+      select 'marka:' || slug as x from brand where slug = any(${sqlDizi(tumMarka)}) and slug <> all(${sqlDizi(markalar)})
+      union all select 'model:' || b.slug || '/' || m.slug from model m join brand b on b.id = m.brand_id
+        where b.slug || '/' || m.slug = any(${sqlDizi(tumModel)}) and b.slug || '/' || m.slug <> all(${sqlDizi(modeller)})
+      union all select 'nesil:' || b.slug || '/' || m.slug || '/' || g.slug from generation g
+        join model m on m.id = g.model_id join brand b on b.id = m.brand_id
+        where b.slug || '/' || m.slug || '/' || g.slug = any(${sqlDizi(tumNesil)})
+          and b.slug || '/' || m.slug || '/' || g.slug <> all(${sqlDizi(nesiller)})
+      union all select 'motor:' || slug from engine where slug = any(${sqlDizi(tumMotor)}) and slug <> all(${sqlDizi(motorlar)})
+    ) f), '[]'::jsonb),
   'arac_fazla', coalesce((select jsonb_agg(x) from (
       select 'aile:' || code as x from engine_family where code <> all(${sqlDizi(aileler)})
       union all select 'marka:' || slug from brand where slug <> all(${sqlDizi(tumMarka)})
