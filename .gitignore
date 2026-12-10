@@ -5,3 +5,8 @@ app/android/key.properties
 .superpowers/
 tools/content/.dart_tool/
 tools/content/.cikti/
+.env
+**/.env
+tools/visuals/.env
+tools/visuals/.cikti/
+tools/visuals/**/__pycache__/

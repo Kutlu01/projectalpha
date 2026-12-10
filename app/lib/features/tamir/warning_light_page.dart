@@ -5,16 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/models/vehicle_bundle.dart';
 import '../../data/providers.dart';
 import '../../ui/readable_text.dart';
+import '../../ui/warning_light_icon.dart';
 import '../common/retry_view.dart';
 
-const _colorOrder = ['kirmizi', 'sari', 'yesil', 'mavi'];
+export '../../ui/warning_light_icon.dart' show lightColor;
 
-Color lightColor(String c) => switch (c) {
-  'kirmizi' => const Color(0xFFDC2626),
-  'sari' => const Color(0xFFEAB308),
-  'yesil' => const Color(0xFF16A34A),
-  _ => const Color(0xFF2563EB),
-};
+const _colorOrder = ['kirmizi', 'sari', 'yesil', 'mavi'];
 
 String _groupTitle(String c) => switch (c) {
   'kirmizi' => 'Kırmızı · Hemen durun',
@@ -26,28 +22,6 @@ String _groupTitle(String c) => switch (c) {
 int _rank(String c) {
   final i = _colorOrder.indexOf(c);
   return i < 0 ? _colorOrder.length : i;
-}
-
-class _LightIcon extends StatelessWidget {
-  const _LightIcon({required this.color, this.size = 40});
-
-  final String color;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = lightColor(color);
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.14),
-        shape: BoxShape.circle,
-        border: Border.all(color: c, width: 2),
-      ),
-      child: Icon(Icons.emergency_outlined, color: c, size: size * 0.55),
-    );
-  }
 }
 
 /// Uyarı ışıkları listesi: kırmızı → sarı → yeşil/mavi gruplar, grup içinde önem sırası.
@@ -85,7 +59,7 @@ class WarningLightList extends ConsumerWidget {
             clipBehavior: Clip.antiAlias,
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              leading: _LightIcon(color: l.color),
+              leading: WarningLightIcon(isoCode: l.isoCode, color: l.color, media: l.media),
               title: Text(l.name),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/light/${l.isoCode}'),
@@ -134,7 +108,7 @@ class _LightBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: [
-        Center(child: _LightIcon(color: light.color, size: 84)),
+        Center(child: WarningLightIcon(isoCode: light.isoCode, color: light.color, size: 84, media: light.media)),
         const SizedBox(height: 16),
         Text(
           light.name,

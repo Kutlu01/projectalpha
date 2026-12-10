@@ -7,6 +7,7 @@ import 'package:projectalpha/ui/risk_badge.dart';
 import 'package:projectalpha/ui/step_visual.dart';
 import 'package:projectalpha/ui/theme.dart';
 import 'package:projectalpha/ui/vehicle_silhouette.dart';
+import 'package:projectalpha/ui/warning_light_icon.dart';
 
 Future<void> pump(WidgetTester t, Widget w) => t.pumpWidget(
   MaterialApp(
@@ -55,6 +56,10 @@ void main() {
     await pump(t, const VehicleSilhouette(bodyType: 'suv'));
     final svg = t.widget<SvgPicture>(find.byType(SvgPicture));
     expect((svg.bytesLoader as SvgAssetLoader).assetName, 'assets/silhouettes/suv.svg');
+
+    await pump(t, const VehicleSilhouette(bodyType: 'sw'));
+    final swSvg = t.widget<SvgPicture>(find.byType(SvgPicture));
+    expect((swSvg.bytesLoader as SvgAssetLoader).assetName, 'assets/silhouettes/wagon.svg');
   });
 
   testWidgets('ReadableText **kalın** parçayı kalın yazar', (t) async {
@@ -78,5 +83,14 @@ void main() {
   test('temalar: açık zemin ve tohum', () {
     expect(buildLightTheme().scaffoldBackgroundColor, const Color(0xFFF6F8FB));
     expect(buildDarkTheme().brightness, Brightness.dark);
+  });
+
+  testWidgets('WarningLightIcon bilinen kod için yerel SVG, bilinmeyen için yedek ikon kullanır', (t) async {
+    await pump(t, const WarningLightIcon(isoCode: 'yag-basinci', color: 'kirmizi'));
+    final svg = t.widget<SvgPicture>(find.byType(SvgPicture));
+    expect((svg.bytesLoader as SvgAssetLoader).assetName, 'assets/lights/yag-basinci.svg');
+
+    await pump(t, const WarningLightIcon(isoCode: 'bilinmeyen-kod', color: 'sari'));
+    expect(find.byIcon(Icons.emergency_outlined), findsOneWidget);
   });
 }

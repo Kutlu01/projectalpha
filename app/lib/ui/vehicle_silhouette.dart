@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 const bodyTypes = {'hatchback', 'sedan', 'suv', 'wagon'};
 
-/// Gövde tipine göre silüet dosyası; bilinmeyen tip `hatchback` sayılır.
-String silhouetteAsset(String bodyType) =>
-    'assets/silhouettes/${bodyTypes.contains(bodyType) ? bodyType : 'hatchback'}.svg';
+/// Gövde tipine göre silüet dosyası; `sw` -> `wagon`, bilinmeyen tip `hatchback` sayılır.
+String silhouetteAsset(String bodyType) {
+  final t = bodyType == 'sw' ? 'wagon' : bodyType;
+  return 'assets/silhouettes/${bodyTypes.contains(t) ? t : 'hatchback'}.svg';
+}
 
 /// Özgün, tek renkli araç silüeti. Ekranlar arası geçişte Hero ile taşınır.
 class VehicleSilhouette extends StatelessWidget {
