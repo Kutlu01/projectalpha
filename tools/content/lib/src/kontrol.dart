@@ -2,6 +2,7 @@ import 'package:yaml/yaml.dart';
 
 import 'bulgu.dart';
 import 'model.dart';
+import 'ozet.dart';
 
 /// Migration 20261209000006'daki kategori slug'ları.
 const kategoriler = {
@@ -20,6 +21,9 @@ const kategoriler = {
 
 const _riskliKelimeler = ['fren', 'airbag', 'hava yastığı', 'yakıt hattı', 'yüksek voltaj', 'kriko'];
 final _sayiBirim = RegExp(r'\d+([.,]\d+)?\s*(Nm|bar|psi|litre)\b');
+
+const yenidenOnayMesaji =
+    'onaylı ama içerik onaydan sonra değişmiş (ya da onay özeti yok); yeniden onay gerekiyor';
 
 String turkceKucuk(String s) => s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
 
@@ -64,9 +68,6 @@ List<bool>? _yol(Araclar a, Kapsam k) {
 }
 
 int _satir(YamlMap m, String alan) => (m.nodes[alan] ?? m).span.start.line + 1;
-
-/// Onaylı rehber mi? Task 3 bunu içerik özetiyle sıkılaştırır.
-bool Function(OnayliOge) rehberOnayli = (o) => o.durum == Durum.onaylandi;
 
 List<Bulgu> kontrolEt(IcerikDeposu depo) {
   final b = <Bulgu>[];
@@ -197,6 +198,12 @@ List<Bulgu> kontrolEt(IcerikDeposu depo) {
     if (i.medya != null) uyari(i.dosya, _satir(i.dugum, 'medya'), 'medya henüz yayınlanamaz: ${i.medya}');
   }
 
+  for (final o in depo.onayliOgeler) {
+    if (o.durum == Durum.onaylandi && !o.onayli) {
+      hata(o.dosya, _satir(o.dugum, 'durum'), yenidenOnayMesaji);
+    }
+  }
+
   for (final s in depo.belirtiler) {
     final d = s.dosya;
     if (!kategoriler.contains(s.kategori)) {
@@ -223,7 +230,7 @@ List<Bulgu> kontrolEt(IcerikDeposu depo) {
           final hedef = rehberler[n.rehber];
           if (hedef == null) {
             hata(d, n.satir, 'bilinmeyen rehber: ${n.rehber}');
-          } else if (s.durum == Durum.onaylandi && !rehberOnayli(hedef)) {
+          } else if (s.durum == Durum.onaylandi && !hedef.onayli) {
             hata(d, n.satir, 'onaylı içerik onaysız rehbere başvuruyor: ${n.rehber}');
           }
         }
