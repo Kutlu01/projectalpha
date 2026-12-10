@@ -1,0 +1,12 @@
+kod: yag-basinci
+durum: onaylandi
+ad: "Yağ basıncı uyarısı"
+renk: kirmizi
+onem: 3
+anlami: "Motor yağ basıncı düşük. Motor yeterince yağlanmıyor olabilir."
+ne_yapmali: "Güvenli bir yerde hemen durun ve motoru kapatın. Yağ seviyesini kontrol edin. Seviye normalse motoru çalıştırmayın, aracı çekici ile servise götürün."
+surulebilir: false
+onay:
+  tarih: 2026-12-10
+  not: seed.sql'den taşındı
+  ozet_hash: 22bbbfc3963580a0

@@ -1,0 +1,12 @@
+kod: lastik-basinci
+durum: onaylandi
+ad: "Lastik basıncı uyarısı"
+renk: sari
+onem: 2
+anlami: "Bir ya da daha fazla lastiğin basıncı düşük."
+ne_yapmali: "Lastiklerden biri gözle görülür şekilde inikse ya da hızla hava kaybediyorsa güvenli bir yerde hemen durun ve stepne veya tamir kitini kullanın. Değilse ilk fırsatta lastik basınçlarını soğukken ölçün ve sürücü kapısı kenarındaki etikette yazan değere getirin."
+surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: seed.sql'den taşındı
+  ozet_hash: 4864abf3095c7720

@@ -1,3 +1,5 @@
+-- İçeriğin asıl kaynağı content/ dosyalarıdır; bu dosya test veritabanı içindir. Fark, tools/content testi
+-- "seedli DB'ye ilk yayın hiçbir şey yazmaz" ile yakalanır.
 -- ÖRNEK VERİ: yayından önce usta tarafından doğrulanacak.
 -- Bu araca özel, doğrulanmamış sayısal değerler (yağ kapasitesi, lastik ölçüsü vb.) bilerek eklenmedi.
 

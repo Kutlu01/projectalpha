@@ -1,0 +1,31 @@
+slug: motor-yagi-seviye-kontrolu
+durum: onaylandi
+kategori: bakim-yag
+baslik: Motor yağı seviye kontrolü
+ozet: Yağ çubuğuyla motor yağı seviyesini doğru şekilde ölçün.
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+guvenlik: "Motor sıcakken egzoz ve motor parçaları yakabilir. Motor kapalıyken bile radyatör fanı kendiliğinden çalışabilir; ellerinizi ve kıyafetinizi fandan uzak tutun."
+uygulanir:
+  - motor_ailesi: K9K
+aletler:
+  - Temiz bez
+  - İş eldiveni
+adimlar:
+  - baslik: "Aracı hazırlayın"
+    metin: "Aracı **düz bir zemine** park edin, el frenini çekin ve motoru kapatın."
+  - baslik: "Bekleyin"
+    metin: "Yağın karterde toplanması için motoru kapattıktan sonra **en az 5–10 dakika** bekleyin."
+    uyari: "Motor sıcaksa parçalara dokunmayın."
+  - baslik: "Yağ çubuğunu çıkarın"
+    metin: "Kaputu açın. Genellikle sarı ya da turuncu tutamaklı yağ çubuğunu çekip çıkarın ve ucunu temiz bir bezle silin."
+  - baslik: "Ölçün"
+    metin: "Çubuğu sonuna kadar yerine itin, tekrar çıkarın. Yağ izi **MIN ile MAX işaretleri arasında** olmalıdır."
+  - baslik: "Sonucu değerlendirin"
+    metin: "Seviye MIN'e yakın ya da altındaysa araç kılavuzunda belirtilen özellikteki yağdan **az miktarda** ekleyip tekrar ölçün. MAX'ın üzerine çıkmayın. Seviye sık sık düşüyorsa ustaya gösterin."
+    uyari: "Fazla yağ da motora zarar verir."
+onay:
+  tarih: 2026-12-10
+  not: seed.sql'den taşındı
+  ozet_hash: 14f476bbf3c5847f

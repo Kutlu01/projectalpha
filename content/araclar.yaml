@@ -1,0 +1,27 @@
+# Araç ağacı: marka > model > nesil > motor. Motor slug'ları kullanıcı garajında saklanır, değiştirmeyin.
+# Henüz hazır olmayan bir düğüm için yayinda: false yazın.
+motor_aileleri:
+  - kod: K9K
+    ad: 1.5 dCi
+    yakit: dizel
+
+markalar:
+  - slug: renault
+    ad: Renault
+    sira: 1
+    modeller:
+      - slug: clio
+        ad: Clio
+        sira: 1
+        nesiller:
+          - slug: clio-5
+            ad: Clio 5
+            yil_baslangic: 2019
+            govde: [hatchback]
+            motorlar:
+              - slug: renault-clio-5-15dci-100
+                ad: 1.5 dCi 100 hp
+                aile: K9K
+                guc_hp: 100
+                sanziman: manuel
+                # Araca özel değerler (yağ kapasitesi vb.) doğrulanmış bir kaynakla eklenecek.
