@@ -1,0 +1,11 @@
+kod: ornek-isik
+durum: taslak
+ad: Örnek ışık
+renk: sari
+onem: 2
+anlami: Bir şey oldu.
+ne_yapmali: Ustaya gösterin.
+surulebilir: true
+notlar:
+  - model: renault/clio
+    metin: Clio'da farklı yanar.

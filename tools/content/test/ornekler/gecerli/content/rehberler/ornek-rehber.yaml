@@ -1,0 +1,25 @@
+slug: ornek-rehber
+durum: taslak
+kategori: bakim-yag
+baslik: Örnek rehber
+ozet: Örnek özet.
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+guvenlik: Dikkatli olun.
+uygulanir:
+  - motor_ailesi: K9K
+aletler:
+  - Temiz bez
+  - ad: İş eldiveni
+    not: isteğe bağlı
+parcalar:
+  - tur: Motor yağı
+    ozellik: Kılavuzdaki viskozite
+    miktar: gerekirse
+adimlar:
+  - baslik: Hazırlık
+    metin: Aracı **düz bir zemine** park edin.
+  - baslik: Ölçüm
+    metin: Çubuğu çıkarın.
+    uyari: Sıcak parçalara dokunmayın.
