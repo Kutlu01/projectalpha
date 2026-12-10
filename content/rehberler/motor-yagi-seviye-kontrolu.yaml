@@ -11,6 +11,12 @@ uygulanir:
   - motor_ailesi: K9K
   - motor_ailesi: H4B
   - motor_ailesi: H4D
+  - motor_ailesi: H5H
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: FIRE14
+  - motor_ailesi: M15A
+  - motor_ailesi: 2ZR
 aletler:
   - Temiz bez
   - İş eldiveni
@@ -29,5 +35,5 @@ adimlar:
     uyari: "Fazla yağ da motora zarar verir."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: c9721112a173513d
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: 32b7546cd89ac586

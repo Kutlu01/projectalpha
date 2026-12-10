@@ -1,6 +1,6 @@
 slug: bakim-uyarisi-sifirlama
 durum: onaylandi
-inceleme_notu: "Clio 4 ve Clio 5'te bakım uyarısını sıfırlama menüsü ve adımları kılavuzdan teyit edilip somut adımlar yazılmalı."
+inceleme_notu: "Araçlarda (Clio, Megane, Egea, Corolla) bakım uyarısını sıfırlama menüsü ve adımları kılavuzdan teyit edilip somut adımlar yazılmalı."
 kategori: bakim-ic-aksam
 baslik: "Bakım uyarısı sıfırlama"
 ozet: "Bakım yapıldıktan sonra göstergedeki bakım hatırlatıcısını sıfırlayın."
@@ -10,6 +10,9 @@ kendin_yap: true
 uygulanir:
   - nesil: renault/clio/clio-5
   - nesil: renault/clio/clio-4
+  - nesil: renault/megane/megane-4
+  - nesil: fiat/egea/egea
+  - nesil: toyota/corolla/corolla-e210
 adimlar:
   - baslik: "Bakımın yapıldığından emin olun"
     metin: "Bakım uyarısını yalnızca bakım gerçekten yapıldıktan sonra sıfırlayın. Sıfırlanan uyarı bir sonraki bakımı yeni tarihten itibaren hesaplar."
@@ -21,5 +24,5 @@ adimlar:
     metin: "Kontağı kapatıp açın. Bakım uyarısı sönmüş ve bir sonraki bakıma kalan süre ya da km görünüyor olmalıdır. Sönmezse ustaya sıfırlatın."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: 65055d37e204dadf
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: 29f3affd9ad9d945

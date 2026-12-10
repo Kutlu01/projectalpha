@@ -1,6 +1,6 @@
 slug: buji-degisimi
 durum: onaylandi
-inceleme_notu: "0.9 TCe ve 1.0 TCe için buji tipi ve değişim aralığı kılavuzdan teyit edilmeli."
+inceleme_notu: "Her benzinli motor için buji tipi ve değişim aralığı kılavuzdan teyit edilmeli."
 kategori: bakim-motor
 baslik: "Buji değişimi (ustaya bırakın)"
 ozet: "Yıpranmış bujiler motorun teklemesine ve yakıt tüketiminin artmasına yol açar. Ne zaman değişeceğini ve ustaya ne söyleyeceğinizi öğrenin."
@@ -10,18 +10,22 @@ kendin_yap: false
 uygulanir:
   - motor_ailesi: H4B
   - motor_ailesi: H4D
+  - motor_ailesi: H5H
+  - motor_ailesi: FIRE14
+  - motor_ailesi: M15A
+  - motor_ailesi: 2ZR
 adimlar:
   - baslik: "Belirtileri tanıyın"
     metin: "Bujiler yıprandığında motor rölantide sarsılır, hızlanırken tekler, soğukta zor çalışır ve yakıt tüketimi artar. Motor arıza lambası yanıp sönüyorsa ateşleme atlıyor olabilir; hızınızı düşürüp hemen ustaya gidin."
   - baslik: "Değişim zamanını takip edin"
-    metin: "Bujilerin değişim aralığı kılavuzun bakım tablosunda km ve yıl olarak yazar. Turbolu motorlarda bujiler daha çabuk yıpranabilir."
+    metin: "Bujilerin değişim aralığı kılavuzun bakım tablosunda km ve yıl olarak yazar. Turbolu motorlarda bujiler daha çabuk yıpranabilir; bazı motorlarda ise uzun ömürlü (iridyum) bujiler kullanılır."
   - baslik: "Neden ustaya bırakın"
-    metin: "Bu motorlarda bujiler ateşleme bobinlerinin altındadır ve belirli bir sıkma torkuyla takılmaları gerekir. Fazla sıkılan buji silindir kapağının dişlerine zarar verir; az sıkılan buji gevşer. Bu yüzden değişimi ustaya yaptırın."
+    metin: "Birçok modern motorda bujiler ateşleme bobinlerinin altındadır. Bütün bujiler belirli bir sıkma torkuyla takılmaları gerekir. Fazla sıkılan buji silindir kapağının dişlerine zarar verir; az sıkılan buji gevşer. Bu yüzden değişimi ustaya yaptırın."
   - baslik: "Doğru bujiyi isteyin"
     metin: "Ustadan aracınızın motoruna uygun, kılavuzda belirtilen tipte buji takmasını isteyin. Motordaki bütün bujiler aynı anda değişmelidir."
   - baslik: "Teslim alırken kontrol edin"
     metin: "Motor ilk çalıştırmada düzgün ve sarsıntısız çalışmalı, motor arıza lambası yanmamalıdır. Değişimi ve km'yi servis kaydına yazdırın."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: c1163f7a62274f44
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: 5a42c207b879fcee

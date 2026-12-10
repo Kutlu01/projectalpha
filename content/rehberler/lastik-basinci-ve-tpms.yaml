@@ -1,6 +1,6 @@
 slug: lastik-basinci-ve-tpms
 durum: onaylandi
-inceleme_notu: "Clio 4 ve Clio 5'te lastik basıncı uyarısının sıfırlama menüsünün adı ve yeri kılavuzdan teyit edilmeli."
+inceleme_notu: "Araçlarda (Clio, Megane, Egea, Corolla) lastik basıncı uyarısının sıfırlama menüsünün adı ve yeri kılavuzdan teyit edilmeli."
 kategori: bakim-dis-aksam
 baslik: "Lastik basıncı kontrolü ve uyarı sıfırlama"
 ozet: "Doğru lastik basıncı güvenliği artırır, yakıt tüketimini düşürür ve lastiğin ömrünü uzatır."
@@ -10,6 +10,9 @@ kendin_yap: true
 uygulanir:
   - nesil: renault/clio/clio-5
   - nesil: renault/clio/clio-4
+  - nesil: renault/megane/megane-4
+  - nesil: fiat/egea/egea
+  - nesil: toyota/corolla/corolla-e210
 aletler:
   - ad: Lastik basınç göstergesi
     not: "akaryakıt istasyonundaki hava makinesi de olur"
@@ -28,5 +31,5 @@ adimlar:
     metin: "Kısa süre sonra uyarı yeniden yanıyorsa lastiklerden biri hava kaçırıyordur. Lastikçiye ya da ustaya gösterin."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: "0724138283357827"
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: 00c5d929a31500b7

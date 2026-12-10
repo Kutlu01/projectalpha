@@ -1,6 +1,6 @@
 slug: motor-yagi-degisimi
 durum: onaylandi
-inceleme_notu: "Bu motor için yağ özelliği ve değişim aralığı kılavuzdan teyit edilip istenirse araç değerlerine eklenebilir."
+inceleme_notu: "Her motor için yağ özelliği ve değişim aralığı kılavuzdan teyit edilip istenirse araç değerlerine eklenebilir."
 kategori: bakim-yag
 baslik: "Motor yağı değişimi (ustaya bırakın)"
 ozet: "Yağ değişimi aracın altına girmeyi gerektirir. Ustaya ne yaptıracağınızı ve neyi kontrol edeceğinizi öğrenin."
@@ -9,6 +9,8 @@ sure_dk: 45
 kendin_yap: false
 uygulanir:
   - motor_ailesi: K9K
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
 adimlar:
   - baslik: "Zamanını takip edin"
     metin: "Yağ değişimi kılavuzdaki bakım aralığında ya da gösterge bakım uyarısı verdiğinde yapılır. Kısa şehir içi yollarda ve tozlu ortamda daha sık değiştirmek gerekebilir; bunu ustanıza sorun."
@@ -22,5 +24,5 @@ adimlar:
     metin: "Ustadan gösterge bakım uyarısını sıfırlamasını isteyin. Fatura ya da servis kaydında kullanılan yağın adı, miktarı ve aracın km'si yazmalıdır."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: 2fe62ac1135d3870
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: b72884eaef460119

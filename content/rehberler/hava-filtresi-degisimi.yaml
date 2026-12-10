@@ -1,6 +1,6 @@
 slug: hava-filtresi-degisimi
 durum: onaylandi
-inceleme_notu: "1.5 dCi, 0.9 TCe ve 1.0 TCe motorlarda filtre kutusunun yeri ve açılış şekli (mandal/vida) bir araç üzerinde teyit edilmeli."
+inceleme_notu: "Bütün motorlarda filtre kutusunun yeri ve açılış şekli (mandal/vida) bir araç üzerinde teyit edilmeli."
 kategori: bakim-motor
 baslik: "Motor hava filtresi değişimi"
 ozet: "Tıkanmış hava filtresi yakıt tüketimini artırır ve motor gücünü düşürür. Filtre kutusu çoğu zaman alet gerektirmeden açılır."
@@ -11,6 +11,12 @@ uygulanir:
   - motor_ailesi: K9K
   - motor_ailesi: H4B
   - motor_ailesi: H4D
+  - motor_ailesi: H5H
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: FIRE14
+  - motor_ailesi: M15A
+  - motor_ailesi: 2ZR
 aletler:
   - İş eldiveni
   - Temiz bez
@@ -36,5 +42,5 @@ adimlar:
     metin: "Motoru çalıştırın. Alışılmadık bir ıslık sesi geliyorsa kapak tam kapanmamıştır; motoru kapatıp yeniden kontrol edin."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: d427d676c50a4ac4
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: 0744c0944acf4ebf

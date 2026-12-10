@@ -11,6 +11,25 @@ motor_aileleri:
   - kod: H4D
     ad: 1.0 TCe
     yakit: benzin
+  - kod: H5H
+    ad: 1.3 TCe
+    yakit: benzin
+  # Fiat ve Toyota aileleri için kısa iç kodlar kullanıldı (motor adı ekranda görünür).
+  - kod: MJT13
+    ad: 1.3 Multijet
+    yakit: dizel
+  - kod: MJT16
+    ad: 1.6 Multijet
+    yakit: dizel
+  - kod: FIRE14
+    ad: 1.4 Fire
+    yakit: benzin
+  - kod: M15A
+    ad: 1.5 Dynamic Force
+    yakit: benzin
+  - kod: 2ZR
+    ad: 1.8 Hybrid
+    yakit: hibrit
 
 markalar:
   - slug: renault
@@ -53,3 +72,73 @@ markalar:
                 aile: H4B
                 guc_hp: 90
                 sanziman: manuel
+      - slug: megane
+        ad: Megane
+        sira: 2
+        nesiller:
+          - slug: megane-4
+            ad: Megane 4
+            yil_baslangic: 2016
+            govde: [hatchback, sedan, sw]
+            motorlar:
+              - slug: renault-megane-4-15dci-110
+                ad: 1.5 dCi 110 hp
+                aile: K9K
+                guc_hp: 110
+                sanziman: manuel
+              - slug: renault-megane-4-13tce-140
+                ad: 1.3 TCe 140 hp
+                aile: H5H
+                guc_hp: 140
+                sanziman: edc
+  - slug: fiat
+    ad: Fiat
+    sira: 2
+    modeller:
+      - slug: egea
+        ad: Egea
+        sira: 1
+        nesiller:
+          - slug: egea
+            ad: Egea
+            yil_baslangic: 2015
+            govde: [sedan, hatchback, sw]
+            motorlar:
+              - slug: fiat-egea-13mjt-95
+                ad: 1.3 Multijet 95 hp
+                aile: MJT13
+                guc_hp: 95
+                sanziman: manuel
+              - slug: fiat-egea-16mjt-120
+                ad: 1.6 Multijet 120 hp
+                aile: MJT16
+                guc_hp: 120
+                sanziman: manuel
+              - slug: fiat-egea-14fire-95
+                ad: 1.4 Fire 95 hp
+                aile: FIRE14
+                guc_hp: 95
+                sanziman: manuel
+  - slug: toyota
+    ad: Toyota
+    sira: 3
+    modeller:
+      - slug: corolla
+        ad: Corolla
+        sira: 1
+        nesiller:
+          - slug: corolla-e210
+            ad: Corolla (E210)
+            yil_baslangic: 2019
+            govde: [sedan, hatchback]
+            motorlar:
+              - slug: toyota-corolla-e210-15-125
+                ad: 1.5 Dynamic Force 125 hp
+                aile: M15A
+                guc_hp: 125
+                sanziman: cvt
+              - slug: toyota-corolla-e210-18hybrid-122
+                ad: 1.8 Hybrid 122 hp
+                aile: 2ZR
+                guc_hp: 122
+                sanziman: cvt

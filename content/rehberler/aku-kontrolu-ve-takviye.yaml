@@ -1,6 +1,6 @@
 slug: aku-kontrolu-ve-takviye
 durum: onaylandi
-inceleme_notu: "Clio 4 ve Clio 5'te akünün ve takviye bağlantı noktalarının (artı ucu, şase noktası) yeri kılavuzdan teyit edilmeli."
+inceleme_notu: "Araçlarda (Clio, Megane, Egea, Corolla) akünün ve takviye bağlantı noktalarının (artı ucu, şase noktası) yeri kılavuzdan teyit edilmeli."
 kategori: bakim-motor
 baslik: "Akü kontrolü ve takviye ile çalıştırma"
 ozet: "Akünün durumunu gözle kontrol edin ve akü bittiğinde aracı takviye kablosuyla güvenle çalıştırın."
@@ -11,6 +11,9 @@ guvenlik: "Akü patlayıcı gaz ve aşındırıcı asit içerebilir. Gözlük ve
 uygulanir:
   - nesil: renault/clio/clio-5
   - nesil: renault/clio/clio-4
+  - nesil: renault/megane/megane-4
+  - nesil: fiat/egea/egea
+  - nesil: toyota/corolla/corolla-e210
 aletler:
   - İş eldiveni
   - ad: Takviye kablosu
@@ -31,7 +34,9 @@ adimlar:
     metin: "Kabloları **bağladığınız sıranın tersiyle** sökün: önce siyahın şase ucu, sonra siyahın diğer ucu, sonra kırmızılar. Uçları birbirine değdirmeyin."
   - baslik: "Aküyü şarj ettirin"
     metin: "Aracı durdurmadan en az yarım saat sürün. Akü kısa sürede yine biterse ustaya akü ve şarj sistemini ölçtürün."
+  - baslik: "Hibrit araçlarda"
+    metin: "Hibrit araçlarda takviye, kılavuzda gösterilen 12 volt bağlantı noktasından yapılır. **Turuncu kablolu yüksek voltaj parçalarına dokunmayın.** Hibrit aracı başka bir aracı takviye etmek için kullanmayın; kılavuz izin vermiyorsa sisteme zarar verebilir."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: a72acdff0b26689f
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: 166d5aa6fd4acff8

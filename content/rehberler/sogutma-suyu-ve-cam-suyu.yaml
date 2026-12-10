@@ -10,6 +10,9 @@ guvenlik: "Soğutma suyu zehirlidir; tatlı tadı çocukları ve hayvanları çe
 uygulanir:
   - nesil: renault/clio/clio-5
   - nesil: renault/clio/clio-4
+  - nesil: renault/megane/megane-4
+  - nesil: fiat/egea/egea
+  - nesil: toyota/corolla/corolla-e210
 aletler:
   - Temiz bez
   - İş eldiveni
@@ -27,5 +30,5 @@ adimlar:
     metin: "Cam suyu deposunun kapağında cam ve fıskiye simgesi bulunur. Depoyu cam suyuyla doldurun. Kışın donmaya karşı antifrizli cam suyu kullanın; yalnızca su kullanmayın."
 onay:
   tarih: 2026-12-10
-  not: "üçüncü dalga: Clio 4 ve benzinli motorlar"
-  ozet_hash: 0b210553b1087c5a
+  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
+  ozet_hash: 31c3ddfd61771303
