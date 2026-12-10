@@ -97,3 +97,13 @@ guvenlik?`
 - Kısa paragraflar, adım başına tek iş. `**kalın**` yalnızca önemli uyarılarda.
 - Marka logosu ya da üretici materyali (kılavuz görselleri, metin kopyası) kullanılmaz.
 - Arıza akışında her yol, kullanıcıyı ya güvenli bir kontrolle bitirir ya da ustaya yönlendirir.
+
+## Önizleme teslimi
+
+1. `dart run bin/icerik.dart onizleme` (ya da `--hepsi`, ya da `<slug>...`) çalıştırılır. Çıktı
+   `tools/content/.cikti/onizleme.html` dosyasına yazılır; bu klasör git dışındadır.
+2. Claude sayfayı claude.ai'da **özel** bir sayfa (artifact) olarak yayınlar ve bağlantıyı proje sahibine verir.
+   Sayfa telefonda okunur.
+3. Sonraki önizlemeler aynı sayfanın yeni sürümü olarak yayınlanır (artifact `ec0189ca-2392-4dee-b42c-470dcfca13f0`,
+   başlık "İçerik önizleme"), böylece bağlantı değişmez.
+4. Proje sahibi sohbette "onaylandı" ya da düzeltme notu yazar; onayı dosyaya `onayla` ile Claude işler.

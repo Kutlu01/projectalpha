@@ -6,18 +6,21 @@ import 'package:icerik/src/kok.dart';
 import 'package:icerik/src/kontrol.dart';
 import 'package:icerik/src/hedef.dart';
 import 'package:icerik/src/onayla.dart';
+import 'package:icerik/src/onizleme.dart';
 import 'package:icerik/src/yayin.dart';
 import 'package:icerik/src/yukle.dart';
 
 const _kullanim = '''Kullanım: dart run bin/icerik.dart <komut>
 Komutlar:
   kontrol                                   içerik dosyalarını denetler
+  onizleme [--hepsi | <slug|kod>...]        önizleme sayfası üretir (tools/content/.cikti/onizleme.html)
   onayla <slug|kod>... [--not "metin"]      öğeleri onaylar (durum, tarih, içerik özeti)
   yayinla --hedef yerel|canli [--kuru] [--sil] [--db ad]
                                             onaylı içeriği tek işlemde yayınlar''';
 
 Future<void> main(List<String> argumanlar) async {
   final p = ArgParser()..addCommand('kontrol');
+  p.addCommand('onizleme', ArgParser()..addFlag('hepsi', negatable: false));
   p.addCommand('onayla', ArgParser()..addOption('not', help: 'onay notu'));
   p.addCommand(
     'yayinla',
@@ -43,6 +46,8 @@ Future<void> main(List<String> argumanlar) async {
   switch (komut.name) {
     case 'kontrol':
       exit(_kontrol(kok));
+    case 'onizleme':
+      exit(_onizleme(kok, komut));
     case 'onayla':
       exit(_onayla(kok, komut));
     case 'yayinla':
@@ -137,4 +142,19 @@ void yayinRaporu(YayinSonucu s, IOSink o) {
   for (final e in motorlar.entries) {
     o.writeln('${e.key}: ${e.value} rehber');
   }
+}
+
+int _onizleme(String kok, ArgResults a) {
+  final r = yukle(kok);
+  final bulgular = [...r.bulgular, ...kontrolEt(r.depo)];
+  final html = onizlemeHtml(
+    r.depo,
+    bulgular,
+    hepsi: a.flag('hepsi'),
+    secili: a.rest.isEmpty ? null : a.rest.toSet(),
+  );
+  final f = File('$kok/tools/content/.cikti/onizleme.html')..createSync(recursive: true);
+  f.writeAsStringSync(html);
+  stdout.writeln('yazıldı: ${f.path}');
+  return 0;
 }
