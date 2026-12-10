@@ -1,5 +1,5 @@
 slug: hava-filtresi-degisimi
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5 1.5 dCi'de filtre kutusunun yeri ve açılış şekli (mandal/vida) bir araç üzerinde teyit edilmeli."
 kategori: bakim-motor
 baslik: "Motor hava filtresi değişimi"
@@ -32,3 +32,7 @@ adimlar:
     metin: "Yeni filtreyi eskisiyle aynı yönde, kenarları tam oturacak şekilde yerleştirin. Kapağı kapatıp bütün mandalların ya da vidaların yerine oturduğunu kontrol edin."
   - baslik: "Kontrol edin"
     metin: "Motoru çalıştırın. Alışılmadık bir ıslık sesi geliyorsa kapak tam kapanmamıştır; motoru kapatıp yeniden kontrol edin."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: 0c6e92f5089119c8

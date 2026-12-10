@@ -1,5 +1,5 @@
 slug: silecek-degisimi
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5'te silecekleri kaldırmak için servis konumu gerekip gerekmediği kılavuzdan teyit edilmeli."
 kategori: bakim-dis-aksam
 baslik: "Silecek lastiği değişimi"
@@ -28,3 +28,7 @@ adimlar:
     metin: "Yeni sileceği aynı yönde kola geçirip 'klik' sesi gelene kadar itin. Hafifçe çekerek oturduğunu kontrol edin."
   - baslik: "Kolu indirin ve deneyin"
     metin: "Kolu yavaşça cama indirin. Cam suyuyla çalıştırıp çizgi bırakmadan sildiğini kontrol edin."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: ad8cb89c6375bf49

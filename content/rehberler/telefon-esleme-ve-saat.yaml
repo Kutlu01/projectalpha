@@ -1,5 +1,5 @@
 slug: telefon-esleme-ve-saat
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5 multimedya (Easy Link) menü adları kılavuzdan teyit edilmeli."
 kategori: bakim-ic-aksam
 baslik: "Telefon eşleme ve saat ayarı"
@@ -24,3 +24,7 @@ adimlar:
     metin: "Saat çoğu zaman telefondan ya da GPS'ten kendiliğinden alınır. Yanlışsa multimedya ekranındaki sistem ya da tarih/saat ayarlarından otomatik ayarı açın ya da saati elle girin."
   - baslik: "Bağlanmıyorsa"
     metin: "Telefonda ve araçta eski eşleşmeyi silip yeniden deneyin. Telefonun ve aracın yazılımı güncel değilse sorun çıkabilir; sürmüyorsa yetkili servise sorun."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: 3500652b423ba473

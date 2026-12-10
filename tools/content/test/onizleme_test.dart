@@ -1,4 +1,3 @@
-import 'package:icerik/src/kok.dart';
 import 'package:icerik/src/kontrol.dart';
 import 'package:icerik/src/model.dart';
 import 'package:icerik/src/onizleme.dart';
@@ -8,7 +7,7 @@ import 'package:test/test.dart';
 import 'yardimci/repo.dart';
 
 void main() {
-  final r = yukle(repoKoku());
+  final r = yukle(seedKoku());
   final depo = r.depo;
   final bulgular = [...r.bulgular, ...kontrolEt(depo)];
 
@@ -91,7 +90,7 @@ void main() {
   });
 
   test('yeniden onay gerekiyor rozeti', () {
-    final kok = gercekIcerikKopyasi(repoKoku());
+    final kok = gercekIcerikKopyasi(seedKoku());
     degistir(kok, 'content/isiklar/motor-ariza.yaml', 'bir arıza kaydetti.', 'bir arıza kaydetmiş.');
     final d = yukle(kok).depo;
     final h = onizlemeHtml(d, kontrolEt(d));

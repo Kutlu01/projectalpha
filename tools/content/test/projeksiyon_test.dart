@@ -1,5 +1,4 @@
 import 'package:icerik/src/hedef.dart';
-import 'package:icerik/src/kok.dart';
 import 'package:icerik/src/onayla.dart';
 import 'package:icerik/src/ozet.dart';
 import 'package:icerik/src/projeksiyon.dart';
@@ -10,7 +9,7 @@ import 'yardimci/db.dart';
 import 'yardimci/repo.dart';
 
 void main() {
-  final gercek = yukle(repoKoku()).depo;
+  final gercek = yukle(seedKoku()).depo;
 
   test('dosya projeksiyonu yalniz onaylilari icerir', () {
     expect(dosyaProjeksiyonu(gercek).keys.toSet(), {

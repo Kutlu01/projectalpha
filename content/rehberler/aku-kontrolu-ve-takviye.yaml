@@ -1,5 +1,5 @@
 slug: aku-kontrolu-ve-takviye
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5'te akünün ve takviye bağlantı noktalarının (artı ucu, şase noktası) yeri kılavuzdan teyit edilmeli."
 kategori: bakim-motor
 baslik: "Akü kontrolü ve takviye ile çalıştırma"
@@ -30,3 +30,7 @@ adimlar:
     metin: "Kabloları **bağladığınız sıranın tersiyle** sökün: önce siyahın şase ucu, sonra siyahın diğer ucu, sonra kırmızılar. Uçları birbirine değdirmeyin."
   - baslik: "Aküyü şarj ettirin"
     metin: "Aracı durdurmadan en az yarım saat sürün. Akü kısa sürede yine biterse ustaya akü ve şarj sistemini ölçtürün."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: fa8fe2b7e2c5969b

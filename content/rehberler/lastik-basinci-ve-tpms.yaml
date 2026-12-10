@@ -1,5 +1,5 @@
 slug: lastik-basinci-ve-tpms
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5'te lastik basıncı uyarısının sıfırlama menüsünün adı ve yeri kılavuzdan teyit edilmeli."
 kategori: bakim-dis-aksam
 baslik: "Lastik basıncı kontrolü ve uyarı sıfırlama"
@@ -25,3 +25,7 @@ adimlar:
     metin: "Basınçları ayarladıktan sonra lastik basıncı uyarı sistemini sıfırlayın. Clio 5'te bu genellikle gösterge ya da multimedya ekranındaki araç ayarları menüsünden yapılır; adımlar kılavuzda yazar. **Sıfırlamayı yalnızca basınçlar doğruyken yapın.**"
   - baslik: "Uyarı yeniden yanarsa"
     metin: "Kısa süre sonra uyarı yeniden yanıyorsa lastiklerden biri hava kaçırıyordur. Lastikçiye ya da ustaya gösterin."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: 842a3fdd83c343dd

@@ -1,5 +1,5 @@
 slug: stepne-ve-tamir-kiti
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5'te stepne/kit donanımı ve kriko kaldırma noktaları kılavuzdan teyit edilmeli."
 kategori: tamir-yuruyen
 baslik: "Patlak lastik: stepne ya da tamir kiti"
@@ -31,3 +31,7 @@ adimlar:
     uyari: "**Kriko ile kalkmış aracın altına hiçbir zaman girmeyin.** Krikoyu yalnızca düz ve sağlam zeminde kullanın."
   - baslik: "Lastikçiye gidin"
     metin: "İnce (yedek tipi) stepnelerde hız sınırı üzerinde yazar. İlk fırsatta lastikçiye gidin ve bijon sıkılığını kontrol ettirin."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: 756d0c1bb3d0a601

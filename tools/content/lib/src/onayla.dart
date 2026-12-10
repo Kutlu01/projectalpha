@@ -25,14 +25,20 @@ List<String> onayla(String repoKoku, List<String> anahtarlar, {required String t
     secilen.add(o);
   }
 
-  final hatalar = kontrolEt(r.depo).where((b) => b.seviye == Seviye.hata && b.mesaj != yenidenOnayMesaji);
+  final anahtarSet = anahtarlar.toSet();
+  // Aynı komutta onaylanan rehbere bağ hata sayılmaz; onaysız bağlar aşağıda ayrıca reddedilir.
+  final hatalar = kontrolEt(r.depo).where(
+    (b) =>
+        b.seviye == Seviye.hata &&
+        b.mesaj != yenidenOnayMesaji &&
+        !(b.rehber != null && anahtarSet.contains(b.rehber)),
+  );
   for (final o in secilen) {
     final kendi = hatalar.where((b) => b.dosya == o.dosya);
     if (kendi.isNotEmpty) {
       throw StateError('${o.anahtar}: önce kontrol hatalarını düzeltin\n${kendi.join('\n')}');
     }
     if (o is Belirti) {
-      final anahtarSet = anahtarlar.toSet();
       for (final slug in _rehberSluglari(o.akis)) {
         final hedef = ogeler[slug];
         if (hedef != null && !hedef.onayli && !anahtarSet.contains(slug)) {

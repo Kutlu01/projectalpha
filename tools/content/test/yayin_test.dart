@@ -68,7 +68,7 @@ Object? kimliksiz(Object? bundle) {
 Object? fixture(String ad) => jsonDecode(File('${repoKoku()}/app/test/fixtures/$ad').readAsStringSync());
 
 void main() {
-  final gercekKok = repoKoku();
+  final gercekKok = seedKoku();
   final gercek = yukle(gercekKok).depo;
   final dosya = dosyaProjeksiyonu(gercek);
 

@@ -1,5 +1,5 @@
 slug: sogutma-suyu-ve-cam-suyu
-durum: taslak
+durum: onaylandi
 kategori: bakim-motor
 baslik: "Soğutma suyu ve cam suyu kontrolü"
 ozet: "Soğutma suyu ve cam suyu seviyelerini kontrol edin ve gerektiğinde güvenle tamamlayın."
@@ -24,3 +24,7 @@ adimlar:
     metin: "Soğutma suyu sık sık azalıyorsa bir yerden sızıyordur ya da motor içinde yanıyordur. Aracın altında renkli bir damla var mı bakın ve ustaya gösterin."
   - baslik: "Cam suyunu kontrol edin"
     metin: "Cam suyu deposunun kapağında cam ve fıskiye simgesi bulunur. Depoyu cam suyuyla doldurun. Kışın donmaya karşı antifrizli cam suyu kullanın; yalnızca su kullanmayın."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: 4983e51241f90a61

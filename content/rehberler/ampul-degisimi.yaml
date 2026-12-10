@@ -1,5 +1,5 @@
 slug: ampul-degisimi
-durum: taslak
+durum: onaylandi
 kategori: tamir-dis-aksam
 baslik: "Ampul değişimi"
 ozet: "Yanmayan bir ampul hem görüşü hem görünürlüğü azaltır. Hangi lambanın değiştirilebileceğini öğrenin ve basit olanları kendiniz değiştirin."
@@ -29,3 +29,7 @@ adimlar:
     uyari: "Ampul yeni kapatıldıysa sıcak olabilir; birkaç dakika bekleyin."
   - baslik: "Deneyin"
     metin: "Kapağı takmadan önce lambayı yakıp deneyin. Çalışıyorsa kapağı sıkıca kapatın; açık kalan kapaktan farın içine nem girer."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: c3d7fcfd0999d7d8

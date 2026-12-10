@@ -1,5 +1,5 @@
 slug: bakim-uyarisi-sifirlama
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5'te bakım uyarısını sıfırlama menüsü ve adımları kılavuzdan teyit edilip somut adımlar yazılmalı."
 kategori: bakim-ic-aksam
 baslik: "Bakım uyarısı sıfırlama"
@@ -18,3 +18,7 @@ adimlar:
     metin: "Bakım menüsünde sıfırlama seçeneğini seçin ve onaylayın. Bazı araçlarda bunun için kontak açıkken ve motor çalışmıyorken bir düğmeye birkaç saniye basılı tutmak gerekir."
   - baslik: "Kontrol edin"
     metin: "Kontağı kapatıp açın. Bakım uyarısı sönmüş ve bir sonraki bakıma kalan süre ya da km görünüyor olmalıdır. Sönmezse ustaya sıfırlatın."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: 4f5c0a58f89570eb

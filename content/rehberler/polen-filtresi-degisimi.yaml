@@ -1,5 +1,5 @@
 slug: polen-filtresi-degisimi
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Clio 5'te filtreye erişim yolu (torpido indirme mi, alt kapak mı) kılavuzdan teyit edilmeli."
 kategori: bakim-ic-aksam
 baslik: "Polen (kabin) filtresi değişimi"
@@ -28,3 +28,7 @@ adimlar:
     metin: "Yeni filtreyi ok aynı yönü gösterecek şekilde yerine itin. Kenarlarının bükülmediğinden emin olun."
   - baslik: "Kapatın ve deneyin"
     metin: "Kapağı ve torpido gözünü yerine takın. Fanı açıp havanın güçlü ve kokusuz geldiğini kontrol edin."
+onay:
+  tarih: 2026-12-10
+  not: "ikinci dalga: Clio 5 rehberleri"
+  ozet_hash: 609107b296009293

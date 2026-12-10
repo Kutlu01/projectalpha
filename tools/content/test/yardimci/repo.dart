@@ -49,3 +49,7 @@ void degistir(String kok, String yol, String eski, String yeni) {
   if (!s.contains(eski)) throw StateError('$yol içinde yok: $eski');
   f.writeAsStringSync(s.replaceFirst(eski, yeni));
 }
+
+/// Testlerin karşılaştırma tabanı: `supabase/seed.sql` ve `app/test/fixtures` ile birebir eşleşen,
+/// dondurulmuş içerik. Gerçek `content/` büyüdükçe testler bozulmasın diye kullanılır.
+String seedKoku() => Directory('test/ornekler/seed_anlik').absolute.path;

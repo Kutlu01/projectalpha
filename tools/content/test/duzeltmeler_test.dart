@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:icerik/src/kontrol.dart';
-import 'package:icerik/src/kok.dart';
 import 'package:icerik/src/onayla.dart';
 import 'package:icerik/src/yayin.dart';
 import 'package:icerik/src/yukle.dart';
@@ -64,11 +63,11 @@ void main() {
 
   group('yalniz yayini engelleyen hatalar', () {
     test('gercek icerikte yok (taslak hatasi sayilmaz)', () {
-      final r = yukle(repoKoku());
+      final r = yukle(seedKoku());
       expect(yayinEngelleri(r.depo, r.bulgular), isEmpty);
     });
     test('onayli ogedeki hata sayilir', () {
-      final kok = gercekIcerikKopyasi(repoKoku());
+      final kok = gercekIcerikKopyasi(seedKoku());
       degistir(kok, 'content/aletler.yaml', '  - ad: Temiz bez\n    simge: cloth\n', '');
       final r = yukle(kok);
       expect(yayinEngelleri(r.depo, r.bulgular).map((b) => b.mesaj), contains(contains('bilinmeyen alet')));

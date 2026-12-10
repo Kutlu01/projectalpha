@@ -74,6 +74,26 @@ void main() {
     expect(r.depo.belirtiler.single.onayli, isTrue);
   });
 
+  test('onayli belirti, birlikte onaylanan yeni rehbere baglanabilir', () {
+    final kok = geciciRepo();
+    onayla(kok, ['ornek-belirti', 'ornek-rehber'], tarih: '2026-12-10');
+    degistir(kok, 'content/rehberler/ornek-rehber.yaml', 'durum: onaylandi', 'durum: taslak');
+    degistir(
+      kok,
+      'content/belirtiler/ornek-belirti.yaml',
+      'Hemen durun.',
+      'Hemen durun ve ustaya haber verin.',
+    );
+    expect(
+      () => onayla(kok, ['ornek-belirti'], tarih: '2026-12-10'),
+      throwsA(isA<StateError>().having((e) => e.message, 'mesaj', contains('ornek-rehber'))),
+    );
+    onayla(kok, ['ornek-belirti', 'ornek-rehber'], tarih: '2026-12-10');
+    final r = yukle(kok);
+    expect(kontrolEt(r.depo), isEmpty);
+    expect(r.depo.belirtiler.single.onayli, isTrue);
+  });
+
   test('bilinmeyen anahtar', () {
     final kok = geciciRepo();
     expect(() => onayla(kok, ['yok'], tarih: '2026-12-10'), throwsArgumentError);

@@ -1,0 +1,24 @@
+slug: yag-uyari-isigi-yandi
+durum: onaylandi
+baslik: Yağ uyarı ışığı yandı
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Işık kırmızı mı ve motor çalışırken sürekli yanıyor mu?"
+  cevaplar:
+    - etiket: Evet
+      kontrol: "Aracı güvenli bir yerde hemen durdurun ve motoru kapatın. Motoru tekrar çalıştırmayın."
+      ustaya_git: true
+    - etiket: "Hayır, kısa süre yanıp söndü"
+      kontrol: "Motor soğuduktan sonra yağ seviyesini kontrol edin. Seviye normalse ya da ışık tekrar yanarsa aracı kullanmadan ustaya gösterin."
+      rehber: motor-yagi-seviye-kontrolu
+ustaya_soyle:
+  - etiket: "Işık ne zaman yandı?"
+    ipucu: "İlk çalıştırmada mı, motor ısınınca mı, virajda ya da frende mi?"
+  - etiket: "Son yağ değişimi ne zaman yapıldı?"
+    ipucu: "Tarih ve kaç km önce yapıldığı"
+  - etiket: "Işık yanarken motordan ses geldi mi?"
+    ipucu: "Tıkırtı, vuruntu ya da farklı bir ses"
+onay:
+  tarih: 2026-12-10
+  not: seed.sql'den taşındı
+  ozet_hash: 546db98dc9bb49a3
