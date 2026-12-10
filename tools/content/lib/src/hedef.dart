@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
+
 /// Yayın hedefi (yerel PostgreSQL ya da canlı Supabase).
 abstract class Hedef {
   String get ad;
@@ -69,4 +72,79 @@ class YerelHedef implements Hedef {
 
   @override
   Future<void> uygula(String sql) => _psql(sql);
+}
+
+/// Supabase Management API (`POST /v1/projects/{ref}/database/query`) üzerinden canlı veritabanı.
+/// Proje kimliği gizli değildir. Yetki `SUPABASE_ACCESS_TOKEN`'dan okunur; yoksa `proxy` gönderilir
+/// (bulut oturumunda başlığı ağ proxy'si ekler).
+class CanliHedef implements Hedef {
+  CanliHedef({String? ref, String? token, http.Client? istemci, Map<String, String>? ortam})
+    : ref = ref ?? (ortam ?? Platform.environment)['SUPABASE_PROJECT_REF'] ?? 'piagwjkicetmveipjvhx',
+      token = token ?? (ortam ?? Platform.environment)['SUPABASE_ACCESS_TOKEN'] ?? 'proxy',
+      _istemci = istemci ?? _varsayilanIstemci();
+
+  final String ref;
+  final String token;
+  final http.Client _istemci;
+
+  @override
+  String get ad => 'canlı ($ref)';
+
+  static http.Client _varsayilanIstemci() {
+    final sertifika = Platform.environment['SSL_CERT_FILE'];
+    final baglam = SecurityContext(withTrustedRoots: true);
+    if (sertifika != null && File(sertifika).existsSync()) baglam.setTrustedCertificates(sertifika);
+    return IOClient(HttpClient(context: baglam)..findProxy = HttpClient.findProxyFromEnvironment);
+  }
+
+  Future<List<Object?>> _sorgu(String sql) async {
+    http.Response r;
+    try {
+      r = await _istemci.post(
+        Uri.parse('https://api.supabase.com/v1/projects/$ref/database/query'),
+        headers: {'Authorization': 'Bearer $token', 'Content-Type': 'application/json'},
+        body: jsonEncode({'query': sql}),
+      );
+    } on Exception catch (e) {
+      throw HedefHatasi("Supabase'e bağlanılamadı: $e");
+    }
+    final govde = utf8.decode(r.bodyBytes);
+    if (r.statusCode == 401 || r.statusCode == 403) {
+      throw HedefHatasi(
+        'canlı yetki reddedildi (${r.statusCode}): SUPABASE_ACCESS_TOKEN tanımlı ve geçerli mi?',
+      );
+    }
+    if (r.statusCode >= 400) {
+      String mesaj = govde;
+      try {
+        final j = jsonDecode(govde);
+        if (j is Map && j['message'] != null) mesaj = j['message'].toString();
+      } on FormatException {
+        // gövde JSON değilse olduğu gibi gösterilir
+      }
+      throw HedefHatasi('canlı sorgu hatası (${r.statusCode}): $mesaj');
+    }
+    final j = jsonDecode(govde);
+    return j is List ? j : const [];
+  }
+
+  @override
+  Future<Object?> jsonSorgu(String sql) async {
+    final satirlar = await _sorgu(sql);
+    if (satirlar.isEmpty) return null;
+    final ilk = satirlar.first;
+    if (ilk is! Map || ilk.isEmpty) return null;
+    final v = ilk.values.first;
+    if (v is String) {
+      try {
+        return jsonDecode(v);
+      } on FormatException {
+        return v;
+      }
+    }
+    return v;
+  }
+
+  @override
+  Future<void> uygula(String sql) => _sorgu(sql);
 }

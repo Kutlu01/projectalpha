@@ -381,6 +381,7 @@ String yayinSql(IcerikDeposu depo, YayinPlani plan) {
 }
 
 /// Yayından sonra anon rolüyle her motorun gördüğü rehber sayısını ve sürümü okur.
+/// Management API bu biçimde de son SELECT'in sonucunu döner ve rol `anon` olur (canlıda denendi).
 const dogrulamaSql =
     "begin; set local role anon; select jsonb_build_object('release', get_content_release(), "
     "'motorlar', coalesce((select jsonb_object_agg(slug, jsonb_array_length(get_vehicle_bundle(slug)->'guides')) "

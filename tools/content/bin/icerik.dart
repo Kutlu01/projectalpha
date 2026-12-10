@@ -82,7 +82,7 @@ int _onayla(String kok, ArgResults a) {
 
 Hedef _hedef(ArgResults a) => switch (a.option('hedef')) {
   'yerel' => YerelHedef(db: a.option('db')!),
-  _ => throw HedefHatasi('canlı hedef henüz bağlanmadı'),
+  _ => CanliHedef(),
 };
 
 Future<int> _yayinla(String kok, ArgResults a) async {
