@@ -4,6 +4,13 @@ motor_aileleri:
   - kod: K9K
     ad: 1.5 dCi
     yakit: dizel
+  # Motor aile kodları Renault motor kodlarıdır; serviste ve parça numaralarında kullanılır.
+  - kod: H4B
+    ad: 0.9 TCe
+    yakit: benzin
+  - kod: H4D
+    ad: 1.0 TCe
+    yakit: benzin
 
 markalar:
   - slug: renault
@@ -25,3 +32,28 @@ markalar:
                 guc_hp: 100
                 sanziman: manuel
                 # Araca özel değerler (yağ kapasitesi vb.) doğrulanmış bir kaynakla eklenecek.
+              # Henüz rehberleri hazır değil: yayinda: false.
+              - slug: renault-clio-5-10tce-100
+                ad: 1.0 TCe 100 hp
+                aile: H4D
+                guc_hp: 100
+                sanziman: manuel
+                yayinda: false
+          # Henüz rehberleri hazır değil: bütün nesil gizli.
+          - slug: clio-4
+            ad: Clio 4
+            yil_baslangic: 2012
+            yil_bitis: 2019
+            govde: [hatchback, sw]
+            yayinda: false
+            motorlar:
+              - slug: renault-clio-4-15dci-90
+                ad: 1.5 dCi 90 hp
+                aile: K9K
+                guc_hp: 90
+                sanziman: manuel
+              - slug: renault-clio-4-09tce-90
+                ad: 0.9 TCe 90 hp
+                aile: H4B
+                guc_hp: 90
+                sanziman: manuel
