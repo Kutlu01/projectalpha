@@ -1,0 +1,8 @@
+kod: hiz-sabitleyici
+durum: taslak
+ad: "Hız sabitleyici ya da sınırlayıcı"
+renk: yesil
+onem: 1
+anlami: "Simge: ok işaretli bir hız göstergesi. Hız sabitleyici ya da hız sınırlayıcı açık."
+ne_yapmali: "Bilgi ışığıdır. Sistemi kapatmak için ilgili düğmeye basın ya da frene dokunun. Işık sarı yanıyorsa sistem arızalıdır; ustaya gösterin."
+surulebilir: true

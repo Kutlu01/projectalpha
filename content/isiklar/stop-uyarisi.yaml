@@ -1,0 +1,8 @@
+kod: stop-uyarisi
+durum: taslak
+ad: "STOP uyarısı"
+renk: kirmizi
+onem: 3
+anlami: "Simge: kırmızı renkte \"STOP\" yazısı. Araç ciddi bir arıza algıladı. Genellikle gösterge ekranında ayrıca bir mesaj ya da başka bir ışık da yanar."
+ne_yapmali: "Güvenli bir yerde hemen durun ve motoru kapatın. Ekrandaki mesajı ve yanan diğer ışıkları not edin. Aracı yeniden çalıştırmadan yol yardımını ya da ustayı arayın."
+surulebilir: false

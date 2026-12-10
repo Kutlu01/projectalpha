@@ -1,0 +1,26 @@
+slug: egzoz-dumani
+durum: taslak
+baslik: "Egzozdan duman çıkıyor"
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Dumanın rengi ne?"
+  cevaplar:
+    - etiket: "Beyaz, ince ve kısa süre sonra kayboluyor"
+      kontrol: "Soğuk havada, özellikle ilk çalıştırmada egzozdan çıkan buhar normaldir. Motor ısındıktan sonra geçiyorsa endişelenmeyin. Geçmiyorsa ustaya gösterin."
+    - etiket: "Beyaz, yoğun ve tatlımsı kokulu, motor ısınınca da geçmiyor"
+      kontrol: "Soğutma suyu motorun içinde yanıyor olabilir (silindir kapak contası). Soğutma suyu seviyesini motor soğukken kontrol edin ve motor sıcaklığını izleyin. Aracı fazla kullanmadan ustaya gösterin."
+      ustaya_git: true
+    - etiket: "Mavimsi gri"
+      kontrol: "Motor yağ yakıyor olabilir. Yağ seviyesini kontrol edin ve gerekirse tamamlayın. Yağ eksildikçe tamamlamaya devam edin ve ustaya gösterin."
+      rehber: "motor-yagi-seviye-kontrolu"
+    - etiket: "Siyah"
+      kontrol: "Motor fazla yakıt yakıyor; hava filtresi tıkanmış ya da enjektörler arızalı olabilir. Dizel araçlarda sert hızlanmada kısa süre siyah duman normal olabilir. Sürekliyse ustaya gösterin."
+ustaya_soyle:
+  - etiket: "Dumanın rengi neydi?"
+    ipucu: "Beyaz, mavimsi gri ya da siyah"
+  - etiket: "Ne zaman çıkıyor?"
+    ipucu: "İlk çalıştırmada, hızlanırken ya da sürekli"
+  - etiket: "Duman bir koku taşıyor mu?"
+    ipucu: "Tatlımsı, yanık yağ ya da yakıt kokusu"
+  - etiket: "Yağ ya da soğutma suyu eksiliyor mu?"
+    ipucu: "Son tamamlamadan bu yana ne kadar eklediniz"

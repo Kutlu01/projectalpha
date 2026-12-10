@@ -1,0 +1,28 @@
+slug: arac-bir-yana-cekiyor
+durum: taslak
+baslik: "Araç bir yana çekiyor"
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Araç ne zaman bir yana çekiyor?"
+  cevaplar:
+    - etiket: "Düz yolda sürekli"
+      soru: "Lastik basınçlarını ölçtünüz mü?"
+      cevaplar:
+        - etiket: "Bir lastiğin basıncı düşük"
+          kontrol: "Düşük basınç aracı o tarafa çeker. Basıncı soğukken, sürücü kapısı kenarındaki etikette yazan değere getirin. Basınç yeniden düşüyorsa lastikte çivi ya da kaçak olabilir; lastikçiye ya da ustaya gösterin."
+        - etiket: "Basınçlar doğru"
+          kontrol: "Ön düzen ayarı bozulmuş olabilir. Lastiklerin iç ya da dış kenarı daha fazla aşınıyorsa bu belirgindir. Ustaya ön düzen kontrolü yaptırın."
+    - etiket: "Yalnızca frene basınca"
+      kontrol: "Bir taraftaki fren düzgün çalışmıyor olabilir. Bu frenleme sırasında aracın kontrolünü zorlaştırır. Hızınızı düşük tutun ve en kısa sürede ustaya gidin."
+      ustaya_git: true
+    - etiket: "Yalnızca gaza basınca"
+      kontrol: "Bazı önden çekişli araçlarda güçlü hızlanmada hafif çekme normaldir. Belirginse ya da yeni başladıysa aks ya da motor takozlarını ustaya kontrol ettirin."
+ustaya_soyle:
+  - etiket: "Ne zaman çekiyor?"
+    ipucu: "Düz yolda, frende ya da gazda"
+  - etiket: "Hangi tarafa çekiyor?"
+    ipucu: "Sağa ya da sola"
+  - etiket: "Lastik basınçları neydi?"
+    ipucu: "Ölçtüyseniz dört lastiğin değeri"
+  - etiket: "Yakın zamanda lastik ya da süspansiyon işi yapıldı mı?"
+    ipucu: "Lastik değişimi, balans ya da tamir"

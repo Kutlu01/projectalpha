@@ -1,0 +1,26 @@
+slug: fren-sesi
+durum: taslak
+baslik: "Frenlerden ses ya da titreşim geliyor"
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Ne hissediyorsunuz?"
+  cevaplar:
+    - etiket: "Frene basınca ince bir cızırtı ya da gıcırtı"
+      kontrol: "Balatalar aşınmaya başlamış ya da balatalarda toz birikmiş olabilir. Yağmurdan sonra ya da sabah ilk frenlerde kısa süren ses normal olabilir. Ses geçmiyorsa birkaç gün içinde ustaya gidin."
+    - etiket: "Metal metale sürtünme sesi"
+      kontrol: "Balatalar bitmiş ve disk zarar görüyor olabilir. Frenleme gücü azalabilir. Aracı yalnızca kısa mesafe, çok dikkatli sürün ve hemen ustaya gidin."
+      ustaya_git: true
+    - etiket: "Frene basınca direksiyon ya da pedal titriyor"
+      kontrol: "Fren diskleri eğilmiş ya da düzgün aşınmamış olabilir. Sert frenlemeden kaçının ve en kısa sürede ustaya gidin."
+    - etiket: "Pedal yumuşadı ya da dibe kadar iniyor"
+      kontrol: "**Aracı kullanmayın.** Fren hidroliği kaçağı ya da fren sisteminde ciddi arıza olabilir. Aracı ustaya çekiciyle götürün."
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Ses ne zaman geliyor?"
+    ipucu: "Her frende mi, yalnız sabah mı, yalnız sert frende mi?"
+  - etiket: "Ses hangi taraftan geliyor?"
+    ipucu: "Ön, arka, sağ ya da sol"
+  - etiket: "Pedal nasıl hissettiriyor?"
+    ipucu: "Normal mi, yumuşak mı, titriyor mu?"
+  - etiket: "Fren ışığı yandı mı?"
+    ipucu: "Kırmızı fren ışığı ya da sarı balata ışığı"

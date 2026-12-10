@@ -1,0 +1,8 @@
+kod: airbag
+durum: taslak
+ad: "Hava yastığı uyarısı"
+renk: kirmizi
+onem: 2
+anlami: "Simge: oturan bir kişi ve önünde büyük bir daire (açılmış hava yastığı). Hava yastığı ya da emniyet kemeri gergi sisteminde arıza var. Bir kazada hava yastıkları açılmayabilir."
+ne_yapmali: "Araç sürülebilir ama koruma eksiktir. En kısa sürede ustaya gidin. **Hava yastığı parçalarına ve koltuk altındaki kablolara kendiniz dokunmayın.**"
+surulebilir: true

@@ -1,0 +1,29 @@
+slug: motor-hararet
+durum: taslak
+baslik: "Motor hararet yapıyor"
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Sıcaklık ışığı yanıyor mu ya da sıcaklık göstergesi kırmızı bölgede mi?"
+  cevaplar:
+    - etiket: "Evet"
+      kontrol: "Güvenli bir yerde hemen durun ve motoru kapatın. **Motor sıcakken radyatör ya da genleşme kabı kapağını açmayın.** Motor tamamen soğuyana kadar bekleyin. Aracı yeniden çalıştırmadan ustaya ya da yol yardımına haber verin."
+      ustaya_git: true
+    - etiket: "Hayır, gösterge normalden yüksek ama kırmızıda değil"
+      soru: "Motor soğuduktan sonra genleşme kabındaki soğutma suyu seviyesi nerede?"
+      cevaplar:
+        - etiket: "MIN çizgisinin altında"
+          kontrol: "Soğutma suyu eksilmiş. Motor soğukken aracınıza uygun antifrizli soğutma suyuyla MAX çizgisine kadar tamamlayın. Soğutma suyu bir yerden sızıyor olabilir; aracın altına su damlıyorsa ya da seviye yeniden düşüyorsa ustaya gösterin."
+        - etiket: "MIN ile MAX arasında"
+          kontrol: "Seviye normalse soğutma fanı, termostat ya da su pompası arızalı olabilir. Uzun yola ve yokuşlu yola çıkmayın; göstergeyi izleyerek ustaya gidin."
+    - etiket: "Kaputtan buhar ya da tatlımsı bir koku geliyor"
+      kontrol: "Güvenli bir yerde durun ve motoru kapatın. **Kaputu buhar kesilmeden açmayın, radyatör kapağına dokunmayın.** Soğutma sisteminden kaçak var. Aracı ustaya çekiciyle götürün."
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Gösterge ne zaman yükseldi?"
+    ipucu: "Trafikte beklerken mi, yokuşta mı, otoyolda mı?"
+  - etiket: "Soğutma suyu seviyesi neydi?"
+    ipucu: "Motor soğukken genleşme kabındaki seviye"
+  - etiket: "Araçtan su damlıyor mu?"
+    ipucu: "Damlanın rengi ve aracın neresinden damladığı"
+  - etiket: "Kalorifer sıcak üflüyor mu?"
+    ipucu: "Hararet sırasında kaloriferden soğuk hava gelmesi önemli bir ipucudur"

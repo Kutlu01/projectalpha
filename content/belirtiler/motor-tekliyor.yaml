@@ -1,0 +1,30 @@
+slug: motor-tekliyor
+durum: taslak
+baslik: "Motor tekliyor ya da sarsılıyor"
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Motor arıza lambası yanıp sönüyor mu?"
+  cevaplar:
+    - etiket: "Evet, yanıp sönüyor"
+      kontrol: "Motor ateşleme atlıyor ve egzoz sistemi (katalitik konvertör) zarar görebilir. Gazdan ayağınızı çekin, hızınızı düşürün ve en kısa sürede güvenli bir yerde durun. Aracı ustaya götürün; mümkünse çekici kullanın."
+      ustaya_git: true
+    - etiket: "Sabit yanıyor"
+      kontrol: "Motor yönetim sistemi bir arıza kaydetti. Sakin sürün, ağır yük çekmekten ve sert hızlanmadan kaçının. En kısa sürede arıza kodunu ustaya okutun."
+    - etiket: "Işık yanmıyor"
+      soru: "Teklemeyi ne zaman fark ediyorsunuz?"
+      cevaplar:
+        - etiket: "Yakıt aldıktan hemen sonra"
+          kontrol: "Kalitesiz ya da yanlış yakıt olabilir. Benzinli araca dizel ya da dizel araca benzin koyduysanız **motoru çalıştırmayın** ve ustaya haber verin. Değilse sakin sürün; tekleme geçmezse ustaya gösterin."
+        - etiket: "Soğuk motorda, ısınınca geçiyor"
+          kontrol: "Buji, kızdırma bujisi ya da ateşleme bobini zayıflamış olabilir. Acil değildir ama bir sonraki serviste ustaya söyleyin; belirti artarsa beklemeyin."
+        - etiket: "Sürekli"
+          kontrol: "Ateşleme, yakıt ya da hava sisteminde arıza olabilir. Sakin sürün ve ustaya gösterin."
+ustaya_soyle:
+  - etiket: "Motor arıza lambası yanıyor mu?"
+    ipucu: "Sabit mi, yanıp sönüyor mu?"
+  - etiket: "Ne zaman tekliyor?"
+    ipucu: "Rölantide, hızlanırken, soğuk motorda ya da sıcak motorda"
+  - etiket: "Son yakıtı nereden aldınız?"
+    ipucu: "İstasyon ve yakıt türü"
+  - etiket: "Son buji ya da filtre değişimi ne zamandı?"
+    ipucu: "Biliyorsanız tarih ve km"

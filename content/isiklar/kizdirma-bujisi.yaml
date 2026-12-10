@@ -1,0 +1,8 @@
+kod: kizdirma-bujisi
+durum: taslak
+ad: "Kızdırma bujisi (dizel)"
+renk: sari
+onem: 2
+anlami: "Simge: yay gibi kıvrılmış bir tel. Dizel motorlarda kontak açılınca kısa süre yanar ve sönünce motor çalıştırılabilir. Motor çalışırken yanıyor ya da yanıp sönüyorsa motor yönetiminde arıza var."
+ne_yapmali: "Soğuk havada ışığın sönmesini bekleyip sonra marşa basın. Sürüş sırasında yanıyorsa ya da yanıp sönüyorsa sakin sürün ve en kısa sürede ustaya gidin."
+surulebilir: true

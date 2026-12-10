@@ -1,0 +1,25 @@
+slug: direksiyon-titriyor
+durum: taslak
+baslik: "Direksiyon titriyor"
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Titreme ne zaman oluyor?"
+  cevaplar:
+    - etiket: "Belirli bir hızda (genellikle otoyol hızında)"
+      kontrol: "En sık neden tekerlek balansının bozulmasıdır. Lastiklerde şişlik, yırtık ya da düzensiz aşınma var mı bakın; şişlik varsa o lastikle yola devam etmeyin ve stepneyi takın. Yoksa lastikçiye ya da ustaya balans yaptırın."
+    - etiket: "Yalnızca frene basınca"
+      kontrol: "Fren diskleri eğilmiş olabilir. Sert frenlemeden kaçının ve en kısa sürede ustaya gidin."
+    - etiket: "Her hızda ve gittikçe artıyor"
+      kontrol: "Tekerlek bijonları gevşemiş ya da süspansiyon parçası hasar görmüş olabilir. Hızınızı düşürün, güvenli bir yerde durun ve aracı ustaya gösterin."
+      ustaya_git: true
+    - etiket: "Çukura ya da kaldırıma çarptıktan sonra başladı"
+      kontrol: "Jant eğilmiş, lastik zarar görmüş ya da ön düzen bozulmuş olabilir. Lastikte şişlik varsa stepneyi takın. Ardından ustaya ön düzen ve süspansiyon kontrolü yaptırın."
+ustaya_soyle:
+  - etiket: "Titreme hangi hızda başlıyor?"
+    ipucu: "Yaklaşık hız ve hız artınca geçip geçmediği"
+  - etiket: "Yakın zamanda lastik değişti mi?"
+    ipucu: "Mevsimlik lastik değişimi ya da yeni lastik"
+  - etiket: "Bir yere çarptınız mı?"
+    ipucu: "Çukur, kaldırım ya da kasis"
+  - etiket: "Frene basınca artıyor mu?"
+    ipucu: "Titremenin frenle ilgisi"

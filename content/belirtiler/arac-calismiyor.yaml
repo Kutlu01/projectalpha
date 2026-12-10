@@ -1,0 +1,31 @@
+slug: arac-calismiyor
+durum: taslak
+baslik: "Araç çalışmıyor"
+kategori: tamir-ariza-tespiti
+akis:
+  soru: "Marşa basınca (ya da anahtarı çevirince) ne oluyor?"
+  cevaplar:
+    - etiket: "Hiçbir şey olmuyor, göstergeler de yanmıyor"
+      kontrol: "Akü tamamen boşalmış ya da akü kutup başı gevşemiş olabilir. Farları ya da iç lambayı açık unuttuysanız akü takviyesi çoğu zaman yeter; takviyeyi bilen birinden yardım alın. Takviyeyle de çalışmıyorsa ya da akü sık sık bitiyorsa ustaya gösterin."
+    - etiket: "Göstergeler yanıyor ama tık tık sesi geliyor ya da marş çok yavaş dönüyor"
+      kontrol: "Akü zayıflamış olabilir. Özellikle soğuk havada sık görülür. Akü takviyesiyle çalıştırmayı deneyin. Araç çalışırsa durmadan en az yarım saat sürün ve aküyü ustaya ölçtürün."
+    - etiket: "Marş normal dönüyor ama motor çalışmıyor"
+      soru: "Yakıt göstergesi ne gösteriyor?"
+      cevaplar:
+        - etiket: "Yakıt çok az ya da bitmiş"
+          kontrol: "Yakıt bitmiş olabilir. Yakıt koyun ve tekrar deneyin. Dizel araçlarda yakıt bittikten sonra sistemin havası alınmak gerekebilir; birkaç denemede çalışmazsa ustaya haber verin."
+        - etiket: "Yakıt var"
+          kontrol: "Marşa uzun süre basılı tutmayın; aküyü bitirirsiniz. Ekranda anahtar simgesi yanıyorsa yedek anahtarı deneyin. Dizel araçta kızdırma bujisi ışığının sönmesini bekleyip bir kez daha deneyin. Çalışmazsa denemeyi bırakın ve ustaya haber verin."
+          ustaya_git: true
+    - etiket: "Motor çalışıyor ama hemen duruyor"
+      kontrol: "Yakıt, hava ya da motor yönetim sistemiyle ilgili bir arıza olabilir. Birkaç denemeden sonra çalışmıyorsa zorlamayın ve ustaya haber verin."
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Marşa basınca ne oldu?"
+    ipucu: "Hiç ses yok mu, tık tık mı, marş dönüyor ama çalışmıyor mu?"
+  - etiket: "Hangi ışıklar yanıyor?"
+    ipucu: "Akü, anahtar, motor arıza ya da kızdırma bujisi simgesi"
+  - etiket: "Akü kaç yaşında?"
+    ipucu: "Biliyorsanız son değişim tarihi"
+  - etiket: "Hava sıcaklığı nasıldı?"
+    ipucu: "Çok soğuk bir sabah mıydı?"

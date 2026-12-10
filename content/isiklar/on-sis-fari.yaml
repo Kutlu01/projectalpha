@@ -1,0 +1,8 @@
+kod: on-sis-fari
+durum: taslak
+ad: "Ön sis farı açık"
+renk: yesil
+onem: 1
+anlami: "Simge: sola bakan, eğik ışık çizgileri dalgalı bir çizgiyle kesilen lamba. Ön sis farları açık."
+ne_yapmali: "Bilgi ışığıdır. Görüş iyileşince kapatın."
+surulebilir: true

@@ -1,0 +1,8 @@
+kod: buzlanma
+durum: taslak
+ad: "Buzlanma uyarısı"
+renk: sari
+onem: 1
+anlami: "Simge: kar tanesi. Dış sıcaklık donma noktasına yaklaştı. Yolda, köprülerde ve gölgede buzlanma olabilir."
+ne_yapmali: "Hızınızı düşürün, takip mesafesini artırın ve ani fren ya da direksiyon hareketinden kaçının."
+surulebilir: true

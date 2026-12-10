@@ -1,0 +1,8 @@
+kod: dpf
+durum: taslak
+ad: "Partikül filtresi (DPF) uyarısı"
+renk: sari
+onem: 2
+anlami: "Simge: içi noktalarla dolu bir kutu ya da egzoz borusu. Dizel partikül filtresi doldu. Filtre kendini ancak uzun ve sabit hızlı sürüşte temizler; kısa şehir içi yollarda dolar."
+ne_yapmali: "Yol uygunsa trafik kurallarına uyarak 20-30 dakika şehir dışı yolda sabit hızla sürün; çoğu zaman ışık kendiliğinden söner. Sönmüyorsa ya da motor arıza lambası da yanıyorsa ustaya gidin."
+surulebilir: true

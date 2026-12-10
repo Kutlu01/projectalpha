@@ -1,0 +1,8 @@
+kod: sarj-sistemi
+durum: taslak
+ad: "Şarj sistemi (akü) uyarısı"
+renk: kirmizi
+onem: 3
+anlami: "Simge: artı ve eksi işaretli bir akü. Alternatör aküyü şarj etmiyor. Araç kısa süre aküyle çalışır, sonra durur. Bazı araçlarda bu ışık, su pompasını da çeviren kayışın koptuğunu gösterebilir."
+ne_yapmali: "Klima, ısıtmalı cam ve radyo gibi tüketicileri kapatın. Güvenli bir yerde durun. Motor sıcaklığı da yükseliyorsa motoru hemen kapatın. Aracı yeniden çalıştırmadan ustaya ya da yol yardımına haber verin."
+surulebilir: false

@@ -1,0 +1,8 @@
+kod: abs
+durum: taslak
+ad: "ABS uyarısı"
+renk: sari
+onem: 2
+anlami: "Simge: parantez içinde bir daire ve ortasında \"ABS\" yazısı. Kilitlenme önleyici fren sistemi (ABS) çalışmıyor. Normal fren çalışır, ama sert frenlemede tekerlekler kilitlenebilir."
+ne_yapmali: "Takip mesafesini artırın ve sert frenden kaçının, özellikle ıslak ve kaygan yolda. En kısa sürede ustaya gidin. Kırmızı fren ışığı da birlikte yanıyorsa durun ve aracı kullanmayın."
+surulebilir: true

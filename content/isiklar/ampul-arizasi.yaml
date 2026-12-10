@@ -1,0 +1,8 @@
+kod: ampul-arizasi
+durum: taslak
+ad: "Ampul arızası"
+renk: sari
+onem: 1
+anlami: "Simge: ışık veren bir ampul ve içinde ünlem işareti. Dış aydınlatmadaki bir ampul yanmıyor."
+ne_yapmali: "Aracın çevresinde dolaşıp hangi lambanın yanmadığını bulun ya da birinden bakmasını isteyin. Fren lambası ya da far yanmıyorsa en kısa sürede değiştirin."
+surulebilir: true

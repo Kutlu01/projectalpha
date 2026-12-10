@@ -1,0 +1,8 @@
+kod: motor-sicakligi
+durum: taslak
+ad: "Motor sıcaklığı uyarısı"
+renk: kirmizi
+onem: 3
+anlami: "Simge: dalgalı çizgilerin içinde duran bir termometre. Motor soğutma suyu çok ısındı (hararet). Böyle sürmeye devam etmek motora kalıcı zarar verebilir."
+ne_yapmali: "Güvenli bir yerde durun ve motoru kapatın. **Motor sıcakken radyatör ya da genleşme kabı kapağını açmayın**; kaynar su ve buhar fışkırabilir. Motor tamamen soğuduktan sonra genleşme kabındaki seviyeye bakın. Seviye düşükse ya da ışık tekrar yanarsa aracı kullanmadan ustaya gösterin."
+surulebilir: false

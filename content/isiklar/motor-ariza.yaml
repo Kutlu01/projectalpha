@@ -1,12 +1,8 @@
 kod: motor-ariza
-durum: onaylandi
+durum: taslak
 ad: "Motor arıza lambası"
 renk: sari
 onem: 2
-anlami: "Motor yönetim sistemi bir arıza kaydetti."
+anlami: "Simge: yandan görülen bir motor bloğu. Motor yönetim sistemi bir arıza kaydetti."
 ne_yapmali: "Aracı sakin sürün ve en kısa sürede arıza kodunu okutun. Lamba yanıp sönüyorsa hızınızı düşürün ve hemen servise gidin."
 surulebilir: true
-onay:
-  tarih: 2026-12-10
-  not: seed.sql'den taşındı
-  ozet_hash: eb9807bc66f5c924

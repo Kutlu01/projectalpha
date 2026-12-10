@@ -1,0 +1,8 @@
+kod: fren-balatasi
+durum: taslak
+ad: "Fren balatası aşınma uyarısı"
+renk: sari
+onem: 2
+anlami: "Simge: kesik çizgilerle çevrili bir daire. Fren balatalarından biri aşınma sınırına geldi."
+ne_yapmali: "Frenler hâlâ çalışır ama balatalar kısa süre içinde değişmelidir. Birkaç gün içinde ustaya gidin. Frenden sürtünme ya da metal sesi geliyorsa beklemeyin."
+surulebilir: true
