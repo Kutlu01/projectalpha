@@ -255,6 +255,41 @@ void main() {
       expect((((b['guides'] as List).single as Map)['steps'] as List).first['body_md'], metin);
     });
 
+    test('belirti akisinda ozel karakterler aynen yayinlanir', () async {
+      final db = await testDb('icerik_yayin_ozel_belirti', seed: false);
+      final kok = gercekIcerikKopyasi(gercekKok);
+      const yol = 'content/belirtiler/yag-uyari-isigi-yandi.yaml';
+      const kontrol = 'Yağ\'ı \$icerik\$ \$icerik1\$ \$\$ \\ kontrol edin; end \$\$;';
+      const ipucu = 'O\'nun "ipucu"su: \$\$ \\n \$icerik\$';
+      degistir(
+        kok,
+        yol,
+        '"Aracı güvenli bir yerde hemen durdurun ve motoru kapatın. Motoru tekrar çalıştırmayın."',
+        jsonEncode(kontrol),
+      );
+      degistir(kok, yol, '"Tarih ve kaç km önce yapıldığı"', jsonEncode(ipucu));
+      onayla(kok, ['yag-uyari-isigi-yandi'], tarih: '2026-12-10');
+      await yayinla(db, yukle(kok).depo);
+      final b = await anon(db, "get_vehicle_bundle('$_motor')") as Map;
+      final belirti = (b['symptoms'] as List).single as Map;
+      expect((belirti['nodes'] as List).map((n) => (n as Map)['check_text']), contains(kontrol));
+      expect((belirti['handover'] as List).map((h) => (h as Map)['hint']), contains(ipucu));
+    });
+
+    test('zengin ornek yayinlanip okununca dosyayla ayni', () async {
+      final db = await testDb('icerik_yayin_ornek', seed: false);
+      final kok = geciciRepo();
+      onayla(kok, ['ornek-rehber', 'ornek-isik', 'ornek-belirti'], tarih: '2026-12-10');
+      final depo = yukle(kok).depo;
+      final ilk = await yayinla(db, depo);
+      expect(ilk.plan.yazilacak, isNotEmpty);
+      await db.uygula('delete from content_sync');
+      final ham = await db.jsonSorgu(dbDurumSql(depo)) as Map;
+      final p = planla(depo, dbProjeksiyonunuDuzenle(ham.cast<String, Object?>()));
+      expect(p.yazilacak, isEmpty);
+      expect(p.eslesen, unorderedEquals(ilk.plan.yazilacak));
+    });
+
     test('sil secenegi', () async {
       final db = await testDb('icerik_yayin_sil');
       await yayinla(db, gercek);

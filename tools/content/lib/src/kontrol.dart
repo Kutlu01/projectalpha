@@ -134,8 +134,15 @@ List<Bulgu> kontrolEt(IcerikDeposu depo) {
     if (!kategoriler.contains(r.kategori)) {
       hata(d, _satir(r.dugum, 'kategori'), 'bilinmeyen kategori: ${r.kategori}');
     }
+    final gorulenAlet = <String>{};
     for (final al in r.aletler) {
       if (!aletAdlari.contains(al.ad)) hata(d, al.satir, 'bilinmeyen alet: ${al.ad}');
+      if (!gorulenAlet.add(al.ad)) hata(d, al.satir, 'aynı alet iki kez yazılmış: ${al.ad}');
+    }
+    final gorulenKapsam = <String>{};
+    for (final k in r.uygulanir) {
+      final ad = '${k.tur.dosyaAdi} ${k.ref ?? 'true'}';
+      if (!gorulenKapsam.add(ad)) hata(d, k.satir, 'aynı kapsam iki kez yazılmış: $ad');
     }
     if (r.uygulanir.isEmpty) {
       hata(d, _satir(r.dugum, 'uygulanir'), 'uygulanir boş: rehber hiçbir araca bağlı değil');

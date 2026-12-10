@@ -25,6 +25,7 @@ dart run bin/icerik.dart yayinla --hedef yerel|canli [--kuru] [--sil]
 ```
 
 - `kontrol`: bütün dosyaları denetler. Taslaktaki hatalar da gösterilir. Hata varsa 1 ile çıkar.
+- `kontrol --yayin`: yalnız yayını engelleyecek hataları gösterir (onaylı öğelerdeki ve ortak dosyalardaki hatalar). Taslaktaki eksikler geçer. CI kontrolü olarak kullanılabilir; hata varsa 1 ile çıkar.
 - `onayla`: `durum: onaylandi`, tarih ve içerik özetini (`ozet_hash`) yazar. Onaydan sonra içerik değişirse öğe
   yeniden onay bekler. `durum`, `onay`, `kaynaklar` ve `inceleme_notu` değişikliği onayı bozmaz.
 - `yayinla`: yalnızca onaylı öğeleri yazar, tek işlemde. Dosyadan kaldırılan öğeleri ancak `--sil` ile siler.

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:yaml_edit/yaml_edit.dart';
@@ -44,12 +45,20 @@ List<String> onayla(String repoKoku, List<String> anahtarlar, {required String t
   final yazilan = <String>[];
   for (final o in secilen) {
     final dosya = File('$repoKoku/${o.dosya}');
-    var metin = dosya.readAsStringSync().replaceAll('\r\n', '\n');
-    if (metin.startsWith('﻿')) metin = metin.substring(1);
+    // Dart'ın UTF-8 okuyucusu baştaki BOM'u sessizce atar; varlığı ham bayttan anlaşılır.
+    final bayt = dosya.readAsBytesSync();
+    final bom = bayt.length >= 3 && bayt[0] == 0xEF && bayt[1] == 0xBB && bayt[2] == 0xBF;
+    final ham = utf8.decode(bayt);
+    final crlf = ham.contains('\r\n');
+    var metin = ham.replaceAll('\r\n', '\n');
+    if (metin.startsWith('\uFEFF')) metin = metin.substring(1);
     final e = YamlEditor(metin);
     e.update(['durum'], 'onaylandi');
     e.update(['onay'], {'tarih': tarih, 'not': ?not, 'ozet_hash': icerikOzeti(o.dugum)});
-    dosya.writeAsStringSync(e.toString());
+    // Dosyanın satır sonu biçimi (Windows CRLF) ve BOM'u korunur; git farkı yalnız değişen satırları gösterir.
+    var yeni = e.toString();
+    if (crlf) yeni = yeni.replaceAll('\n', '\r\n');
+    dosya.writeAsStringSync('${bom ? '\uFEFF' : ''}$yeni');
     yazilan.add(o.dosya);
   }
   return yazilan;

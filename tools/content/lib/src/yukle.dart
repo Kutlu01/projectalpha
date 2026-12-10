@@ -6,6 +6,24 @@ import 'package:yaml/yaml.dart';
 import 'bulgu.dart';
 import 'model.dart';
 
+const _yamlHatalari = {
+  'Duplicate mapping key.': 'aynı alan iki kez yazılmış',
+  'Tab characters are not allowed as indentation.': 'girintide sekme (Tab) kullanılamaz; boşluk kullanın',
+  'Expected a key while parsing a block mapping.': 'beklenmeyen girinti; alan adı bekleniyordu',
+  'Mapping values are not allowed here.': 'bu satırda ":" kullanılamaz; metni tırnak içine alın',
+  "Expected ':'.": '":" bekleniyordu',
+  'Unexpected end of file.': 'dosya beklenmedik şekilde bitti (kapanmamış tırnak ya da parantez?)',
+  'Expected a space but found a tab.': 'boşluk yerine sekme (Tab) bulundu',
+};
+
+/// Sık YAML ayrıştırıcı mesajlarının Türkçesi; bilinmeyen mesaj olduğu gibi kalır.
+String yamlHatasiTurkce(String m) {
+  for (final e in _yamlHatalari.entries) {
+    if (m.startsWith(e.key)) return e.value;
+  }
+  return m;
+}
+
 const _ortakAlanlar = {'durum', 'onay', 'kaynaklar', 'inceleme_notu'};
 
 /// `<repoKoku>/content` altındaki bütün içerik dosyalarını okur. Şema hatası olan öğe depoya
@@ -88,7 +106,7 @@ class _Okuyucu {
     try {
       kok = loadYamlNode(metin, sourceUrl: Uri.parse(dosya));
     } on YamlException catch (e) {
-      hata(e.span == null ? null : e.span!.start.line + 1, 'YAML okunamadı: ${e.message}');
+      hata(e.span == null ? null : e.span!.start.line + 1, 'YAML okunamadı: ${yamlHatasiTurkce(e.message)}');
       return null;
     }
     if (kok is YamlScalar && kok.value == null) {
@@ -134,7 +152,8 @@ class _Okuyucu {
       }
       return v;
     }
-    if (v is num) return v.toString();
+    // Tırnaksız sayı: yazıldığı gibi alınır ("4.50" → "4.50", "012" → "012").
+    if (v is num) return n.span.text;
     hata(satir(n), '$alan metin olmalı');
     return null;
   }
@@ -209,8 +228,10 @@ class _Okuyucu {
     if (l == null) return const [];
     final sonuc = <String>[];
     for (final n in l.nodes) {
-      if (n.value is String || n.value is num) {
-        sonuc.add(n.value.toString());
+      if (n.value is String) {
+        sonuc.add(n.value as String);
+      } else if (n.value is num) {
+        sonuc.add(n.span.text);
       } else {
         hata(satir(n), '$alan öğeleri metin olmalı');
       }

@@ -12,14 +12,19 @@ import 'package:icerik/src/yukle.dart';
 
 const _kullanim = '''Kullanım: dart run bin/icerik.dart <komut>
 Komutlar:
-  kontrol                                   içerik dosyalarını denetler
+  kontrol [--yayin]                         içerik dosyalarını denetler
+                                            (--yayin: yalnız yayını engelleyen hatalarda 1; CI için)
   onizleme [--hepsi | <slug|kod>...]        önizleme sayfası üretir (tools/content/.cikti/onizleme.html)
   onayla <slug|kod>... [--not "metin"]      öğeleri onaylar (durum, tarih, içerik özeti)
   yayinla --hedef yerel|canli [--kuru] [--sil] [--db ad]
                                             onaylı içeriği tek işlemde yayınlar''';
 
 Future<void> main(List<String> argumanlar) async {
-  final p = ArgParser()..addCommand('kontrol');
+  final p = ArgParser()
+    ..addCommand(
+      'kontrol',
+      ArgParser()..addFlag('yayin', negatable: false, help: 'yalnız yayını engelleyen hatalar'),
+    );
   p.addCommand('onizleme', ArgParser()..addFlag('hepsi', negatable: false));
   p.addCommand('onayla', ArgParser()..addOption('not', help: 'onay notu'));
   p.addCommand(
@@ -45,7 +50,7 @@ Future<void> main(List<String> argumanlar) async {
   final kok = repoKoku();
   switch (komut.name) {
     case 'kontrol':
-      exit(_kontrol(kok));
+      exit(komut.flag('yayin') ? _kontrolYayin(kok) : _kontrol(kok));
     case 'onizleme':
       exit(_onizleme(kok, komut));
     case 'onayla':
@@ -63,6 +68,17 @@ int _kontrol(String kok) {
   }
   stdout.writeln('${hataSayisi(bulgular)} hata, ${uyariSayisi(bulgular)} uyarı');
   return hataSayisi(bulgular) > 0 ? 1 : 0;
+}
+
+/// CI kapısı: taslaktaki eksikler geçer; onaylı içerikte ya da ortak dosyalarda yayını bozacak hata varsa 1.
+int _kontrolYayin(String kok) {
+  final r = yukle(kok);
+  final engeller = yayinEngelleri(r.depo, r.bulgular);
+  for (final b in engeller) {
+    stdout.writeln(b);
+  }
+  stdout.writeln('yayını engelleyen ${engeller.length} hata');
+  return engeller.isEmpty ? 0 : 1;
 }
 
 int _onayla(String kok, ArgResults a) {

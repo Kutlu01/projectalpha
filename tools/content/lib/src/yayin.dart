@@ -395,6 +395,24 @@ const dogrulamaSql =
     "'motorlar', coalesce((select jsonb_object_agg(slug, jsonb_array_length(get_vehicle_bundle(slug)->'guides')) "
     "from engine), '{}'::jsonb)); rollback;";
 
+/// Yayına girecek dosyalardaki (araç ağacı, aletler, onayı geçerli öğeler) kontrol hataları.
+List<Bulgu> _yayinDosyasiHatalari(IcerikDeposu depo) {
+  final yayinDosyalari = {
+    depo.araclar.dosya,
+    'content/aletler.yaml',
+    for (final o in depo.onayliOgeler)
+      if (o.onayli) o.dosya,
+  };
+  return kontrolEt(depo).where((b) => b.seviye == Seviye.hata && yayinDosyalari.contains(b.dosya)).toList();
+}
+
+/// Veritabanına bakmadan bilinen yayın engelleri: okunamayan dosyalar ve yayına girecek dosyalardaki
+/// kontrol hataları. (Onaysız rehbere bağ, rehberin canlıda olup olmamasına göre yayında ayrıca değerlendirilir.)
+List<Bulgu> yayinEngelleri(IcerikDeposu depo, List<Bulgu> yuklemeBulgulari) => [
+  ...yuklemeBulgulari.where((b) => b.seviye == Seviye.hata),
+  ..._yayinDosyasiHatalari(depo),
+];
+
 /// Onaylı içeriği [hedef]'e yayınlar. Onaylı öğelerde, araç ağacında ya da aletlerde kontrol hatası varsa,
 /// ya da [yuklemeBulgulari]'nda hata varsa hiçbir şey göndermeden [HedefHatasi] atar.
 Future<YayinSonucu> yayinla(
@@ -409,13 +427,7 @@ Future<YayinSonucu> yayinla(
   if (yukleme.isNotEmpty) {
     throw HedefHatasi('okunamayan dosyalar var; yayın yapılmadı:\n${yukleme.join('\n')}');
   }
-  final yayinDosyalari = {
-    depo.araclar.dosya,
-    'content/aletler.yaml',
-    for (final o in depo.onayliOgeler)
-      if (o.onayli) o.dosya,
-  };
-  final hatalar = kontrolEt(depo).where((b) => b.seviye == Seviye.hata && yayinDosyalari.contains(b.dosya));
+  final hatalar = _yayinDosyasiHatalari(depo);
   // Onaysız bir rehbere bağ: rehberin eski onaylı hâli canlıdaysa yayın sürer (spec 7.5), değilse durur.
   final kesin = hatalar.where((b) => b.rehber == null).toList();
   if (kesin.isNotEmpty) {
