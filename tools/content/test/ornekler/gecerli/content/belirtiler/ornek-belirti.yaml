@@ -1,0 +1,16 @@
+slug: ornek-belirti
+durum: taslak
+baslik: Örnek belirti
+kategori: tamir-ariza-tespiti
+akis:
+  soru: Işık kırmızı mı?
+  cevaplar:
+    - etiket: Evet
+      kontrol: Hemen durun.
+      ustaya_git: true
+    - etiket: Hayır
+      kontrol: Seviyeyi kontrol edin, düşükse ustaya gösterin.
+      rehber: ornek-rehber
+ustaya_soyle:
+  - etiket: Ne zaman yandı?
+    ipucu: İlk çalıştırmada mı?

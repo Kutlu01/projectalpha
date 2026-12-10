@@ -3,3 +3,5 @@ app/android/key.properties
 *.jks
 *.keystore
 .superpowers/
+tools/content/.dart_tool/
+tools/content/.cikti/
