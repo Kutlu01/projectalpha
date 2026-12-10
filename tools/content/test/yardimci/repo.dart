@@ -28,3 +28,24 @@ String geciciRepo([Map<String, String?> dosyalar = const {}, bool ornekten = tru
 }
 
 String ornekOku(String goreli) => File('test/ornekler/gecerli/content/$goreli').readAsStringSync();
+
+/// Gerçek `content/` klasörünün geçici bir kopyasıyla repo kökü kurar.
+String gercekIcerikKopyasi(String gercekKok) {
+  final kok = geciciRepo(const {}, false);
+  final kaynak = Directory('$gercekKok/content');
+  for (final f in kaynak.listSync(recursive: true).whereType<File>()) {
+    final goreli = f.path.substring(kaynak.path.length + 1);
+    File('$kok/content/$goreli')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(f.readAsBytesSync());
+  }
+  return kok;
+}
+
+/// Geçici repodaki bir dosyada metin değiştirir; eski metin yoksa hata verir.
+void degistir(String kok, String yol, String eski, String yeni) {
+  final f = File('$kok/$yol');
+  final s = f.readAsStringSync();
+  if (!s.contains(eski)) throw StateError('$yol içinde yok: $eski');
+  f.writeAsStringSync(s.replaceFirst(eski, yeni));
+}

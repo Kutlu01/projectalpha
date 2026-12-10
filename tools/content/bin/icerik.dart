@@ -4,17 +4,29 @@ import 'package:args/args.dart';
 import 'package:icerik/src/bulgu.dart';
 import 'package:icerik/src/kok.dart';
 import 'package:icerik/src/kontrol.dart';
+import 'package:icerik/src/hedef.dart';
 import 'package:icerik/src/onayla.dart';
+import 'package:icerik/src/yayin.dart';
 import 'package:icerik/src/yukle.dart';
 
 const _kullanim = '''Kullanım: dart run bin/icerik.dart <komut>
 Komutlar:
   kontrol                                   içerik dosyalarını denetler
-  onayla <slug|kod>... [--not "metin"]      öğeleri onaylar (durum, tarih, içerik özeti)''';
+  onayla <slug|kod>... [--not "metin"]      öğeleri onaylar (durum, tarih, içerik özeti)
+  yayinla --hedef yerel|canli [--kuru] [--sil] [--db ad]
+                                            onaylı içeriği tek işlemde yayınlar''';
 
 Future<void> main(List<String> argumanlar) async {
   final p = ArgParser()..addCommand('kontrol');
   p.addCommand('onayla', ArgParser()..addOption('not', help: 'onay notu'));
+  p.addCommand(
+    'yayinla',
+    ArgParser()
+      ..addOption('hedef', allowed: ['yerel', 'canli'], mandatory: true)
+      ..addFlag('kuru', negatable: false, help: 'yalnız SQL üretir, yazmaz')
+      ..addFlag('sil', negatable: false, help: 'dosyada olmayan öğeleri siler')
+      ..addOption('db', defaultsTo: 'projectalpha_test', help: 'yerel veritabanı adı'),
+  );
   ArgResults a;
   try {
     a = p.parse(argumanlar);
@@ -33,6 +45,8 @@ Future<void> main(List<String> argumanlar) async {
       exit(_kontrol(kok));
     case 'onayla':
       exit(_onayla(kok, komut));
+    case 'yayinla':
+      exit(await _yayinla(kok, komut));
   }
 }
 
@@ -63,5 +77,64 @@ int _onayla(String kok, ArgResults a) {
   } on StateError catch (e) {
     stderr.writeln(e.message);
     return 1;
+  }
+}
+
+Hedef _hedef(ArgResults a) => switch (a.option('hedef')) {
+  'yerel' => YerelHedef(db: a.option('db')!),
+  _ => throw HedefHatasi('canlı hedef henüz bağlanmadı'),
+};
+
+Future<int> _yayinla(String kok, ArgResults a) async {
+  final r = yukle(kok);
+  try {
+    final hedef = _hedef(a);
+    stdout.writeln('Hedef: ${hedef.ad}${a.flag('kuru') ? ' (kuru çalıştırma)' : ''}');
+    final s = await yayinla(
+      hedef,
+      r.depo,
+      kuru: a.flag('kuru'),
+      sil: a.flag('sil'),
+      yuklemeBulgulari: r.bulgular,
+    );
+    yayinRaporu(s, stdout);
+    if (a.flag('kuru')) stdout.write('\n${s.sql}');
+    return 0;
+  } on HedefHatasi catch (e) {
+    stderr.writeln('YAYIN YAPILMADI: ${e.mesaj}');
+    return 3;
+  }
+}
+
+void yayinRaporu(YayinSonucu s, IOSink o) {
+  final p = s.plan;
+  void liste(String baslik, List<String> l) {
+    if (l.isEmpty) return;
+    o.writeln('$baslik:');
+    for (final x in l) {
+      o.writeln('  - $x');
+    }
+  }
+
+  liste('Yazılacak', p.yazilacak);
+  liste('Zaten aynı (yalnız özet kaydedildi)', p.eslesen);
+  liste('Onay bekleyen değişiklik (canlıdaki eski hâli duruyor)', p.onayBekleyen);
+  liste('Canlıda taslak (dokunulmadı)', p.canlidaTaslak);
+  liste(p.sil ? 'Silindi' : 'Silinecek (--sil ile silinir)', p.silinecek);
+  liste('Araç ağacında dosyada olmayan (silinmez)', p.aracFazla);
+  if (p.yazilacak.isEmpty && p.eslesen.isEmpty && !(p.sil && p.silinecek.isNotEmpty)) {
+    o.writeln('Değişiklik yok.');
+  }
+  final d = s.dogrulama;
+  if (d == null) {
+    o.writeln(
+      'release: ${p.release} → ${p.release + (p.degisiklikVar ? 1 : 0)} (kuru çalıştırma, yazılmadı)',
+    );
+    return;
+  }
+  o.writeln('release: ${p.release} → ${d['release']}');
+  final motorlar = (d['motorlar'] as Map? ?? const {});
+  for (final e in motorlar.entries) {
+    o.writeln('${e.key}: ${e.value} rehber');
   }
 }
