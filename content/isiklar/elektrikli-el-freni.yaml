@@ -1,8 +1,12 @@
 kod: elektrikli-el-freni
-durum: taslak
+durum: onaylandi
 ad: "Elektrikli el freni arızası"
 renk: sari
 onem: 2
 anlami: "Simge: parantez içinde \"P\" harfi ve yanında ünlem işareti ya da çark. Elektrikli el freni sisteminde arıza var. El freni çekilmeyebilir ya da bırakılmayabilir."
 ne_yapmali: "Park ederken aracı vitese (otomatikte P konumuna) alın ve mümkünse düz bir yere park edin. Aracı yokuşa park etmeyin. En kısa sürede ustaya gidin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 9ccf8e0cf9402fc5

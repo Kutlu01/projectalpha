@@ -1,5 +1,5 @@
 slug: direksiyon-titriyor
-durum: taslak
+durum: onaylandi
 baslik: "Direksiyon titriyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -23,3 +23,7 @@ ustaya_soyle:
     ipucu: "Çukur, kaldırım ya da kasis"
   - etiket: "Frene basınca artıyor mu?"
     ipucu: "Titremenin frenle ilgisi"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 8177c56315a0bb3e

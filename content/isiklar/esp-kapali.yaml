@@ -1,8 +1,12 @@
 kod: esp-kapali
-durum: taslak
+durum: onaylandi
 ad: "Denge kontrolü (ESP) kapalı"
 renk: sari
 onem: 1
 anlami: "Simge: kıvrımlı izli araç simgesinin altında \"OFF\" yazısı. Denge kontrolü düğmeyle kapatılmış."
 ne_yapmali: "Normal sürüşte sistemi açık tutun; ilgili düğmeye yeniden basın. Kapatmadığınız hâlde yanıyorsa ustaya gösterin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 881d3c7de0ffe442

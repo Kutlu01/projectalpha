@@ -1,8 +1,12 @@
 kod: yakit-seviyesi
-durum: taslak
+durum: onaylandi
 ad: "Düşük yakıt"
 renk: sari
 onem: 1
 anlami: "Simge: akaryakıt pompası. Yakıt yedek seviyeye indi."
 ne_yapmali: "İlk fırsatta yakıt alın. Yakıtın tamamen bitmesi, özellikle dizel araçlarda, yakıt pompasına ve sisteme zarar verebilir."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 37b6efc4ec583cce

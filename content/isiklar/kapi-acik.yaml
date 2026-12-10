@@ -1,8 +1,12 @@
 kod: kapi-acik
-durum: taslak
+durum: onaylandi
 ad: "Kapı, kaput ya da bagaj açık"
 renk: kirmizi
 onem: 1
 anlami: "Simge: üstten görülen, kapıları açık bir araç. Kapılardan biri, bagaj ya da kaput tam kapanmamış."
 ne_yapmali: "Güvenli bir yerde durup bütün kapıları, bagajı ve kaputu yeniden kapatın. Hepsi kapalı olduğu hâlde ışık sönmüyorsa kapı anahtarı arızalı olabilir; ustaya gösterin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: f047641894e65622

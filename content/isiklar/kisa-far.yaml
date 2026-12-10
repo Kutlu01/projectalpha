@@ -1,8 +1,12 @@
 kod: kisa-far
-durum: taslak
+durum: onaylandi
 ad: "Kısa far açık"
 renk: yesil
 onem: 1
 anlami: "Simge: sola bakan, ışık çizgileri aşağı eğik bir lamba. Kısa farlar açık."
 ne_yapmali: "Bilgi ışığıdır, bir şey yapmanız gerekmez."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 109b87e28c8e7db0

@@ -1,5 +1,5 @@
 slug: arac-calismiyor
-durum: taslak
+durum: onaylandi
 baslik: "Araç çalışmıyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -29,3 +29,7 @@ ustaya_soyle:
     ipucu: "Biliyorsanız son değişim tarihi"
   - etiket: "Hava sıcaklığı nasıldı?"
     ipucu: "Çok soğuk bir sabah mıydı?"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 701d63d52bf42439

@@ -1,8 +1,12 @@
 kod: yag-basinci
-durum: taslak
+durum: onaylandi
 ad: "Yağ basıncı uyarısı"
 renk: kirmizi
 onem: 3
 anlami: "Simge: damlası olan eski tip bir yağdanlık. Motor yağ basıncı düşük. Motor yeterince yağlanmıyor olabilir."
 ne_yapmali: "Güvenli bir yerde hemen durun ve motoru kapatın. Yağ seviyesini kontrol edin. Seviye normalse motoru çalıştırmayın, aracı çekici ile servise götürün."
 surulebilir: false
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 04cc92346b0efc91

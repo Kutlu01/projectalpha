@@ -1,8 +1,12 @@
 kod: yakitta-su
-durum: taslak
+durum: onaylandi
 ad: "Yakıtta su (dizel)"
 renk: sari
 onem: 2
 anlami: "Simge: damla içeren bir yakıt filtresi. Dizel yakıt filtresinde su birikti. Su, yakıt pompasına ve enjektörlere zarar verebilir."
 ne_yapmali: "Uzun yola çıkmadan ustaya gidin ve filtrenin suyunu boşalttırın. Bu ışık sık yanıyorsa son yakıt aldığınız istasyonu değiştirmeyi düşünün."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: ef3acf594c6bc4bf

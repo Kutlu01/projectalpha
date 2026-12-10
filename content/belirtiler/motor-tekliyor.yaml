@@ -1,5 +1,5 @@
 slug: motor-tekliyor
-durum: taslak
+durum: onaylandi
 baslik: "Motor tekliyor ya da sarsılıyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -28,3 +28,7 @@ ustaya_soyle:
     ipucu: "İstasyon ve yakıt türü"
   - etiket: "Son buji ya da filtre değişimi ne zamandı?"
     ipucu: "Biliyorsanız tarih ve km"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 7eea7d5cf15ff724

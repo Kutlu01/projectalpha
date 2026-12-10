@@ -1,8 +1,12 @@
 kod: servis-bakim
-durum: taslak
+durum: onaylandi
 ad: "Bakım zamanı"
 renk: sari
 onem: 1
 anlami: "Simge: İngiliz anahtarı. Periyodik bakım zamanı geldi ya da yaklaştı."
 ne_yapmali: "Araç sürülebilir. Bakımı yakın bir tarihe planlayın. Bakımdan sonra gösterge sıfırlanmalıdır."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 32c306d5466fdde8

@@ -1,8 +1,12 @@
 kod: cam-suyu
-durum: taslak
+durum: onaylandi
 ad: "Cam suyu azaldı"
 renk: sari
 onem: 1
 anlami: "Simge: ön cam ve üstünde fıskiye. Cam yıkama suyu deposu boşalmak üzere."
 ne_yapmali: "İlk fırsatta depoyu cam suyuyla doldurun. Kışın antifrizli cam suyu kullanın."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 7bf23f907f2227a7

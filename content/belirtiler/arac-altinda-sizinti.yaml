@@ -1,5 +1,5 @@
 slug: arac-altinda-sizinti
-durum: taslak
+durum: onaylandi
 baslik: "Aracın altında sıvı birikiyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -27,3 +27,7 @@ ustaya_soyle:
     ipucu: "Tatlımsı, yanık yağ ya da yakıt kokusu"
   - etiket: "Ne kadar sıvı birikiyor?"
     ipucu: "Birkaç damla mı, avuç kadar mı, bir gecede mi?"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: e996722e8469df8a

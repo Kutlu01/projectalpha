@@ -1,8 +1,12 @@
 kod: yolcu-airbag-kapali
-durum: taslak
+durum: onaylandi
 ad: "Ön yolcu hava yastığı kapalı"
 renk: sari
 onem: 1
 anlami: "Simge: oturan kişi, önünde daire ve üstü çizili; yanında \"OFF\" yazısı. Ön yolcu hava yastığı kapatılmış."
 ne_yapmali: "Ön koltuğa arkaya bakan çocuk koltuğu takılıysa hava yastığı kapalı olmalıdır. Ön koltukta yetişkin oturuyorsa hava yastığını yeniden açın. Bilmediğiniz hâlde kapalı görünüyorsa ustaya gösterin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 09b1e53b13428a55

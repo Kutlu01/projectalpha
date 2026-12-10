@@ -1,8 +1,12 @@
 kod: direksiyon-destegi
-durum: taslak
+durum: onaylandi
 ad: "Direksiyon desteği arızası"
 renk: sari
 onem: 2
 anlami: "Simge: direksiyon simidi ve yanında ünlem işareti. Elektrikli direksiyon desteği çalışmıyor ya da azaldı. Direksiyon ağırlaşır, özellikle düşük hızda ve park ederken."
 ne_yapmali: "Araç yönlendirilebilir ama daha fazla güç gerekir. Hızınızı düşürün ve dikkatli sürün. Işık kırmızı yanıyorsa ya da direksiyon çok ağırsa durun ve ustayı arayın; değilse en kısa sürede ustaya gidin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: d46f6861df3dd1bf

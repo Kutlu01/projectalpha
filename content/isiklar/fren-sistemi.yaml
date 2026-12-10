@@ -1,8 +1,12 @@
 kod: fren-sistemi
-durum: taslak
+durum: onaylandi
 ad: "Fren sistemi uyarısı"
 renk: kirmizi
 onem: 3
 anlami: "Simge: parantez içinde bir daire ve ortasında ünlem işareti; bazı araçlarda \"P\" harfi. El freni çekili olabilir. El freni indirildiği hâlde yanıyorsa fren hidroliği azalmış ya da fren sisteminde arıza var demektir."
 ne_yapmali: "Önce el freninin tamamen indirildiğinden emin olun. Işık sönmüyorsa güvenli bir yerde durun ve aracı kullanmayın. Fren sorunu tahmin edilemez; aracı çekici ile ustaya götürün."
 surulebilir: false
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 8482370bd8c8c12a

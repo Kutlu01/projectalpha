@@ -1,8 +1,12 @@
 kod: frene-basin
-durum: taslak
+durum: onaylandi
 ad: "Frene basın"
 renk: yesil
 onem: 1
 anlami: "Simge: pedala basan bir ayak. Motoru çalıştırmak ya da vitesi P konumundan çıkarmak için fren pedalına basmanız gerekiyor."
 ne_yapmali: "Fren pedalına basılı tutarken çalıştırma düğmesine basın ya da vitesi değiştirin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 88cafe080bbfedf9

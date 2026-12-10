@@ -1,5 +1,5 @@
 slug: arac-bir-yana-cekiyor
-durum: taslak
+durum: onaylandi
 baslik: "Araç bir yana çekiyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -26,3 +26,7 @@ ustaya_soyle:
     ipucu: "Ölçtüyseniz dört lastiğin değeri"
   - etiket: "Yakın zamanda lastik ya da süspansiyon işi yapıldı mı?"
     ipucu: "Lastik değişimi, balans ya da tamir"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: e8eaf62f4bffc179

@@ -1,8 +1,12 @@
 kod: yag-seviyesi
-durum: taslak
+durum: onaylandi
 ad: "Düşük yağ seviyesi"
 renk: sari
 onem: 2
 anlami: "Simge: yağdanlık ve altında dalgalı bir çizgi; bazı araçlarda \"MIN\" yazısı. Motor yağı seviyesi azaldı. Bu ışık sarıdır ve yağ basıncı ışığından farklıdır."
 ne_yapmali: "Araç düz bir yerdeyken ve motor birkaç dakika durmuşken yağ seviyesini kontrol edin. Gerekirse aracınıza uygun yağdan ekleyin. Sık sık yağ eksiliyorsa ustaya gösterin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 8f945009287d88df

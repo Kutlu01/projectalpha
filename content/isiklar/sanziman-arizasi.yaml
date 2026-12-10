@@ -1,8 +1,12 @@
 kod: sanziman-arizasi
-durum: taslak
+durum: onaylandi
 ad: "Şanzıman arızası"
 renk: sari
 onem: 2
 anlami: "Simge: dişli çark ve içinde ünlem işareti. Otomatik şanzımanda arıza ya da aşırı ısınma var. Araç vites değiştirmeyebilir ya da düşük viteste kalabilir."
 ne_yapmali: "Hızınızı düşürün ve ani hızlanmadan kaçının. Trafikte uzun süre bekliyorsanız güvenli bir yerde durup motoru birkaç dakika rölantide bekletin. Işık sönmüyorsa en kısa sürede ustaya gidin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: "4039032272127859"

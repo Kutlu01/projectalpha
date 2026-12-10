@@ -1,8 +1,12 @@
 kod: arka-sis-fari
-durum: taslak
+durum: onaylandi
 ad: "Arka sis lambası açık"
 renk: sari
 onem: 1
 anlami: "Simge: sola bakan, ışık çizgileri dalgalı bir çizgiyle kesilen lamba. Arka sis lambası açık."
 ne_yapmali: "Arka sis lambası yalnızca sis, yoğun kar ya da yağmurda kullanılır. Görüş iyileşince kapatın; açık bırakılırsa arkadaki sürücülerin gözünü alır."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: b436962bf0d6532a

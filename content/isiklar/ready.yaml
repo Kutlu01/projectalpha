@@ -1,8 +1,12 @@
 kod: ready
-durum: taslak
+durum: onaylandi
 ad: "READY (hibrit sürüşe hazır)"
 renk: yesil
 onem: 1
 anlami: "Simge: yeşil \"READY\" yazısı. Hibrit araç sürüşe hazır. Benzinli motor çalışmasa ve ses gelmese de araç hareket edebilir."
 ne_yapmali: "Bilgi ışığıdır. Araçtan inmeden önce aracı P konumuna alın ve sistemi kapatın; READY yanarken araç çalışıyor sayılır."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: e5491901263711cd

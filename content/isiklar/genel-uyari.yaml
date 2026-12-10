@@ -1,8 +1,12 @@
 kod: genel-uyari
-durum: taslak
+durum: onaylandi
 ad: "Genel uyarı"
 renk: sari
 onem: 2
 anlami: "Simge: üçgen içinde ünlem işareti. Araç bir sorun algıladı ve ayrıntıyı gösterge ekranında mesaj olarak verir. Bazı araçlarda bu ışık kırmızı yanar."
 ne_yapmali: "Gösterge ekranındaki mesajı okuyun. Işık kırmızıysa ya da mesaj durmanızı söylüyorsa güvenli bir yerde durun. Mesajı anlayamazsanız aracı sakin sürüp ustaya gösterin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 2a2c76e73071c8a3

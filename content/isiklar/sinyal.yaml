@@ -1,8 +1,12 @@
 kod: sinyal
-durum: taslak
+durum: onaylandi
 ad: "Sinyal"
 renk: yesil
 onem: 1
 anlami: "Simge: sağa ve sola bakan iki ok. Sinyal ya da dörtlü flaşör çalışıyor."
 ne_yapmali: "Bilgi ışığıdır. Ok normalden hızlı yanıp sönüyorsa o taraftaki sinyal ampullerinden biri yanmıyordur; en kısa sürede değiştirin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: afbda7c7b78ceb0a

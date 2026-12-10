@@ -1,8 +1,12 @@
 kod: esp
-durum: taslak
+durum: onaylandi
 ad: "Denge kontrolü (ESP) uyarısı"
 renk: sari
 onem: 2
 anlami: "Simge: arkasında kıvrımlı iki iz bulunan bir araç. Işık sürüş sırasında kısa süre yanıp sönüyorsa sistem kaymayı önlemek için devreye girmiştir; bu normaldir. Sürekli yanıyorsa denge kontrolü arızalıdır."
 ne_yapmali: "Yanıp sönüyorsa hızınızı ve gazı azaltın, yol kaygandır. Sürekli yanıyorsa dikkatli sürün; araç virajda ve kaygan yolda daha kolay kayar. En kısa sürede ustaya gidin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 50d7109e8a5939c4

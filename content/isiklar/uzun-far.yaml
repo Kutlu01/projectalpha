@@ -1,8 +1,12 @@
 kod: uzun-far
-durum: taslak
+durum: onaylandi
 ad: "Uzun far açık"
 renk: mavi
 onem: 1
 anlami: "Simge: sola bakan, düz ışık çizgileri olan bir lamba. Uzun farlar açık."
 ne_yapmali: "Karşıdan araç geldiğinde ya da önünüzde araç varken kısa fara geçin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 7041b4f620c49938

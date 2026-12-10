@@ -1,5 +1,5 @@
 slug: fren-sesi
-durum: taslak
+durum: onaylandi
 baslik: "Frenlerden ses ya da titreşim geliyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -24,3 +24,7 @@ ustaya_soyle:
     ipucu: "Normal mi, yumuşak mı, titriyor mu?"
   - etiket: "Fren ışığı yandı mı?"
     ipucu: "Kırmızı fren ışığı ya da sarı balata ışığı"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 7b88cabcb20b5aef

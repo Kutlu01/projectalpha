@@ -1,8 +1,12 @@
 kod: motor-ariza
-durum: taslak
+durum: onaylandi
 ad: "Motor arıza lambası"
 renk: sari
 onem: 2
 anlami: "Simge: yandan görülen bir motor bloğu. Motor yönetim sistemi bir arıza kaydetti."
 ne_yapmali: "Aracı sakin sürün ve en kısa sürede arıza kodunu okutun. Lamba yanıp sönüyorsa hızınızı düşürün ve hemen servise gidin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 2e385d7bc767845d

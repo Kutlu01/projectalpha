@@ -1,8 +1,12 @@
 kod: emniyet-kemeri
-durum: taslak
+durum: onaylandi
 ad: "Emniyet kemeri hatırlatıcısı"
 renk: kirmizi
 onem: 1
 anlami: "Simge: oturan bir kişi ve göğsünden çapraz geçen kemer. Sürücü ya da bir yolcu emniyet kemerini takmamış."
 ne_yapmali: "Bütün yolcuların kemerini takın. Kemerler takılıyken yanmaya devam ederse arka koltuğa konan eşya algılanıyor olabilir; sürmesi güvenlidir ama ilk serviste ustaya söyleyin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: 2e8a5f0af8f54ef2

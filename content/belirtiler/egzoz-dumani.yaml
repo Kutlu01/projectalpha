@@ -1,5 +1,5 @@
 slug: egzoz-dumani
-durum: taslak
+durum: onaylandi
 baslik: "Egzozdan duman çıkıyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -24,3 +24,7 @@ ustaya_soyle:
     ipucu: "Tatlımsı, yanık yağ ya da yakıt kokusu"
   - etiket: "Yağ ya da soğutma suyu eksiliyor mu?"
     ipucu: "Son tamamlamadan bu yana ne kadar eklediniz"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: b6b3caaf3db767e3

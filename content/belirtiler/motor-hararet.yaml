@@ -1,5 +1,5 @@
 slug: motor-hararet
-durum: taslak
+durum: onaylandi
 baslik: "Motor hararet yapıyor"
 kategori: tamir-ariza-tespiti
 akis:
@@ -27,3 +27,7 @@ ustaya_soyle:
     ipucu: "Damlanın rengi ve aracın neresinden damladığı"
   - etiket: "Kalorifer sıcak üflüyor mu?"
     ipucu: "Hararet sırasında kaloriferden soğuk hava gelmesi önemli bir ipucudur"
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: f2f02a91fd236842

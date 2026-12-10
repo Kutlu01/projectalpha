@@ -1,8 +1,12 @@
 kod: buzlanma
-durum: taslak
+durum: onaylandi
 ad: "Buzlanma uyarısı"
 renk: sari
 onem: 1
 anlami: "Simge: kar tanesi. Dış sıcaklık donma noktasına yaklaştı. Yolda, köprülerde ve gölgede buzlanma olabilir."
 ne_yapmali: "Hızınızı düşürün, takip mesafesini artırın ve ani fren ya da direksiyon hareketinden kaçının."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: eef9610273b5709f

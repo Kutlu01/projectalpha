@@ -1,8 +1,12 @@
 kod: adblue
-durum: taslak
+durum: onaylandi
 ad: "AdBlue uyarısı"
 renk: sari
 onem: 2
 anlami: "Simge: damla ve yanında dalgalı çizgiler; bazı araçlarda \"AdBlue\" yazısı. AdBlue sıvısı azaldı ya da sistemde arıza var. AdBlue, bazı dizel araçlarda egzozu temizleyen bir sıvıdır."
 ne_yapmali: "AdBlue deposunu en kısa sürede doldurun; akaryakıt istasyonlarında satılır. **AdBlue'yu yakıt deposuna koymayın.** Depo boşalırsa motor yeniden çalışmayabilir. Doldurduğunuz hâlde ışık sönmüyorsa ustaya gidin."
 surulebilir: true
+onay:
+  tarih: 2026-12-10
+  not: "ilk dalga: ışıklar ve arıza akışları"
+  ozet_hash: a995a9cc7b0a2683
