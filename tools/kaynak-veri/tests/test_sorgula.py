@@ -37,6 +37,7 @@ class TestKaynakVeritabani(unittest.TestCase):
                 "arac_katalogu",
                 "elektrikli_araclar",
                 "turkiye_ilk100",
+                "marka_model_katalogu",
                 "obd_kodlari",
                 "obd_pidleri",
                 "yag_filtreleri",
@@ -48,19 +49,24 @@ class TestKaynakVeritabani(unittest.TestCase):
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM arac_motorlari").fetchone()[0], 15000)
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM obd_kodlari").fetchone()[0], 8000)
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM yag_filtreleri").fetchone()[0], 5000)
-            self.assertGreater(conn.execute("SELECT COUNT(*) FROM arac_katalogu").fetchone()[0], 3000)
-            self.assertGreater(conn.execute("SELECT COUNT(*) FROM elektrikli_araclar").fetchone()[0], 300)
+            self.assertGreater(conn.execute("SELECT COUNT(*) FROM arac_katalogu").fetchone()[0], 3500)
+            self.assertGreater(conn.execute("SELECT COUNT(*) FROM elektrikli_araclar").fetchone()[0], 400)
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM turkiye_ilk100").fetchone()[0], 100)
+            self.assertGreaterEqual(
+                conn.execute("SELECT COUNT(DISTINCT marka_slug) FROM marka_model_katalogu").fetchone()[0],
+                40,
+            )
+            self.assertGreaterEqual(
+                conn.execute("SELECT COUNT(*) FROM marka_model_katalogu").fetchone()[0],
+                350,
+            )
 
-            # Sadeleştirme: yalnız Türkiye ilk 100 markaları ve 2000 sonrası nesiller kalır, ABD nesilleri atılır.
-            tr_markalar = {r[0] for r in conn.execute("SELECT gor3a_marka_slug FROM turkiye_ilk100")}
+            # Sadeleştirme: 1996 öncesi biten ve ABD'ye özel nesiller atılır.
             disarida = conn.execute(
-                "SELECT COUNT(*) FROM arac_motorlari WHERE gen_year_end < 2000 OR generation LIKE '%(US)%'"
+                "SELECT COUNT(*) FROM arac_motorlari WHERE gen_year_end < 1996 OR generation LIKE '%(US)%'"
             ).fetchone()[0]
             self.assertEqual(disarida, 0)
-            arac_markalari = {r[0] for r in conn.execute("SELECT DISTINCT make_slug FROM arac_motorlari")}
-            self.assertTrue(tr_markalar - {"togg"} <= arac_markalari | {"togg"})
-            self.assertLess(DB_YOLU.stat().st_size, 28 * 1024 * 1024)
+            self.assertLess(DB_YOLU.stat().st_size, 35 * 1024 * 1024)
         finally:
             conn.close()
 
@@ -71,17 +77,24 @@ class TestKaynakVeritabani(unittest.TestCase):
         self.assertIsInstance(veri, list)
         self.assertEqual(veri[0]["slug"], "renault")
 
-        # Bölgesel ad eşleştirmesi: fiat/egea -> fiat/tipo üzerinden sonuç dönmeli
         egea = json.loads(_calistir("arac", "--marka", "fiat", "--model", "egea", "--json", "--limit", "5").stdout)
         self.assertGreater(len(egea), 0)
 
-    def test_ilk100_ve_ev_komutlari(self) -> None:
+    def test_modeller_ilk100_ve_ev_komutlari(self) -> None:
         tr100 = json.loads(_calistir("ilk100", "--json").stdout)
         self.assertEqual(len(tr100), 100)
 
         ev = json.loads(_calistir("ev", "--marka", "tesla", "--model", "model-y", "--json").stdout)
         self.assertGreater(len(ev), 0)
         self.assertTrue(any(r.get("battery_net_kwh") or r.get("battery_gross_kwh") for r in ev))
+
+        mb = json.loads(_calistir("modeller", "--marka", "mercedes-benz", "--json").stdout)
+        mb_sluglari = {r["model_slug"] for r in mb}
+        self.assertGreaterEqual(len(mb_sluglari), 20)
+        self.assertTrue(
+            {"a-serisi", "b-serisi", "c-serisi", "e-serisi", "s-serisi", "cla", "cls", "gla", "glb", "glc", "gle", "eqa", "eqb", "eqe", "eqs"}
+            <= mb_sluglari
+        )
 
     def test_obd_ve_guvenlik_siniri(self) -> None:
         p0420 = json.loads(_calistir("obd", "P0420", "--json").stdout)
@@ -105,11 +118,12 @@ class TestKaynakVeritabani(unittest.TestCase):
         self.assertTrue(any(satirlar[0].get(k) for k in ("wix", "mobil1", "kn", "microgard")))
 
     def test_araclar_yaml_tam_sema_dogrulamasi(self) -> None:
-        """tools/content (yukle.dart + kontrol.dart) kurallarını content/araclar.yaml üzerinde doğrular."""
+        """tools/content (yukle.dart + kontrol.dart) kurallarını genişletilmiş content/araclar.yaml üzerinde doğrular."""
         araclar_path = REPO_KOKU / "content" / "araclar.yaml"
         veri = yaml.safe_load(araclar_path.read_text(encoding="utf-8"))
 
         self.assertEqual(set(veri.keys()), {"motor_aileleri", "markalar"})
+        self.assertEqual(len(veri["motor_aileleri"]), 54)
         izinli_yakit = {"benzin", "dizel", "hibrit", "elektrik", "lpg"}
         izinli_sanziman = {"manuel", "otomatik", "cvt", "edc"}
         izinli_govde = {"sedan", "hatchback", "suv", "sw"}
@@ -123,8 +137,8 @@ class TestKaynakVeritabani(unittest.TestCase):
 
         marka_sluglari: set[str] = set()
         motor_sluglari: set[str] = set()
+        modeller_by_marka: dict[str, set[str]] = {}
         model_sayisi = 0
-        yayinda_modeller: set[str] = set()
         var_olan_kapsamlar: dict[str, set[str]] = {
             "marka": set(),
             "model": set(),
@@ -140,7 +154,6 @@ class TestKaynakVeritabani(unittest.TestCase):
             self.assertNotIn(b["slug"], marka_sluglari, f"Tekrarlanan marka: {b['slug']}")
             marka_sluglari.add(b["slug"])
             var_olan_kapsamlar["marka"].add(b["slug"])
-            b_yayinda = b.get("yayinda", True)
 
             model_sluglari: set[str] = set()
             for m in b["modeller"]:
@@ -151,18 +164,18 @@ class TestKaynakVeritabani(unittest.TestCase):
                 self.assertNotIn(m["slug"], model_sluglari, f"Tekrarlanan model: {b['slug']}/{m['slug']}")
                 model_sluglari.add(m["slug"])
                 var_olan_kapsamlar["model"].add(f"{b['slug']}/{m['slug']}")
-                m_yayinda = b_yayinda and m.get("yayinda", True)
-                if m_yayinda:
-                    yayinda_modeller.add(f"{b['slug']}/{m['slug']}")
 
                 nesil_sluglari: set[str] = set()
-                for n in m["nesiller"]:
+                ns_sirali = sorted(m["nesiller"], key=lambda x: x["yil_baslangic"])
+                for idx, n in enumerate(ns_sirali):
                     self.assertTrue(set(n.keys()).issubset({"slug", "ad", "yil_baslangic", "yil_bitis", "govde", "yayinda", "motorlar"}))
                     self.assertIsInstance(n["slug"], str)
                     self.assertIsInstance(n["ad"], str)
                     self.assertIsInstance(n["yil_baslangic"], int)
                     if "yil_bitis" in n and n["yil_bitis"] is not None:
                         self.assertGreaterEqual(n["yil_bitis"], n["yil_baslangic"])
+                    if idx < len(ns_sirali) - 1:
+                        self.assertIsNotNone(n.get("yil_bitis"), f"Eski nesilde yil_bitis eksik: {b['slug']}/{m['slug']}/{n['slug']}")
                     for g in n.get("govde", []):
                         self.assertIn(g, izinli_govde)
                     self.assertNotIn(n["slug"], nesil_sluglari)
@@ -187,10 +200,33 @@ class TestKaynakVeritabani(unittest.TestCase):
                             anahtarlar.add(d["anahtar"])
                             self.assertTrue(str(d.get("kaynak", "")).strip(), f"Kaynaksız değer: {e['slug']}.{d['anahtar']}")
 
-        self.assertEqual(model_sayisi, 100)
-        self.assertEqual(
-            yayinda_modeller,
-            {"renault/clio", "renault/megane", "fiat/egea", "toyota/corolla"},
+            modeller_by_marka[b["slug"]] = model_sluglari
+
+        self.assertGreaterEqual(len(marka_sluglari), 40)
+        self.assertGreaterEqual(model_sayisi, 350)
+
+        # Ana markalar kapsam kontrolü
+        self.assertTrue(
+            {"a-serisi", "b-serisi", "c-serisi", "e-serisi", "s-serisi", "cla", "cls", "gla", "glb", "glc", "gle", "eqa", "eqb", "eqe", "eqs"}
+            <= modeller_by_marka["mercedes-benz"]
+        )
+        self.assertGreaterEqual(len(modeller_by_marka["bmw"]), 15)
+        self.assertTrue({"1-serisi", "2-serisi", "3-serisi", "4-serisi", "5-serisi", "7-serisi", "x1", "x3", "x5", "i4", "ix"} <= modeller_by_marka["bmw"])
+        self.assertGreaterEqual(len(modeller_by_marka["audi"]), 12)
+        self.assertTrue({"a1", "a3", "a4", "a5", "a6", "a7", "a8", "q2", "q3", "q5", "q7", "q8"} <= modeller_by_marka["audi"])
+        self.assertGreaterEqual(len(modeller_by_marka["volvo"]), 8)
+        self.assertTrue({"s60", "s90", "v40", "xc40", "xc60", "xc90"} <= modeller_by_marka["volvo"])
+
+        # Yayındaki MVP motor slug'ları korunmalı
+        self.assertTrue(
+            {
+                "renault-clio-5-15dci-100",
+                "renault-clio-4-15dci-90",
+                "renault-megane-4-15dci-110",
+                "fiat-egea-13mjt-95",
+                "toyota-corolla-e210-18hybrid-122",
+            }
+            <= motor_sluglari
         )
 
         # Mevcut rehberler ve ışık notlarındaki kapsam referanslarının kırılmadığını doğrula

@@ -80,6 +80,8 @@ def komut_ozet(conn: sqlite3.Connection, json_cikti: bool) -> int:
         "arac_katalogu_ticari": conn.execute("SELECT COUNT(*) FROM arac_katalogu WHERE kind='van'").fetchone()[0],
         "elektrikli_araclar": conn.execute("SELECT COUNT(*) FROM elektrikli_araclar").fetchone()[0],
         "turkiye_ilk100": conn.execute("SELECT COUNT(*) FROM turkiye_ilk100").fetchone()[0],
+        "kanonik_marka": conn.execute("SELECT COUNT(DISTINCT marka_slug) FROM marka_model_katalogu").fetchone()[0],
+        "kanonik_model": conn.execute("SELECT COUNT(*) FROM marka_model_katalogu").fetchone()[0],
     }
     tr_markalar = [
         dict(r)
@@ -107,10 +109,10 @@ def komut_ozet(conn: sqlite3.Connection, json_cikti: bool) -> int:
     boyut_mb = DB_YOLU.stat().st_size / (1024 * 1024)
     print(f"Otomotiv Referans Veritabanı: {DB_YOLU.name} ({boyut_mb:.2f} MB)")
     print(
-        f"Toplam: {sayilar['arac_motorlari']:,} motor ({sayilar['markalar']} marka, "
-        f"{sayilar['modeller']:,} model) | {sayilar['arac_katalogu_binek']:,}+{sayilar['arac_katalogu_ticari']:,} katalog (binek+ticari) | "
-        f"{sayilar['elektrikli_araclar']:,} EV | {sayilar['turkiye_ilk100']} TR İlk 100 | "
-        f"{sayilar['obd_kodlari']:,} OBD-II | {sayilar['yag_filtreleri']:,} filtre"
+        f"Toplam: {sayilar['kanonik_marka']} kanonik marka / {sayilar['kanonik_model']} model | "
+        f"{sayilar['arac_motorlari']:,} ham motor ({sayilar['markalar']} marka, "
+        f"{sayilar['modeller']:,} model) | {sayilar['arac_katalogu_binek']:,}+{sayilar['arac_katalogu_ticari']:,} katalog | "
+        f"{sayilar['elektrikli_araclar']:,} EV | {sayilar['obd_kodlari']:,} OBD-II | {sayilar['yag_filtreleri']:,} filtre"
     )
     print("\nVeri Kaynakları:")
     for k in kaynaklar:
@@ -543,6 +545,45 @@ def komut_ev(conn: sqlite3.Connection, args: argparse.Namespace) -> int:
     return 0
 
 
+def komut_modeller(conn: sqlite3.Connection, args: argparse.Namespace) -> int:
+    kosullar: list[str] = []
+    param: list[Any] = []
+    if args.marka:
+        ms = slugify(args.marka)
+        kosullar.append("(marka_slug = ? OR LOWER(marka_ad) LIKE ?)")
+        param.extend([ms, f"%{args.marka.lower()}%"])
+
+    where = f"WHERE {' AND '.join(kosullar)}" if kosullar else ""
+    satirlar = [
+        dict(r)
+        for r in conn.execute(
+            f"SELECT * FROM marka_model_katalogu {where} ORDER BY id LIMIT ?",
+            [*param, args.limit],
+        )
+    ]
+    if args.json:
+        print(json.dumps(satirlar, ensure_ascii=False, indent=2))
+        return 0
+    if not satirlar:
+        print("Eşleşen marka/model bulunamadı.")
+        return 0
+
+    markalar_ozet: dict[str, list[dict[str, Any]]] = {}
+    for r in satirlar:
+        markalar_ozet.setdefault(f"{r['marka_ad']} ({r['marka_slug']})", []).append(r)
+
+    print(f"Kanonik Marka/Model Kataloğu: {len(markalar_ozet)} marka, {len(satirlar)} model")
+    for marka_baslik, modeller in markalar_ozet.items():
+        print(f"\n{marka_baslik} [{len(modeller)} model]:")
+        for r in modeller:
+            yillar = f"{r['yil_baslangic'] or '?'}-{r['yil_bitis'] or 'devam'}"
+            print(
+                f"  - {r['model_ad']} ({r['model_slug']}) | {yillar} | "
+                f"{r['nesil_sayisi']} nesil, {r['motor_sayisi']} motor [{r['govdeler']}]"
+            )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="projectalpha açık kaynak otomotiv referans veritabanı sorgu aracı")
     sub = parser.add_subparsers(dest="komut", required=True)
@@ -590,6 +631,11 @@ def main() -> int:
     p_ev.add_argument("--limit", type=int, default=20)
     p_ev.add_argument("--json", action="store_true")
 
+    p_modeller = sub.add_parser("modeller", help="Markalara göre kanonik tüm model listesini gösterir")
+    p_modeller.add_argument("--marka", help="Marka adı veya slug (ör. mercedes-benz)")
+    p_modeller.add_argument("--limit", type=int, default=1000)
+    p_modeller.add_argument("--json", action="store_true")
+
     args = parser.parse_args()
     conn = baglan()
     try:
@@ -605,6 +651,8 @@ def main() -> int:
             return komut_ilk100(conn, args)
         if args.komut == "ev":
             return komut_ev(conn, args)
+        if args.komut == "modeller":
+            return komut_modeller(conn, args)
         return 1
     finally:
         conn.close()

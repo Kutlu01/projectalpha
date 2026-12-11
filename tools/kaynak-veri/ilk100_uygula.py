@@ -41,7 +41,7 @@ def yaml_metin(v: Any) -> str:
 
 def yaml_deger_str(v: Any) -> str:
     s = str(v)
-    if s.isdigit() or ":" in s or "#" in s:
+    if s.isdigit() or any(c in s for c in (":", "#", "!", "&", "*", "[", "]", "{", "}", "'", '"')):
         return yaml_metin(s)
     return s
 

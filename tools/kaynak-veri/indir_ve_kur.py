@@ -93,14 +93,31 @@ TURKIYE_MARKALARI = {
     "subaru",
     "mini",
     "land-rover",
-    # Türkiye ilk 100 listesindeki elektrikli/yeni markalar
     "togg",
     "byd",
     "tesla",
+    "volvo",
+    "chevrolet",
+    "mazda",
+    "mitsubishi",
+    "ds",
+    "porsche",
+    "lexus",
+    "kgm",
+    "ssangyong",
+    "jaguar",
+    "smart",
+    "isuzu",
+    "iveco",
+    "maserati",
+    "daihatsu",
+    "jaecoo",
+    "skywell",
+    "leapmotor",
 }
 
 # Sadeleştirmede tutulacak en eski nesil bitiş yılı (bu yıldan önce biten nesiller atılır).
-EN_ESKI_YIL = 2000
+EN_ESKI_YIL = 1996
 
 TR_HARF = str.maketrans({
     "ç": "c", "Ç": "c",
@@ -256,6 +273,7 @@ def sema_olustur(conn: sqlite3.Connection) -> None:
         DROP TABLE IF EXISTS arac_katalogu;
         DROP TABLE IF EXISTS elektrikli_araclar;
         DROP TABLE IF EXISTS turkiye_ilk100;
+        DROP TABLE IF EXISTS marka_model_katalogu;
         DROP TABLE IF EXISTS veri_kaynaklari;
 
         CREATE TABLE arac_motorlari (
@@ -402,6 +420,20 @@ def sema_olustur(conn: sqlite3.Connection) -> None:
             gor3a_model_slug TEXT NOT NULL,
             ev_marka_slug TEXT,
             ev_model_slug TEXT
+        );
+
+        CREATE TABLE marka_model_katalogu (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            marka_slug TEXT NOT NULL,
+            marka_ad TEXT NOT NULL,
+            model_slug TEXT NOT NULL,
+            model_ad TEXT NOT NULL,
+            yil_baslangic INTEGER,
+            yil_bitis INTEGER,
+            nesil_sayisi INTEGER NOT NULL,
+            motor_sayisi INTEGER NOT NULL,
+            govdeler TEXT,
+            kaynak TEXT
         );
 
         CREATE TABLE veri_kaynaklari (
@@ -847,6 +879,42 @@ def derle_turkiye_ilk100(conn: sqlite3.Connection) -> int:
     return len(satirlar)
 
 
+def derle_marka_model_katalogu(conn: sqlite3.Connection) -> int:
+    import yaml
+
+    sys.path.insert(0, str(KOK_DIZIN))
+    from kapsamli_katalog import kapsamli_agac_olustur
+
+    araclar_yolu = KOK_DIZIN.parents[1] / "content" / "araclar.yaml"
+    mevcut = yaml.safe_load(araclar_yolu.read_text(encoding="utf-8"))
+    _, katalog = kapsamli_agac_olustur(mevcut)
+    satirlar = [
+        (
+            k["marka_slug"],
+            k["marka_ad"],
+            k["model_slug"],
+            k["model_ad"],
+            k["yil_baslangic"],
+            k["yil_bitis"],
+            k["nesil_sayisi"],
+            k["motor_sayisi"],
+            k["govdeler"],
+            k["kaynak"],
+        )
+        for k in katalog
+    ]
+    conn.executemany(
+        """
+        INSERT INTO marka_model_katalogu (
+            marka_slug, marka_ad, model_slug, model_ad, yil_baslangic,
+            yil_bitis, nesil_sayisi, motor_sayisi, govdeler, kaynak
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        satirlar,
+    )
+    return len(satirlar)
+
+
 def indeksle_ve_sikistir(conn: sqlite3.Connection) -> None:
     conn.executescript(
         """
@@ -858,6 +926,7 @@ def indeksle_ve_sikistir(conn: sqlite3.Connection) -> None:
         CREATE INDEX idx_katalog_marka_model ON arac_katalogu (make_slug, model_slug);
         CREATE INDEX idx_ev_marka_model ON elektrikli_araclar (make_slug, model_slug);
         CREATE INDEX idx_tr100_marka_model ON turkiye_ilk100 (marka_slug, model_slug);
+        CREATE INDEX idx_mmk_marka_model ON marka_model_katalogu (marka_slug, model_slug);
         VACUUM;
         """
     )
@@ -943,6 +1012,8 @@ def veritabani_derle() -> None:
         print(f"  + elektrikli_araclar (open-ev-data): {ev_sayisi:,} varyant")
         tr100_sayisi = derle_turkiye_ilk100(conn)
         print(f"  + turkiye_ilk100: {tr100_sayisi} model")
+        mmk_sayisi = derle_marka_model_katalogu(conn)
+        print(f"  + marka_model_katalogu: {mmk_sayisi} kanonik model")
 
         conn.executemany(
             """

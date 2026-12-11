@@ -30,10 +30,10 @@ python3 tools/kaynak-veri/sorgula.py obd P0420 --yaml
 # 5. Yağ filtresi eşdeğer parça numarası arama
 python3 tools/kaynak-veri/sorgula.py filtre --marka toyota --model corolla --yil 2020
 
-# 6. Türkiye İlk 100 araç kataloğu ve Elektrikli araç (EV) batarya/şarj verileri
+# 6. Türkiye İlk 100 araç kataloğu, Elektrikli araç (EV) ve Tüm Marka/Model Listesi
 python3 tools/kaynak-veri/sorgula.py ilk100 --sinif "Hafif Ticari"
 python3 tools/kaynak-veri/sorgula.py ev --marka byd
-python3 tools/kaynak-veri/sorgula.py ev --marka tesla --model model-y
+python3 tools/kaynak-veri/sorgula.py modeller --marka mercedes-benz
 ```
 
 ---
@@ -48,6 +48,7 @@ Doğrudan `sqlite3 tools/kaynak-veri/otomotiv_kaynak.sqlite` ile SQL sorgusu ça
 | `arac_katalogu` | `vehiclesdb/vehiclesdb` (`v2026.12.2`, CC-BY-4.0) | 6.861 binek (`car`) ve hafif ticari (`van`) model, bölgesel eşadlar (`aliases`) ve popülerlik sırası |
 | `elektrikli_araclar` | `open-ev-data/open-ev-data-dataset` (`v1.24.0`, CDLA-Permissive-2.0) | 1.189 EV varyantı: batarya kapasitesi (`kWh`), AC/DC şarj gücü (`kW`), soket tipi, WLTP menzil (`km`) |
 | `turkiye_ilk100` | `turkiye_katalogu.py` | Türkiye'de en çok satılan/yaygın 100 model, sınıfı ve `gor3a`/`open-ev-data` eşleştirmeleri |
+| `marka_model_katalogu` | `kapsamli_katalog.py` | 47 marka ve 891 kanonik model (Mercedes A/B/C/E/S/CLA/EQ, BMW 1–8/X1–X7/i, Audi A1–A8/Q2–Q8 vb.) özeti |
 | `obd_kodlari` | `foerbsnavi/OBDex` (CC0-1.0) | SAE J2012 kodları, `projectalpha_kategori`, `projectalpha_zorluk`, `projectalpha_kendin_yap`, `symptoms_json`, `common_causes_json`, `affected_components_json`, `sources_json` |
 | `obd_pidleri` | `foerbsnavi/OBDex` (CC0-1.0) | Mode 01 / Mode 09 canlı veri PID tanımları |
 | `yag_filtreleri` | `carbonautorepair/oilspec-commons` (CC0-1.0) | Araç/yıl/motor bazlı eşdeğer yağ filtresi numaraları (`wix`, `mobil1`, `kn`, `microgard`) |
