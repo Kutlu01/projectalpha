@@ -80,6 +80,20 @@ void main() {
     expect(find.byKey(const Key('step-placeholder')), findsOneWidget);
   });
 
+  testWidgets('StepVisual ortak rehber adımı için yerel varlık fotoğrafı gösterir', (t) async {
+    expect(stepVisualAsset('motor-yagi-seviye-kontrolu', 3), 'assets/steps/03-yag-cubugu-cek-sil.webp');
+    await pump(
+      t,
+      const StepVisual(
+        media: null,
+        supabaseUrl: '',
+        guideSlug: 'motor-yagi-seviye-kontrolu',
+        stepNo: 3,
+      ),
+    );
+    expect(find.byKey(const Key('step-asset-visual')), findsOneWidget);
+  });
+
   test('temalar: açık zemin ve tohum', () {
     expect(buildLightTheme().scaffoldBackgroundColor, const Color(0xFFF6F8FB));
     expect(buildDarkTheme().brightness, Brightness.dark);
