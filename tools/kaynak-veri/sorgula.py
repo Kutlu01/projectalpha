@@ -19,6 +19,7 @@ import json
 import re
 import sqlite3
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +42,9 @@ TR_HARF = str.maketrans({
 def slugify(metin: str | None) -> str:
     if not metin:
         return ""
-    s = metin.translate(TR_HARF).lower().strip()
+    s = metin.translate(TR_HARF)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    s = s.lower().strip()
     s = re.sub(r"[^a-z0-9]+", "-", s)
     return s.strip("-")
 
@@ -73,6 +76,10 @@ def komut_ozet(conn: sqlite3.Connection, json_cikti: bool) -> int:
         "obd_kodlari": conn.execute("SELECT COUNT(*) FROM obd_kodlari").fetchone()[0],
         "obd_pidleri": conn.execute("SELECT COUNT(*) FROM obd_pidleri").fetchone()[0],
         "yag_filtreleri": conn.execute("SELECT COUNT(*) FROM yag_filtreleri").fetchone()[0],
+        "arac_katalogu_binek": conn.execute("SELECT COUNT(*) FROM arac_katalogu WHERE kind='car'").fetchone()[0],
+        "arac_katalogu_ticari": conn.execute("SELECT COUNT(*) FROM arac_katalogu WHERE kind='van'").fetchone()[0],
+        "elektrikli_araclar": conn.execute("SELECT COUNT(*) FROM elektrikli_araclar").fetchone()[0],
+        "turkiye_ilk100": conn.execute("SELECT COUNT(*) FROM turkiye_ilk100").fetchone()[0],
     }
     tr_markalar = [
         dict(r)
@@ -101,8 +108,9 @@ def komut_ozet(conn: sqlite3.Connection, json_cikti: bool) -> int:
     print(f"Otomotiv Referans Veritabanı: {DB_YOLU.name} ({boyut_mb:.2f} MB)")
     print(
         f"Toplam: {sayilar['arac_motorlari']:,} motor ({sayilar['markalar']} marka, "
-        f"{sayilar['modeller']:,} model) | {sayilar['obd_kodlari']:,} OBD-II kodu | "
-        f"{sayilar['yag_filtreleri']:,} filtre eşleşmesi"
+        f"{sayilar['modeller']:,} model) | {sayilar['arac_katalogu_binek']:,}+{sayilar['arac_katalogu_ticari']:,} katalog (binek+ticari) | "
+        f"{sayilar['elektrikli_araclar']:,} EV | {sayilar['turkiye_ilk100']} TR İlk 100 | "
+        f"{sayilar['obd_kodlari']:,} OBD-II | {sayilar['yag_filtreleri']:,} filtre"
     )
     print("\nVeri Kaynakları:")
     for k in kaynaklar:
@@ -196,18 +204,53 @@ def arac_yaml_yaz(satirlar: list[dict[str, Any]]) -> None:
                     print(f"                    kaynak: {yaml_str(GOR3A_KAYNAK)}")
 
 
+def _eslesen_aliaslar(conn: sqlite3.Connection, marka: str | None, model: str | None) -> list[tuple[str, str]]:
+    if not (marka and model):
+        return []
+    ms, mds = slugify(marka), slugify(model)
+    ciftler = conn.execute(
+        """
+        SELECT DISTINCT gor3a_marka_slug, gor3a_model_slug
+        FROM turkiye_ilk100
+        WHERE marka_slug = ? AND model_slug = ?
+        """,
+        (ms, mds),
+    ).fetchall()
+    out = [(r[0], r[1]) for r in ciftler]
+    if not out:
+        kat = conn.execute(
+            """
+            SELECT make_slug, model_slug, aliases
+            FROM arac_katalogu
+            WHERE make_slug = ? AND (model_slug = ? OR LOWER(COALESCE(aliases,'')) LIKE ?)
+            """,
+            (ms, mds, f"%{model.lower()}%"),
+        ).fetchall()
+        for r in kat:
+            out.append((r[0], r[1]))
+    return out
+
+
 def komut_arac(conn: sqlite3.Connection, args: argparse.Namespace) -> int:
     kosullar: list[str] = []
     param: list[Any] = []
 
-    if args.marka:
-        ms = slugify(args.marka)
-        kosullar.append("(make_slug = ? OR LOWER(make) LIKE ?)")
-        param.extend([ms, f"%{args.marka.lower()}%"])
-    if args.model:
-        mds = slugify(args.model)
-        kosullar.append("(model_slug = ? OR LOWER(model) LIKE ?)")
-        param.extend([mds, f"%{args.model.lower()}%"])
+    alias_ciftleri = _eslesen_aliaslar(conn, args.marka, args.model)
+    if alias_ciftleri:
+        alt_kosul = ["(make_slug = ? AND model_slug = ?)"] * (1 + len(alias_ciftleri))
+        kosullar.append("(" + " OR ".join(alt_kosul) + ")")
+        param.extend([slugify(args.marka), slugify(args.model)])
+        for amk, amd in alias_ciftleri:
+            param.extend([amk, amd])
+    else:
+        if args.marka:
+            ms = slugify(args.marka)
+            kosullar.append("(make_slug = ? OR LOWER(make) LIKE ?)")
+            param.extend([ms, f"%{args.marka.lower()}%"])
+        if args.model:
+            mds = slugify(args.model)
+            kosullar.append("(model_slug = ? OR LOWER(model) LIKE ?)")
+            param.extend([mds, f"%{args.model.lower()}%"])
     if args.nesil:
         kosullar.append("LOWER(generation) LIKE ?")
         param.append(f"%{args.nesil.lower()}%")
@@ -423,6 +466,83 @@ def komut_filtre(conn: sqlite3.Connection, args: argparse.Namespace) -> int:
     return 0
 
 
+def komut_ilk100(conn: sqlite3.Connection, args: argparse.Namespace) -> int:
+    kosullar: list[str] = []
+    param: list[Any] = []
+    if args.marka:
+        ms = slugify(args.marka)
+        kosullar.append("(marka_slug = ? OR LOWER(marka_ad) LIKE ?)")
+        param.extend([ms, f"%{args.marka.lower()}%"])
+    if args.sinif:
+        kosullar.append("LOWER(sinif) LIKE ?")
+        param.append(f"%{args.sinif.lower()}%")
+
+    where = f"WHERE {' AND '.join(kosullar)}" if kosullar else ""
+    satirlar = [
+        dict(r)
+        for r in conn.execute(
+            f"SELECT * FROM turkiye_ilk100 {where} ORDER BY sira LIMIT ?",
+            [*param, args.limit],
+        )
+    ]
+    if args.json:
+        print(json.dumps(satirlar, ensure_ascii=False, indent=2))
+        return 0
+    print(f"Türkiye İlk 100 Araç Kataloğu ({len(satirlar)} model):")
+    for r in satirlar:
+        ev = f" | ev={r['ev_marka_slug']}/{r['ev_model_slug']}" if r.get("ev_model_slug") else ""
+        alias = f" -> gor3a:{r['gor3a_marka_slug']}/{r['gor3a_model_slug']}" if (
+            r["gor3a_marka_slug"] != r["marka_slug"] or r["gor3a_model_slug"] != r["model_slug"]
+        ) else ""
+        print(f"  {r['sira']:>3}. {r['marka_ad']} {r['model_ad']} ({r['marka_slug']}/{r['model_slug']}) [{r['sinif']}]{alias}{ev}")
+    return 0
+
+
+def komut_ev(conn: sqlite3.Connection, args: argparse.Namespace) -> int:
+    kosullar: list[str] = []
+    param: list[Any] = []
+    if args.marka:
+        ms = slugify(args.marka)
+        kosullar.append("(make_slug = ? OR LOWER(make_name) LIKE ?)")
+        param.extend([ms, f"%{args.marka.lower()}%"])
+    if args.model:
+        lik = f"%{args.model.lower().replace('-', '_')}%"
+        kosullar.append("(model_slug LIKE ? OR LOWER(model_name) LIKE ?)")
+        param.extend([lik, f"%{args.model.lower()}%"])
+    if args.yil:
+        kosullar.append("year = ?")
+        param.append(args.yil)
+
+    where = f"WHERE {' AND '.join(kosullar)}" if kosullar else ""
+    satirlar = [
+        dict(r)
+        for r in conn.execute(
+            f"SELECT * FROM elektrikli_araclar {where} ORDER BY make_name, model_name, year DESC, id LIMIT ?",
+            [*param, args.limit],
+        )
+    ]
+    if args.json:
+        for r in satirlar:
+            r["sources"] = json.loads(r.pop("sources_json") or "[]")
+        print(json.dumps(satirlar, ensure_ascii=False, indent=2))
+        return 0
+    if not satirlar:
+        print("Eşleşen elektrikli araç bulunamadı.")
+        return 0
+    print(f"Bulunan EV varyantı: {len(satirlar)}")
+    for r in satirlar:
+        print(
+            f"- {r['year'] or '?'} {r['make_name']} {r['model_name']} | {r['trim_name'] or '-'} "
+            f"| {r['power_hp'] or '-'} hp ({r['torque_nm'] or '-'} Nm)"
+        )
+        print(
+            f"  batarya={r['battery_net_kwh'] or r['battery_gross_kwh'] or '-'} kWh | "
+            f"AC={r['ac_max_kw'] or '-'} kW | DC={r['dc_max_kw'] or '-'} kW | "
+            f"WLTP={r['wltp_range_km'] or '-'} km | soket={r['charge_port'] or '-'}"
+        )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="projectalpha açık kaynak otomotiv referans veritabanı sorgu aracı")
     sub = parser.add_subparsers(dest="komut", required=True)
@@ -457,6 +577,19 @@ def main() -> int:
     p_filtre.add_argument("--limit", type=int, default=20)
     p_filtre.add_argument("--json", action="store_true")
 
+    p_ilk100 = sub.add_parser("ilk100", help="Türkiye en çok satılan ilk 100 araç kataloğunu listeler")
+    p_ilk100.add_argument("--marka")
+    p_ilk100.add_argument("--sinif", help="B-Hatchback, C-SUV, Hafif Ticari vb.")
+    p_ilk100.add_argument("--limit", type=int, default=100)
+    p_ilk100.add_argument("--json", action="store_true")
+
+    p_ev = sub.add_parser("ev", help="Elektrikli araç batarya, şarj ve menzil verilerini arar")
+    p_ev.add_argument("--marka")
+    p_ev.add_argument("--model")
+    p_ev.add_argument("--yil", type=int)
+    p_ev.add_argument("--limit", type=int, default=20)
+    p_ev.add_argument("--json", action="store_true")
+
     args = parser.parse_args()
     conn = baglan()
     try:
@@ -468,6 +601,10 @@ def main() -> int:
             return komut_obd(conn, args)
         if args.komut == "filtre":
             return komut_filtre(conn, args)
+        if args.komut == "ilk100":
+            return komut_ilk100(conn, args)
+        if args.komut == "ev":
+            return komut_ev(conn, args)
         return 1
     finally:
         conn.close()

@@ -33,6 +33,19 @@ class AboutPage extends StatelessWidget {
             'Arıza kodu bilgilerinde foerbsnavi/OBDex (CC0-1.0) veri kümesinden yararlanılmıştır.\n'
             'https://github.com/foerbsnavi/OBDex',
           ),
+          const SizedBox(height: 12),
+          // CC-BY 4.0 ve CDLA-Permissive-2.0 atıfları: tools/kaynak-veri/LISANSLAR.md
+          const SelectableText(
+            'Binek ve hafif ticari araç kataloğu ve eşleştirme verilerinde vehiclesdb (CC-BY 4.0) '
+            'kaynağından yararlanılmıştır.\n'
+            'https://github.com/vehiclesdb/vehiclesdb',
+          ),
+          const SizedBox(height: 12),
+          const SelectableText(
+            'Elektrikli araç batarya, şarj ve menzil verilerinde open-ev-data (CDLA-Permissive-2.0) '
+            'veri kümesinden yararlanılmıştır.\n'
+            'https://github.com/open-ev-data/open-ev-data-dataset',
+          ),
           const SizedBox(height: 24),
           TextButton(
             onPressed: () => showLicensePage(context: context, applicationName: 'ProjectAlpha'),

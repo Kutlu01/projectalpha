@@ -16,6 +16,7 @@ import json
 import re
 import sqlite3
 import sys
+import unicodedata
 import urllib.error
 import urllib.request
 import zipfile
@@ -53,6 +54,13 @@ OILSPEC_DOSYALAR = [
     "oil_filters.csv",
     "filter_sets.csv",
 ]
+
+VEHICLESDB_SURUM = "v2026.12.2"
+VEHICLESDB_CSV_URL = f"https://github.com/vehiclesdb/vehiclesdb/releases/download/{VEHICLESDB_SURUM}/vehicles.csv"
+VEHICLESDB_ATIF_URL = f"https://github.com/vehiclesdb/vehiclesdb/releases/download/{VEHICLESDB_SURUM}/ATTRIBUTION.md"
+
+OPENEV_SURUM = "v1.24.0"
+OPENEV_JSON_URL = f"https://github.com/open-ev-data/open-ev-data-dataset/releases/download/{OPENEV_SURUM}/open-ev-data-{OPENEV_SURUM}.json"
 
 TURKIYE_MARKALARI = {
     "renault",
@@ -100,7 +108,9 @@ TR_HARF = str.maketrans({
 def slugify(metin: str | None) -> str:
     if not metin:
         return ""
-    s = metin.translate(TR_HARF).lower().strip()
+    s = metin.translate(TR_HARF)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    s = s.lower().strip()
     s = re.sub(r"[^a-z0-9]+", "-", s)
     return s.strip("-")
 
@@ -134,9 +144,16 @@ def tum_dosyalari_indir() -> None:
     for rel in OBDEX_DTC_DOSYALAR + OBDEX_PID_DOSYALAR:
         indir(f"{OBDEX_TABAN}/{rel}", CACHE_DIZIN / "obdex" / Path(rel).name, zorunlu=True)
 
-    print("3/3 carbonautorepair/oilspec-commons indiriliyor...")
+    print("3/5 carbonautorepair/oilspec-commons indiriliyor...")
     for ad in OILSPEC_DOSYALAR:
         indir(f"{OILSPEC_TABAN}/{ad}", CACHE_DIZIN / "oilspec" / ad, zorunlu=True)
+
+    print("4/5 vehiclesdb indiriliyor...")
+    indir(VEHICLESDB_CSV_URL, CACHE_DIZIN / "vehiclesdb" / "vehicles.csv", zorunlu=True)
+    indir(VEHICLESDB_ATIF_URL, CACHE_DIZIN / "vehiclesdb" / "ATTRIBUTION.md", zorunlu=False)
+
+    print("5/5 open-ev-data indiriliyor...")
+    indir(OPENEV_JSON_URL, CACHE_DIZIN / "openev" / f"open-ev-data-{OPENEV_SURUM}.json", zorunlu=True)
 
 
 def govde_esle(generation: str | None, body_type: str | None) -> str | None:
@@ -229,6 +246,9 @@ def sema_olustur(conn: sqlite3.Connection) -> None:
         DROP TABLE IF EXISTS obd_pidleri;
         DROP TABLE IF EXISTS yag_filtreleri;
         DROP TABLE IF EXISTS filtre_setleri;
+        DROP TABLE IF EXISTS arac_katalogu;
+        DROP TABLE IF EXISTS elektrikli_araclar;
+        DROP TABLE IF EXISTS turkiye_ilk100;
         DROP TABLE IF EXISTS veri_kaynaklari;
 
         CREATE TABLE arac_motorlari (
@@ -322,6 +342,59 @@ def sema_olustur(conn: sqlite3.Connection) -> None:
             wix_xp TEXT,
             mobil1 TEXT,
             kn TEXT
+        );
+
+        CREATE TABLE arac_katalogu (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind TEXT NOT NULL,
+            make_slug TEXT NOT NULL,
+            make_name TEXT NOT NULL,
+            model_slug TEXT NOT NULL,
+            model_name TEXT NOT NULL,
+            body_types TEXT,
+            countries TEXT,
+            regions TEXT,
+            global_popularity_decile INTEGER,
+            mass_popularity_decile INTEGER,
+            aliases TEXT,
+            year_start INTEGER,
+            year_end INTEGER
+        );
+
+        CREATE TABLE elektrikli_araclar (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            make_slug TEXT NOT NULL,
+            make_name TEXT NOT NULL,
+            model_slug TEXT NOT NULL,
+            model_name TEXT NOT NULL,
+            year INTEGER,
+            trim_name TEXT,
+            power_kw REAL,
+            power_hp INTEGER,
+            torque_nm INTEGER,
+            drivetrain TEXT,
+            battery_chemistry TEXT,
+            battery_gross_kwh REAL,
+            battery_net_kwh REAL,
+            heat_pump INTEGER,
+            charge_port TEXT,
+            ac_max_kw REAL,
+            dc_max_kw REAL,
+            wltp_range_km REAL,
+            sources_json TEXT
+        );
+
+        CREATE TABLE turkiye_ilk100 (
+            sira INTEGER PRIMARY KEY,
+            marka_slug TEXT NOT NULL,
+            marka_ad TEXT NOT NULL,
+            model_slug TEXT NOT NULL,
+            model_ad TEXT NOT NULL,
+            sinif TEXT NOT NULL,
+            gor3a_marka_slug TEXT NOT NULL,
+            gor3a_model_slug TEXT NOT NULL,
+            ev_marka_slug TEXT,
+            ev_model_slug TEXT
         );
 
         CREATE TABLE veri_kaynaklari (
@@ -616,6 +689,157 @@ def derle_oilspec(conn: sqlite3.Connection) -> tuple[int, int]:
     return len(filtre_satirlari), len(set_satirlari)
 
 
+def _int_none(v: str | None) -> int | None:
+    if v is None:
+        return None
+    s = v.strip()
+    if not s:
+        return None
+    try:
+        return int(float(s))
+    except ValueError:
+        return None
+
+
+def derle_vehiclesdb(conn: sqlite3.Connection) -> int:
+    csv_yolu = CACHE_DIZIN / "vehiclesdb" / "vehicles.csv"
+    if not csv_yolu.exists():
+        raise FileNotFoundError(f"Bulunamadı: {csv_yolu}")
+
+    satirlar: list[tuple[Any, ...]] = []
+    with csv_yolu.open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            kind = (row.get("kind") or "").strip().lower()
+            if kind not in ("car", "van"):
+                continue
+            satirlar.append((
+                kind,
+                slugify(row.get("make_slug") or row.get("make_name")),
+                (row.get("make_name") or "").strip(),
+                slugify(row.get("model_slug") or row.get("model_name")),
+                (row.get("model_name") or "").strip(),
+                _bos_none(row.get("body_types")),
+                _bos_none(row.get("countries")),
+                _bos_none(row.get("regions")),
+                _int_none(row.get("global_popularity_decile")),
+                _int_none(row.get("mass_popularity_decile")),
+                _bos_none(row.get("aliases")),
+                _int_none(row.get("year_start")),
+                _int_none(row.get("year_end")),
+            ))
+
+    conn.executemany(
+        """
+        INSERT INTO arac_katalogu (
+            kind, make_slug, make_name, model_slug, model_name, body_types,
+            countries, regions, global_popularity_decile, mass_popularity_decile,
+            aliases, year_start, year_end
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        satirlar,
+    )
+    return len(satirlar)
+
+
+def derle_openev(conn: sqlite3.Connection) -> int:
+    json_yolu = CACHE_DIZIN / "openev" / f"open-ev-data-{OPENEV_SURUM}.json"
+    if not json_yolu.exists():
+        raise FileNotFoundError(f"Bulunamadı: {json_yolu}")
+
+    veri = json.loads(json_yolu.read_text(encoding="utf-8"))
+    satirlar: list[tuple[Any, ...]] = []
+    for v in veri.get("vehicles", []):
+        mk = v.get("make") or {}
+        md = v.get("model") or {}
+        tr = v.get("trim") or {}
+        pt = v.get("powertrain") or {}
+        bat = v.get("battery") or {}
+        chg = v.get("charging") or {}
+        ac = chg.get("ac") or {}
+        dc = chg.get("dc") or {}
+        ports = [p.get("connector") for p in (v.get("charge_ports") or []) if p.get("connector")]
+        wltp = None
+        for r in (v.get("range") or {}).get("rated") or []:
+            if r.get("cycle") == "wltp" and r.get("range_km"):
+                wltp = float(r["range_km"])
+                break
+        if wltp is None:
+            for r in (v.get("range") or {}).get("rated") or []:
+                if r.get("range_km"):
+                    wltp = float(r["range_km"])
+                    break
+
+        kw = pt.get("system_power_kw")
+        hp = int(round(float(kw) * 1.35962)) if kw else None
+        torque = int(round(float(pt["system_torque_nm"]))) if pt.get("system_torque_nm") else None
+        heat_pump = bat.get("heat_pump")
+        satirlar.append((
+            slugify(mk.get("slug") or mk.get("name")),
+            mk.get("name") or "",
+            (md.get("slug") or "").strip().lower(),
+            md.get("name") or "",
+            v.get("year"),
+            tr.get("name"),
+            kw,
+            hp,
+            torque,
+            pt.get("drivetrain"),
+            bat.get("chemistry"),
+            bat.get("pack_capacity_kwh_gross"),
+            bat.get("pack_capacity_kwh_net"),
+            None if heat_pump is None else (1 if heat_pump else 0),
+            ",".join(sorted(set(ports))) if ports else None,
+            ac.get("max_power_kw"),
+            dc.get("max_power_kw"),
+            wltp,
+            json.dumps(v.get("sources") or [], ensure_ascii=False, separators=(",", ":")),
+        ))
+
+    conn.executemany(
+        """
+        INSERT INTO elektrikli_araclar (
+            make_slug, make_name, model_slug, model_name, year, trim_name,
+            power_kw, power_hp, torque_nm, drivetrain, battery_chemistry,
+            battery_gross_kwh, battery_net_kwh, heat_pump, charge_port,
+            ac_max_kw, dc_max_kw, wltp_range_km, sources_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        satirlar,
+    )
+    return len(satirlar)
+
+
+def derle_turkiye_ilk100(conn: sqlite3.Connection) -> int:
+    sys.path.insert(0, str(KOK_DIZIN))
+    from turkiye_katalogu import TURKIYE_ILK_100
+
+    satirlar = [
+        (
+            m["sira"],
+            m["marka_slug"],
+            m["marka_ad"],
+            m["model_slug"],
+            m["model_ad"],
+            m["sinif"],
+            m["gor3a_marka_slug"],
+            m["gor3a_model_slug"],
+            m["ev_marka_slug"],
+            m["ev_model_slug"],
+        )
+        for m in TURKIYE_ILK_100
+    ]
+    conn.executemany(
+        """
+        INSERT INTO turkiye_ilk100 (
+            sira, marka_slug, marka_ad, model_slug, model_ad, sinif,
+            gor3a_marka_slug, gor3a_model_slug, ev_marka_slug, ev_model_slug
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        satirlar,
+    )
+    return len(satirlar)
+
+
 def indeksle_ve_sikistir(conn: sqlite3.Connection) -> None:
     conn.executescript(
         """
@@ -624,6 +848,9 @@ def indeksle_ve_sikistir(conn: sqlite3.Connection) -> None:
         CREATE INDEX idx_obd_kategori ON obd_kodlari (projectalpha_kategori, projectalpha_kendin_yap);
         CREATE INDEX idx_filtre_marka_model ON yag_filtreleri (make_slug, model_slug);
         CREATE INDEX idx_filtre_motor_kodu ON yag_filtreleri (engine_code);
+        CREATE INDEX idx_katalog_marka_model ON arac_katalogu (make_slug, model_slug);
+        CREATE INDEX idx_ev_marka_model ON elektrikli_araclar (make_slug, model_slug);
+        CREATE INDEX idx_tr100_marka_model ON turkiye_ilk100 (marka_slug, model_slug);
         VACUUM;
         """
     )
@@ -642,6 +869,12 @@ def veritabani_derle() -> None:
         print(f"  + obd_kodlari: {dtc_sayisi:,} kod, obd_pidleri: {pid_sayisi:,} PID")
         filtre_sayisi, set_sayisi = derle_oilspec(conn)
         print(f"  + yag_filtreleri: {filtre_sayisi:,} satır, filtre_setleri: {set_sayisi:,} set")
+        katalog_sayisi = derle_vehiclesdb(conn)
+        print(f"  + arac_katalogu (vehiclesdb binek+ticari): {katalog_sayisi:,} model")
+        ev_sayisi = derle_openev(conn)
+        print(f"  + elektrikli_araclar (open-ev-data): {ev_sayisi:,} varyant")
+        tr100_sayisi = derle_turkiye_ilk100(conn)
+        print(f"  + turkiye_ilk100: {tr100_sayisi} model")
 
         conn.executemany(
             """
@@ -660,6 +893,28 @@ def veritabani_derle() -> None:
                     1,
                     "Marka, model, nesil yılları, motor gücü/torku, lastik ölçüsü ve yakıt deposu bilgileri. Ticari kullanımda kaynak gösterimi gerekir.",
                     arac_sayisi,
+                ),
+                (
+                    "vehiclesdb",
+                    "vehiclesdb/vehiclesdb",
+                    "https://github.com/vehiclesdb/vehiclesdb",
+                    VEHICLESDB_SURUM,
+                    "CC-BY-4.0 (Veri) / MIT (Kod)",
+                    1,
+                    1,
+                    "Binek (car) ve hafif ticari (van) araç kataloğu, bölgesel eşadlar (aliases) ve popülerlik sıralamaları.",
+                    katalog_sayisi,
+                ),
+                (
+                    "open-ev-data",
+                    "open-ev-data/open-ev-data-dataset",
+                    "https://github.com/open-ev-data/open-ev-data-dataset",
+                    OPENEV_SURUM,
+                    "CDLA-Permissive-2.0",
+                    1,
+                    1,
+                    "Elektrikli araçlar için batarya kapasitesi (kWh), AC/DC şarj gücü (kW), soket tipi ve WLTP menzil verileri.",
+                    ev_sayisi,
                 ),
                 (
                     "foerbsnavi-obdex",

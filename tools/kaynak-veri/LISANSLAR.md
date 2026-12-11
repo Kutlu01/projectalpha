@@ -1,10 +1,12 @@
 # Açık Kaynak Veri Kümeleri ve Lisans Uyumu
 
-Bu klasördeki `otomotiv_kaynak.sqlite` veritabanı üç açık kaynaklı projeden derlenmiştir. `projectalpha` ticari reklam geliri (AdMob) hedefli bir uygulama olduğu için yalnızca ticari kullanıma açık lisanslı veri kümeleri seçilmiştir.
+Bu klasördeki `otomotiv_kaynak.sqlite` veritabanı beş açık kaynaklı projeden derlenmiştir. `projectalpha` ticari reklam geliri (AdMob) hedefli bir uygulama olduğu için yalnızca ticari kullanıma açık lisanslı veri kümeleri seçilmiştir.
 
 | Veri Kümesi | Depo | Sürüm / Kaynak | Lisans | Ticari Kullanım | Uygulamada Atıf |
 |---|---|---|---|---|---|
 | Araç, nesil ve motor teknik verileri | `gor3a/vehicle-makes-models` | `v1.0.3` | **ODbL-1.0** (Veri) / **MIT** (Kod) | Serbest | **Evet (ODbL gereği)** |
+| Binek + hafif ticari araç kataloğu ve eşadlar | `vehiclesdb/vehiclesdb` | `v2026.12.2` | **CC-BY-4.0** (Veri) / **MIT** (Kod) | Serbest | **Evet (CC-BY gereği)** |
+| Elektrikli araç batarya, şarj ve menzil | `open-ev-data/open-ev-data-dataset` | `v1.24.0` | **CDLA-Permissive-2.0** | Serbest | Önerilir |
 | OBD-II arıza kodları, belirtiler, nedenler | `foerbsnavi/OBDex` | `HEAD` | **CC0-1.0** (Veri) / **MIT** (Kod) | Serbest | İsteğe bağlı |
 | Yağ filtresi eşdeğer parça numaraları | `carbonautorepair/oilspec-commons` | `HEAD` | **CC0-1.0** (Kamu Malı) | Serbest | İsteğe bağlı |
 

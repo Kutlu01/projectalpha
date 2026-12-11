@@ -94,7 +94,9 @@ Yeni araç ağacı (`araclar.yaml`) veya arıza akışı (`belirtiler/*.yaml`) t
 
 ```bash
 python3 tools/kaynak-veri/sorgula.py ozet
+python3 tools/kaynak-veri/sorgula.py ilk100
 python3 tools/kaynak-veri/sorgula.py arac --marka hyundai --model i20 --yaml
+python3 tools/kaynak-veri/sorgula.py ev --marka tesla --model model-y
 python3 tools/kaynak-veri/sorgula.py obd P0420 --yaml
 python3 tools/kaynak-veri/sorgula.py filtre --marka toyota --model corolla --yil 2020
 ```
