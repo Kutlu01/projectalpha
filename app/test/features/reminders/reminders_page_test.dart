@@ -66,9 +66,9 @@ void main() {
     await tester.tap(find.text('Bilgileri düzenle'));
     await tester.pumpAndSettle();
     final y = DateTime.now().year;
-    await tester.enterText(find.widgetWithText(TextField, 'Son bakım tarihi'), '01.06.$y');
-    await tester.enterText(find.widgetWithText(TextField, 'Son bakımdaki km'), '40.000');
-    await tester.enterText(find.widgetWithText(TextField, 'Son muayene tarihi'), '01.06.$y');
+    await tester.enterText(find.byKey(const Key('Son bakım tarihi')), '01.06.$y');
+    await tester.enterText(find.byKey(const Key('Son bakımdaki km')), '40.000');
+    await tester.enterText(find.byKey(const Key('Son muayene tarihi')), '01.06.$y');
     await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
     final v = await storedVehicle();
@@ -82,7 +82,7 @@ void main() {
     await openReminders(tester, readyPrefs());
     await tester.tap(find.text('Bilgileri düzenle'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, 'Son bakım tarihi'), '32.13.2026');
+    await tester.enterText(find.byKey(const Key('Son bakım tarihi')), '32.13.2026');
     await tester.pump();
     expect(find.text('GG.AA.YYYY biçiminde geçerli bir tarih girin'), findsOneWidget);
   });
@@ -121,5 +121,37 @@ void main() {
     final v = arac(km: 45000, yearlyKm: 18250, kmAt: DateTime.now());
     expect(kmOnDate(v, DateTime.now().subtract(const Duration(days: 100))), 40000);
     expect(kmOnDate(v, DateTime.now()), 45000);
+  });
+
+  testWidgets('elektrikli aracta yag yerine EV kontrolleri gosterilir', (tester) async {
+    final bundle = readFixture('bundle_clio5_15dci.json');
+    ((bundle['vehicle'] as Map)['engine'] as Map)['fuel'] = 'elektrik';
+    final s = FakeReminderScheduler();
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpApp(
+      tester,
+      api: FakeContentApi(bundles: {clioSlug: bundle}, catalog: readFixture('catalog.json')),
+      prefs: readyPrefs(),
+      extra: [reminderSchedulerProvider.overrideWithValue(s)],
+    );
+    await tester.tap(find.byKey(const Key('reminders-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Aracınıza uygun yağ'), findsNothing);
+    expect(find.text('Motor yağı değişimi'), findsNothing);
+    expect(find.text('Yağ filtresi değişimi'), findsNothing);
+    expect(find.text('Polen filtresi değişimi'), findsOneWidget);
+    expect(find.textContaining('Fren hidroliği'), findsOneWidget);
+    expect(find.textContaining('yüksek voltaj'), findsWidgets);
+  });
+
+  testWidgets('icten yanmali aracta yag bilgileri gosterilir', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await openReminders(tester, readyPrefs());
+    expect(find.text('Aracınıza uygun yağ'), findsOneWidget);
+    expect(find.text('Motor yağı değişimi'), findsOneWidget);
   });
 }

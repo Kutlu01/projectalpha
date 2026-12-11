@@ -4,6 +4,7 @@ Bu klasör, **Claude Code** ve geliştiricilerin `content/` altındaki YAML içe
 
 - Veritabanı: `tools/kaynak-veri/otomotiv_kaynak.sqlite` (**harici bağımlılık yok**, yalnızca Python 3 standart kütüphanesi veya `sqlite3` CLI ile okunur).
 - Ham kaynak arşivi: `.cache/` altındadır ve `.gitignore` ile repo dışında tutulur; güncellemek için `python3 tools/kaynak-veri/indir_ve_kur.py` çalıştırılabilir.
+- Veritabanı yalnız Türkiye pazarındaki markaları ve 2000 sonrası nesilleri içerir (ABD nesilleri atılır). Var olan dosyayı indirmeden sadeleştirmek için: `python3 tools/kaynak-veri/indir_ve_kur.py --yalniz-sadelestir`. OBD kodları markadan bağımsız olduğu için tamamı korunur.
 - Lisans kuralları: [`LISANSLAR.md`](LISANSLAR.md) dosyasına bakın.
 
 ---

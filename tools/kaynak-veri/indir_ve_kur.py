@@ -93,7 +93,14 @@ TURKIYE_MARKALARI = {
     "subaru",
     "mini",
     "land-rover",
+    # Türkiye ilk 100 listesindeki elektrikli/yeni markalar
+    "togg",
+    "byd",
+    "tesla",
 }
+
+# Sadeleştirmede tutulacak en eski nesil bitiş yılı (bu yıldan önce biten nesiller atılır).
+EN_ESKI_YIL = 2000
 
 TR_HARF = str.maketrans({
     "ç": "c", "Ç": "c",
@@ -856,6 +863,67 @@ def indeksle_ve_sikistir(conn: sqlite3.Connection) -> None:
     )
 
 
+def sadelestir(conn: sqlite3.Connection) -> dict[str, int]:
+    """Veritabanını Türkiye pazarındaki markalara ve 2000 sonrası nesillere indirir; ABD'ye özel nesilleri atar.
+
+    OBD tabloları markadan bağımsız olduğu için olduğu gibi kalır. Silinen satır sayılarını döndürür.
+    """
+    markalar = set(TURKIYE_MARKALARI)
+    tablolar = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if "turkiye_ilk100" in tablolar:
+        for satir in conn.execute("SELECT marka_slug, gor3a_marka_slug, ev_marka_slug FROM turkiye_ilk100"):
+            markalar.update(x for x in satir if x)
+    yer = ",".join("?" * len(markalar))
+    m = sorted(markalar)
+    silinen: dict[str, int] = {}
+
+    def sil(tablo: str, kosul: str, parametre: list[Any]) -> None:
+        if tablo in tablolar:
+            silinen[tablo] = conn.execute(f"DELETE FROM {tablo} WHERE {kosul}", parametre).rowcount
+
+    sil(
+        "arac_motorlari",
+        f"make_slug NOT IN ({yer}) OR (gen_year_end IS NOT NULL AND gen_year_end < ?) "
+        "OR generation LIKE '%(US)%' OR generation LIKE '%USA%'",
+        [*m, EN_ESKI_YIL],
+    )
+    sil("arac_katalogu", f"make_slug NOT IN ({yer}) OR (year_end IS NOT NULL AND year_end < ?)", [*m, EN_ESKI_YIL])
+    sil("elektrikli_araclar", f"make_slug NOT IN ({yer})", m)
+    sil("yag_filtreleri", f"make_slug NOT IN ({yer}) OR year < ?", [*m, EN_ESKI_YIL])
+    if {"filtre_setleri", "yag_filtreleri"} <= tablolar:
+        silinen["filtre_setleri"] = conn.execute(
+            "DELETE FROM filtre_setleri WHERE filter_set_id NOT IN "
+            "(SELECT DISTINCT filter_set_id FROM yag_filtreleri WHERE filter_set_id IS NOT NULL)"
+        ).rowcount
+    if "veri_kaynaklari" in tablolar:
+        for kaynak_id, tablo in (
+            ("gor3a-vehicles", "arac_motorlari"),
+            ("vehiclesdb", "arac_katalogu"),
+            ("open-ev-data", "elektrikli_araclar"),
+            ("carbonautorepair-oilspec", "yag_filtreleri"),
+        ):
+            if tablo in tablolar:
+                conn.execute(
+                    "UPDATE veri_kaynaklari SET kayit_sayisi = (SELECT COUNT(*) FROM " + tablo + ") WHERE id = ?",
+                    (kaynak_id,),
+                )
+    conn.commit()
+    return silinen
+
+
+def veritabani_sadelestir() -> None:
+    """Var olan veritabanını yeniden indirmeden sadeleştirir ve VACUUM ile küçültür."""
+    once = DB_YOLU.stat().st_size / (1024 * 1024)
+    conn = sqlite3.connect(DB_YOLU)
+    try:
+        for tablo, sayi in sadelestir(conn).items():
+            print(f"  - {tablo}: {sayi:,} satır silindi")
+        conn.execute("VACUUM")
+    finally:
+        conn.close()
+    print(f"Sadeleştirildi: {once:.2f} MB -> {DB_YOLU.stat().st_size / (1024 * 1024):.2f} MB")
+
+
 def veritabani_derle() -> None:
     if DB_YOLU.exists():
         DB_YOLU.unlink()
@@ -941,6 +1009,9 @@ def veritabani_derle() -> None:
             ],
         )
         conn.commit()
+        print("Türkiye pazarına göre sadeleştiriliyor...")
+        for tablo, sayi in sadelestir(conn).items():
+            print(f"  - {tablo}: {sayi:,} satır silindi")
         print("İndeksleniyor ve sıkıştırılıyor (VACUUM)...")
         indeksle_ve_sikistir(conn)
         conn.commit()
@@ -956,7 +1027,16 @@ def main() -> int:
     grup = parser.add_mutually_exclusive_group()
     grup.add_argument("--yalniz-indir", action="store_true", help="Yalnızca ham dosyaları .cache/ altına indirir")
     grup.add_argument("--yalniz-derle", action="store_true", help="Önbellekteki dosyalardan SQLite veritabanını kurar")
+    grup.add_argument(
+        "--yalniz-sadelestir",
+        action="store_true",
+        help="Var olan veritabanını Türkiye markaları ve 2000 sonrası nesillerle sınırlar (indirme yapmaz)",
+    )
     args = parser.parse_args()
+
+    if args.yalniz_sadelestir:
+        veritabani_sadelestir()
+        return 0
 
     if not args.yalniz_derle:
         tum_dosyalari_indir()

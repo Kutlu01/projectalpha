@@ -14,6 +14,39 @@ uygulanir:
   - motor_ailesi: FIRE14
   - motor_ailesi: M15A
   - motor_ailesi: 2ZR
+  - motor_ailesi: TSI10
+  - motor_ailesi: TSI15
+  - motor_ailesi: TGDI10
+  - motor_ailesi: MPI12
+  - motor_ailesi: H4M
+  - motor_ailesi: B4D
+  - motor_ailesi: EB2
+  - motor_ailesi: L15T
+  - motor_ailesi: K4M
+  - motor_ailesi: GSE15
+  - motor_ailesi: HYB15
+  - motor_ailesi: HYB16
+  - motor_ailesi: PHEV15
+  - motor_ailesi: TSI12
+  - motor_ailesi: TSI14
+  - motor_ailesi: ECOBOOST10
+  - motor_ailesi: ECOBOOST15
+  - motor_ailesi: TIVCT15
+  - motor_ailesi: MPI10
+  - motor_ailesi: MPI14
+  - motor_ailesi: MPI16
+  - motor_ailesi: TGDI16
+  - motor_ailesi: A14NET
+  - motor_ailesi: L15Z
+  - motor_ailesi: L15HEV
+  - motor_ailesi: DIGT10
+  - motor_ailesi: EPOWER15
+  - motor_ailesi: ACT16
+  - motor_ailesi: PT15T
+  - motor_ailesi: B48T16
+  - motor_ailesi: M264
+  - motor_ailesi: ETEC12
+  - motor_ailesi: TGDI15
 adimlar:
   - baslik: "Zamanını takip edin"
     metin: "Yağ değişimi kılavuzdaki bakım aralığında ya da gösterge bakım uyarısı verdiğinde yapılır. Kısa şehir içi yollarda, dur-kalk trafikte ve tozlu ortamda daha sık değiştirmek gerekebilir; bunu ustanıza sorun."

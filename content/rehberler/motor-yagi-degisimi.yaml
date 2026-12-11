@@ -11,6 +11,17 @@ uygulanir:
   - motor_ailesi: K9K
   - motor_ailesi: MJT13
   - motor_ailesi: MJT16
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: DV5
+  - motor_ailesi: D4D24
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: R9M
+  - motor_ailesi: B47
 adimlar:
   - baslik: "Zamanını takip edin"
     metin: "Yağ değişimi kılavuzdaki bakım aralığında ya da gösterge bakım uyarısı verdiğinde yapılır. Kısa şehir içi yollarda ve tozlu ortamda daha sık değiştirmek gerekebilir; bunu ustanıza sorun."

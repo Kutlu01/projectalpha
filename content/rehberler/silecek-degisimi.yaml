@@ -1,6 +1,6 @@
 slug: silecek-degisimi
 durum: onaylandi
-inceleme_notu: "Araçlarda (Clio, Megane, Egea, Corolla) silecekleri kaldırmak için servis konumu gerekip gerekmediği kılavuzdan teyit edilmeli."
+inceleme_notu: "Silecekleri kaldırmak için servis konumu gerekip gerekmediği her aracın kılavuzundan teyit edilmeli."
 kategori: bakim-dis-aksam
 baslik: "Silecek lastiği değişimi"
 ozet: "Çizgi bırakan, tıkırdayan ya da camı temizlemeyen silecekleri birkaç dakikada değiştirin."
@@ -8,11 +8,7 @@ zorluk: 1
 sure_dk: 10
 kendin_yap: true
 uygulanir:
-  - nesil: renault/clio/clio-5
-  - nesil: renault/clio/clio-4
-  - nesil: renault/megane/megane-4
-  - nesil: fiat/egea/egea
-  - nesil: toyota/corolla/corolla-e210
+  - hepsi: true
 aletler:
   - ad: Temiz bez
     not: "camı ve kolu korumak için"

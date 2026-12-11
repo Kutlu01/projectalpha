@@ -45,12 +45,22 @@ class TestKaynakVeritabani(unittest.TestCase):
             }
             self.assertTrue(beklenen.issubset(tablolar))
 
-            self.assertGreater(conn.execute("SELECT COUNT(*) FROM arac_motorlari").fetchone()[0], 25000)
+            self.assertGreater(conn.execute("SELECT COUNT(*) FROM arac_motorlari").fetchone()[0], 15000)
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM obd_kodlari").fetchone()[0], 8000)
-            self.assertGreater(conn.execute("SELECT COUNT(*) FROM yag_filtreleri").fetchone()[0], 10000)
+            self.assertGreater(conn.execute("SELECT COUNT(*) FROM yag_filtreleri").fetchone()[0], 5000)
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM arac_katalogu").fetchone()[0], 3000)
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM elektrikli_araclar").fetchone()[0], 300)
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM turkiye_ilk100").fetchone()[0], 100)
+
+            # Sadeleştirme: yalnız Türkiye ilk 100 markaları ve 2000 sonrası nesiller kalır, ABD nesilleri atılır.
+            tr_markalar = {r[0] for r in conn.execute("SELECT gor3a_marka_slug FROM turkiye_ilk100")}
+            disarida = conn.execute(
+                "SELECT COUNT(*) FROM arac_motorlari WHERE gen_year_end < 2000 OR generation LIKE '%(US)%'"
+            ).fetchone()[0]
+            self.assertEqual(disarida, 0)
+            arac_markalari = {r[0] for r in conn.execute("SELECT DISTINCT make_slug FROM arac_motorlari")}
+            self.assertTrue(tr_markalar - {"togg"} <= arac_markalari | {"togg"})
+            self.assertLess(DB_YOLU.stat().st_size, 28 * 1024 * 1024)
         finally:
             conn.close()
 

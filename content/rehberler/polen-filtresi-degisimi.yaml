@@ -1,6 +1,6 @@
 slug: polen-filtresi-degisimi
 durum: onaylandi
-inceleme_notu: "Araçlarda (Clio, Megane, Egea, Corolla) filtreye erişim yolu (torpido indirme mi, alt kapak mı) kılavuzdan teyit edilmeli."
+inceleme_notu: "Filtreye erişim yolu (torpido indirme mi, alt kapak mı) araca göre değişir; kılavuzdan teyit edilmeli."
 kategori: bakim-ic-aksam
 baslik: "Polen (kabin) filtresi değişimi"
 ozet: "Polen filtresi araca giren havayı temizler. Tıkanınca camlar buğulanır, fan zayıf üfler ve kötü koku gelir."
@@ -8,11 +8,7 @@ zorluk: 2
 sure_dk: 20
 kendin_yap: true
 uygulanir:
-  - nesil: renault/clio/clio-5
-  - nesil: renault/clio/clio-4
-  - nesil: renault/megane/megane-4
-  - nesil: fiat/egea/egea
-  - nesil: toyota/corolla/corolla-e210
+  - hepsi: true
 aletler:
   - İş eldiveni
   - ad: El feneri

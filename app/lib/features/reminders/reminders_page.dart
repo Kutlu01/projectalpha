@@ -10,8 +10,7 @@ import 'reminder_calc.dart';
 import 'reminder_scheduler.dart';
 import 'reminder_service.dart';
 
-String tarihYaz(DateTime d) =>
-    '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
+String tarihYaz(DateTime d) => '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
 
 /// `GG.AA.YYYY` → tarih. Biçim ya da gün/ay geçersizse `null`.
 DateTime? tarihOku(String s) {
@@ -36,6 +35,15 @@ const _yapilacaklar = [
   'Hava filtresi kontrolü ya da değişimi',
   'Polen filtresi değişimi',
   'Fren, lastik ve sıvı seviyelerinin kontrolü',
+];
+
+/// Elektrikli araçta motor yağı ve filtresi yoktur; periyodik bakım bu kontrollerden oluşur.
+const _evYapilacaklar = [
+  'Polen filtresi değişimi',
+  'Fren hidroliği ve balata kontrolü',
+  'Lastik ve silecek kontrolü',
+  'Batarya soğutma sıvısı kontrolü (yetkili serviste)',
+  'Batarya ve yüksek voltaj sistemi kontrolü (yetkili serviste)',
 ];
 
 bool _bakimRehberi(String slug) =>
@@ -93,7 +101,10 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                     OutlinedButton.icon(
                       icon: const Icon(Icons.edit_outlined),
                       label: const Text('Bilgileri düzenle'),
-                      onPressed: () => showDialog<void>(context: context, builder: (_) => _BilgiFormu(v: v)),
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => _BilgiFormu(v: v),
+                      ),
                     ),
                     TextButton.icon(
                       icon: const Icon(Icons.notifications_active_outlined),
@@ -102,8 +113,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                     ),
                   ],
                 ),
-                if (_izin == false)
-                  const Text('Bildirim izni verilmedi. Telefon ayarlarından açabilirsiniz.'),
+                if (_izin == false) const Text('Bildirim izni verilmedi. Telefon ayarlarından açabilirsiniz.'),
                 if (_izin == true) const Text('Bildirimler açık.'),
                 const SizedBox(height: 12),
                 _BakimKarti(v: v),
@@ -177,8 +187,7 @@ class _BakimKarti extends ConsumerWidget {
         ..._durum(context, 'Bakım', due),
         if (due == null) const Text('Son bakım tarihini ve km\'sini girin.'),
         Text('Aralık: ${i.months} ay ya da ${formatKm(i.km)}'),
-        if (i.assumed)
-          const Text('Bu motorun bakım aralığı bilinmiyor; 12 ay / 15.000 km varsayım olarak kullanıldı.'),
+        if (i.assumed) const Text('Bu motorun bakım aralığı bilinmiyor; 12 ay / 15.000 km varsayım olarak kullanıldı.'),
         Text('Yıllık km tahmini: ${formatKm(estimatedYearlyKm(v))}'),
         const SizedBox(height: 8),
         _TakvimKarti(
@@ -265,28 +274,37 @@ class _BakimIcerigi extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bundle = ref.watch(bundleProvider).value;
     final specs = <String, SpecItem>{for (final s in bundle?.specs ?? const <SpecItem>[]) s.key: s};
-    final rehberler = [for (final g in bundle?.guides ?? const <Guide>[]) if (_bakimRehberi(g.slug)) g];
+    final rehberler = [
+      for (final g in bundle?.guides ?? const <Guide>[])
+        if (_bakimRehberi(g.slug)) g,
+    ];
+    final elektrikli = bundle?.vehicle.engine.fuel == 'elektrik';
     final t = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Bakımda yapılacaklar', style: t.titleMedium),
-        for (final y in _yapilacaklar)
+        for (final y in elektrikli ? _evYapilacaklar : _yapilacaklar)
           ListTile(dense: true, leading: const Icon(Icons.check_circle_outline), title: Text(y)),
-        const SizedBox(height: 8),
-        Text('Aracınıza uygun yağ', style: t.titleMedium),
-        for (final e in _specEtiketleri.entries)
-          ListTile(
-            dense: true,
-            title: Text(e.value),
-            trailing: Text(
-              switch (specs[e.key]) {
+        if (elektrikli)
+          const Text(
+            'Elektrikli araçta motor yağı ve yağ filtresi yoktur. Turuncu kablolu yüksek voltaj '
+            'parçalarına dokunmayın; bu kontroller yetkili servisin işidir.',
+          )
+        else ...[
+          const SizedBox(height: 8),
+          Text('Aracınıza uygun yağ', style: t.titleMedium),
+          for (final e in _specEtiketleri.entries)
+            ListTile(
+              dense: true,
+              title: Text(e.value),
+              trailing: Text(switch (specs[e.key]) {
                 null => 'Kılavuzdaki değer',
                 final s => s.unit == null ? s.value : '${s.value} ${s.unit}',
-              },
+              }),
             ),
-          ),
-        const Text('Yağ, hava ve polen filtresini aracın şasi numarasıyla parçacıdan alın.'),
+          const Text('Yağ, hava ve polen filtresini aracın şasi numarasıyla parçacıdan alın.'),
+        ],
         if (rehberler.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text('İlgili rehberler', style: t.titleMedium),
@@ -346,41 +364,61 @@ class _BilgiFormuState extends ConsumerState<_BilgiFormu> {
     return parseKm(s) == null ? 'Geçerli bir km girin' : null;
   }
 
-  Widget _alan(TextEditingController c, String etiket, String? Function(String?) dogrula, {String? ipucu}) =>
-      TextFormField(
-        controller: c,
-        keyboardType: TextInputType.datetime,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        decoration: InputDecoration(labelText: etiket, hintText: ipucu),
-        validator: dogrula,
-      );
+  /// Etiket kutunun üstünde ayrı satırda durur; kutular arasında boşluk bırakılır.
+  Widget _alan(TextEditingController c, String etiket, String? Function(String?) dogrula, {String? ipucu}) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(etiket, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(height: 6),
+        TextFormField(
+          key: Key(etiket),
+          controller: c,
+          keyboardType: TextInputType.datetime,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          decoration: InputDecoration(
+            hintText: ipucu,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            errorMaxLines: 2,
+          ),
+          validator: dogrula,
+        ),
+      ],
+    ),
+  );
 
   Future<void> _kaydet() async {
     if (!_form.currentState!.validate()) return;
     DateTime? d(TextEditingController c) => c.text.trim().isEmpty ? null : tarihOku(c.text);
     int? k(TextEditingController c) => c.text.trim().isEmpty ? null : parseKm(c.text);
-    await ref.read(garageProvider.notifier).updateReminderInfo(
-      widget.v.id,
-      yearlyKm: k(_yillik),
-      lastServiceDate: d(_bakimTarihi),
-      lastServiceKm: k(_bakimKm),
-      lastInspectionDate: d(_muayene),
-      registrationDate: d(_tescil),
-    );
+    await ref
+        .read(garageProvider.notifier)
+        .updateReminderInfo(
+          widget.v.id,
+          yearlyKm: k(_yillik),
+          lastServiceDate: d(_bakimTarihi),
+          lastServiceKm: k(_bakimKm),
+          lastInspectionDate: d(_muayene),
+          registrationDate: d(_tescil),
+        );
     if (mounted) Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) => AlertDialog(
     title: const Text('Hatırlatıcı bilgileri'),
+    insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
     content: Form(
       key: _form,
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _alan(_bakimTarihi, 'Son bakım tarihi', _tarihDogrula, ipucu: 'GG.AA.YYYY'),
-            _alan(_bakimKm, 'Son bakımdaki km', _kmDogrula),
+            _alan(_bakimKm, 'Son bakımdaki km', _kmDogrula, ipucu: 'Örn. 45.000'),
             _alan(_yillik, 'Yılda yaklaşık kaç km?', _kmDogrula, ipucu: '15.000'),
             _alan(_muayene, 'Son muayene tarihi', _tarihDogrula, ipucu: 'GG.AA.YYYY'),
             _alan(_tescil, 'İlk tescil tarihi', _tarihDogrula, ipucu: 'Sıfır araç için'),

@@ -64,29 +64,14 @@ motor_aileleri:
   - kod: EV
     ad: Elektrikli
     yakit: elektrik
-  - kod: ETEC16
-    ad: 1.6 E-Tech Hybrid
-    yakit: hibrit
-  - kod: ECOLPG10
-    ad: 1.0 ECO-G LPG
-    yakit: lpg
   - kod: K4M
     ad: 1.6 16V
     yakit: benzin
-  - kod: D4F
-    ad: 1.2 16V
-    yakit: benzin
-  - kod: GSE10
-    ad: 1.0 FireFly Turbo
-    yakit: benzin
-  - kod: GSE13
-    ad: 1.3 FireFly Turbo
-    yakit: benzin
   - kod: GSE15
-    ad: 1.5 Hybrid
+    ad: 1.5 FireFly Hybrid
     yakit: hibrit
   - kod: HYB15
-    ad: 1.5 Hybrid
+    ad: 1.5 Hybrid Dynamic Force
     yakit: hibrit
   - kod: HYB16
     ad: 1.6 Hybrid
@@ -142,9 +127,6 @@ motor_aileleri:
   - kod: A14NET
     ad: 1.4 Turbo
     yakit: benzin
-  - kod: R16A
-    ad: 1.6 i-VTEC
-    yakit: benzin
   - kod: L15Z
     ad: 1.5 i-VTEC
     yakit: benzin
@@ -154,25 +136,16 @@ motor_aileleri:
   - kod: DIGT10
     ad: 1.0 DIG-T
     yakit: benzin
-  - kod: DIGT13
-    ad: 1.3 DIG-T
-    yakit: benzin
   - kod: EPOWER15
     ad: 1.5 e-POWER
     yakit: hibrit
   - kod: R9M
     ad: 1.6 dCi
     yakit: dizel
-  - kod: K14D
-    ad: 1.4 Boosterjet Hybrid
-    yakit: hibrit
   - kod: ACT16
-    ad: 1.6 TGDI
+    ad: 1.6 TGDI (Chery)
     yakit: benzin
   - kod: PT15T
-    ad: 1.5 Turbo
-    yakit: benzin
-  - kod: B38
     ad: 1.5 Turbo
     yakit: benzin
   - kod: B48T16
@@ -183,6 +156,13 @@ motor_aileleri:
     yakit: dizel
   - kod: M264
     ad: 1.5 Turbo
+    yakit: benzin
+
+  - kod: ETEC12
+    ad: 1.2 E-Tech Hybrid
+    yakit: hibrit
+  - kod: TGDI15
+    ad: 1.5 T-GDi
     yakit: benzin
 
 markalar:
@@ -285,7 +265,6 @@ markalar:
       - slug: taliant
         ad: Taliant
         sira: 3
-        yayinda: false
         nesiller:
           - slug: taliant-1
             ad: Taliant
@@ -293,7 +272,7 @@ markalar:
             govde: [sedan]
             motorlar:
               - slug: renault-taliant-10tce-90
-                ad: 1.0 TCe 90 hp X-tronic
+                ad: 1.0 TCe 90 hp CVT
                 aile: H4D
                 guc_hp: 90
                 sanziman: cvt
@@ -319,7 +298,6 @@ markalar:
       - slug: austral
         ad: Austral
         sira: 4
-        yayinda: false
         nesiller:
           - slug: austral-1
             ad: Austral
@@ -341,14 +319,13 @@ markalar:
                     birim: L
                     kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: renault-austral-12etech-200
-                ad: 1.2 E-Tech Full Hybrid 200 hp
-                aile: ETEC16
+                ad: 1.2 E-Tech Hybrid 200 hp
+                aile: ETEC12
                 guc_hp: 200
                 sanziman: otomatik
       - slug: captur
         ad: Captur
         sira: 5
-        yayinda: false
         nesiller:
           - slug: captur-2
             ad: Captur (2. nesil)
@@ -386,7 +363,6 @@ markalar:
       - slug: fluence
         ad: Fluence
         sira: 6
-        yayinda: false
         nesiller:
           - slug: fluence-1
             ad: Fluence
@@ -439,7 +415,6 @@ markalar:
       - slug: symbol
         ad: Symbol
         sira: 7
-        yayinda: false
         nesiller:
           - slug: symbol-3
             ad: Symbol (3. nesil)
@@ -469,7 +444,6 @@ markalar:
       - slug: kadjar
         ad: Kadjar
         sira: 8
-        yayinda: false
         nesiller:
           - slug: kadjar-1
             ad: Kadjar
@@ -508,7 +482,6 @@ markalar:
       - slug: kangoo
         ad: Kangoo
         sira: 9
-        yayinda: false
         nesiller:
           - slug: kangoo-3
             ad: Kangoo (3. nesil)
@@ -516,7 +489,7 @@ markalar:
             govde: [sw]
             motorlar:
               - slug: renault-kangoo-3-15dci-95
-                ad: 1.5 Blue dCi 95 hp
+                ad: 1.5 dCi 95 hp
                 aile: K9K
                 guc_hp: 95
                 sanziman: manuel
@@ -546,15 +519,14 @@ markalar:
       - slug: megane-e-tech
         ad: Megane E-Tech
         sira: 10
-        yayinda: false
         nesiller:
           - slug: megane-e-tech-1
-            ad: Megane E-Tech Electric
+            ad: Megane E-Tech (Elektrikli)
             yil_baslangic: 2022
             govde: [suv]
             motorlar:
               - slug: renault-megane-etech-ev60-220
-                ad: EV60 220 hp
+                ad: Elektrikli 220 hp (60 kWh)
                 aile: EV
                 guc_hp: 220
                 sanziman: otomatik
@@ -625,10 +597,9 @@ markalar:
       - slug: fiorino
         ad: Fiorino
         sira: 2
-        yayinda: false
         nesiller:
           - slug: fiorino-1
-            ad: Fiorino Combi
+            ad: Fiorino
             yil_baslangic: 2008
             yil_bitis: 2024
             govde: [sw]
@@ -646,7 +617,6 @@ markalar:
       - slug: doblo
         ad: Doblo
         sira: 3
-        yayinda: false
         nesiller:
           - slug: doblo-4
             ad: Doblo (4. nesil)
@@ -704,7 +674,6 @@ markalar:
       - slug: linea
         ad: Linea
         sira: 4
-        yayinda: false
         nesiller:
           - slug: linea-1
             ad: Linea
@@ -743,7 +712,6 @@ markalar:
       - slug: 500x
         ad: 500X
         sira: 5
-        yayinda: false
         nesiller:
           - slug: 500x-1
             ad: 500X
@@ -768,7 +736,6 @@ markalar:
       - slug: "600"
         ad: "600"
         sira: 6
-        yayinda: false
         nesiller:
           - slug: 600-1
             ad: "600"
@@ -851,7 +818,6 @@ markalar:
       - slug: c-hr
         ad: C-HR
         sira: 2
-        yayinda: false
         nesiller:
           - slug: c-hr-2
             ad: C-HR (2. nesil)
@@ -895,7 +861,6 @@ markalar:
       - slug: corolla-cross
         ad: Corolla Cross
         sira: 3
-        yayinda: false
         nesiller:
           - slug: corolla-cross-1
             ad: Corolla Cross
@@ -919,7 +884,6 @@ markalar:
       - slug: yaris
         ad: Yaris
         sira: 4
-        yayinda: false
         nesiller:
           - slug: yaris-4
             ad: Yaris (4. nesil)
@@ -957,7 +921,6 @@ markalar:
       - slug: yaris-cross
         ad: Yaris Cross
         sira: 5
-        yayinda: false
         nesiller:
           - slug: yaris-cross-1
             ad: Yaris Cross
@@ -981,7 +944,6 @@ markalar:
       - slug: hilux
         ad: Hilux
         sira: 6
-        yayinda: false
         nesiller:
           - slug: hilux-8
             ad: Hilux (8. nesil)
@@ -1005,7 +967,6 @@ markalar:
   - slug: volkswagen
     ad: Volkswagen
     sira: 4
-    yayinda: false
     modeller:
       - slug: golf
         ad: Golf
@@ -1270,7 +1231,6 @@ markalar:
   - slug: hyundai
     ad: Hyundai
     sira: 5
-    yayinda: false
     modeller:
       - slug: i20
         ad: i20
@@ -1477,12 +1437,12 @@ markalar:
             govde: [suv]
             motorlar:
               - slug: hyundai-ioniq-5-170
-                ad: Elektrikli 170 hp (Standart)
+                ad: Elektrikli 170 hp (Standart menzil)
                 aile: EV
                 guc_hp: 170
                 sanziman: otomatik
               - slug: hyundai-ioniq-5-229
-                ad: Elektrikli 229 hp (Uzun Menzil)
+                ad: Elektrikli 229 hp (Uzun menzil)
                 aile: EV
                 guc_hp: 229
                 sanziman: otomatik
@@ -1502,7 +1462,6 @@ markalar:
   - slug: dacia
     ad: Dacia
     sira: 6
-    yayinda: false
     modeller:
       - slug: duster
         ad: Duster
@@ -1544,7 +1503,7 @@ markalar:
                     birim: Nm
                     kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: dacia-duster-2-15dci-115
-                ad: 1.5 Blue dCi 115 hp
+                ad: 1.5 dCi 115 hp
                 aile: K9K
                 guc_hp: 115
                 sanziman: manuel
@@ -1582,8 +1541,8 @@ markalar:
             govde: [sw]
             motorlar:
               - slug: dacia-jogger-10ecog-100
-                ad: 1.0 ECO-G 100 hp LPG
-                aile: ECOLPG10
+                ad: 1.0 TCe 100 hp LPG (ECO-G)
+                aile: H4D
                 guc_hp: 100
                 sanziman: manuel
                 degerler:
@@ -1636,7 +1595,6 @@ markalar:
   - slug: opel
     ad: Opel
     sira: 7
-    yayinda: false
     modeller:
       - slug: corsa
         ad: Corsa
@@ -1648,7 +1606,7 @@ markalar:
             govde: [hatchback]
             motorlar:
               - slug: opel-corsa-f-12-75
-                ad: 1.2 75 hp
+                ad: 1.2 Benzin 75 hp
                 aile: EB2
                 guc_hp: 75
                 sanziman: manuel
@@ -1865,7 +1823,6 @@ markalar:
   - slug: peugeot
     ad: Peugeot
     sira: 8
-    yayinda: false
     modeller:
       - slug: "2008"
         ad: "2008"
@@ -2084,7 +2041,6 @@ markalar:
   - slug: honda
     ad: Honda
     sira: 9
-    yayinda: false
     modeller:
       - slug: civic
         ad: Civic
@@ -2144,7 +2100,6 @@ markalar:
   - slug: togg
     ad: Togg
     sira: 12
-    yayinda: false
     modeller:
       - slug: t10x
         ad: T10X
@@ -2156,14 +2111,13 @@ markalar:
             govde: [suv]
             motorlar:
               - slug: togg-t10x-rwd-218
-                ad: Elektrikli 218 hp (V1/V2 RWD)
+                ad: Elektrikli 218 hp (Arkadan itiş)
                 aile: EV
                 guc_hp: 218
                 sanziman: otomatik
   - slug: ford
     ad: Ford
     sira: 10
-    yayinda: false
     modeller:
       - slug: tourneo-courier
         ad: Tourneo Courier
@@ -2387,7 +2341,6 @@ markalar:
   - slug: citroen
     ad: Citroën
     sira: 11
-    yayinda: false
     modeller:
       - slug: c4-x
         ad: C4 X
@@ -2570,7 +2523,6 @@ markalar:
   - slug: chery
     ad: Chery
     sira: 13
-    yayinda: false
     modeller:
       - slug: tiggo-7-pro
         ad: Tiggo 7 Pro
@@ -2617,7 +2569,6 @@ markalar:
   - slug: skoda
     ad: Škoda
     sira: 14
-    yayinda: false
     modeller:
       - slug: octavia
         ad: Octavia
@@ -2629,7 +2580,7 @@ markalar:
             govde: [sedan, sw]
             motorlar:
               - slug: skoda-octavia-4-10etsi-110
-                ad: 1.0 e-TEC 110 hp DSG
+                ad: 1.0 eTSI 110 hp DSG
                 aile: TSI10
                 guc_hp: 110
                 sanziman: otomatik
@@ -2643,7 +2594,7 @@ markalar:
                     birim: L
                     kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: skoda-octavia-4-15etsi-150
-                ad: 1.5 e-TEC 150 hp DSG
+                ad: 1.5 eTSI 150 hp DSG
                 aile: TSI15
                 guc_hp: 150
                 sanziman: otomatik
@@ -2763,7 +2714,6 @@ markalar:
   - slug: kia
     ad: Kia
     sira: 15
-    yayinda: false
     modeller:
       - slug: sportage
         ad: Sportage
@@ -2871,13 +2821,12 @@ markalar:
                 sanziman: otomatik
               - slug: kia-ceed-3-15tgdi-160
                 ad: 1.5 T-GDi Mild Hybrid 160 hp
-                aile: TGDI16
+                aile: TGDI15
                 guc_hp: 160
                 sanziman: otomatik
   - slug: nissan
     ad: Nissan
     sira: 16
-    yayinda: false
     modeller:
       - slug: qashqai
         ad: Qashqai
@@ -2889,8 +2838,8 @@ markalar:
             govde: [suv]
             motorlar:
               - slug: nissan-qashqai-3-13digt-158
-                ad: 1.3 DIG-T Mild Hybrid 158 hp
-                aile: DIGT13
+                ad: 1.3 DIG-T Hybrid 158 hp CVT
+                aile: H5H
                 guc_hp: 158
                 sanziman: cvt
                 degerler:
@@ -2982,19 +2931,18 @@ markalar:
   - slug: byd
     ad: BYD
     sira: 17
-    yayinda: false
     modeller:
       - slug: seal-u
-        ad: SEAL U
+        ad: Seal U
         sira: 1
         nesiller:
           - slug: seal-u-1
-            ad: SEAL U
+            ad: Seal U
             yil_baslangic: 2024
             govde: [suv]
             motorlar:
               - slug: byd-seal-u-ev-218
-                ad: EV Design 218 hp
+                ad: Elektrikli 218 hp
                 aile: EV
                 guc_hp: 218
                 sanziman: otomatik
@@ -3012,16 +2960,16 @@ markalar:
                     birim: km
                     kaynak: "https://github.com/open-ev-data/open-ev-data-dataset (CDLA-Permissive-2.0)"
               - slug: byd-seal-u-dmi-218
-                ad: DM-i Plug-in Hybrid 218 hp
+                ad: 1.5 DM-i Plug-in Hybrid 218 hp
                 aile: PHEV15
                 guc_hp: 218
                 sanziman: otomatik
       - slug: atto-3
-        ad: ATTO 3
+        ad: Atto 3
         sira: 2
         nesiller:
           - slug: atto-3-1
-            ad: ATTO 3
+            ad: Atto 3
             yil_baslangic: 2023
             govde: [suv]
             motorlar:
@@ -3033,7 +2981,6 @@ markalar:
   - slug: tesla
     ad: Tesla
     sira: 18
-    yayinda: false
     modeller:
       - slug: model-y
         ad: Model Y
@@ -3045,7 +2992,7 @@ markalar:
             govde: [suv]
             motorlar:
               - slug: tesla-model-y-rwd-299
-                ad: RWD (Standart Menzil)
+                ad: Elektrikli 299 hp (Arkadan itiş)
                 aile: EV
                 guc_hp: 299
                 sanziman: otomatik
@@ -3063,7 +3010,7 @@ markalar:
                     birim: km
                     kaynak: "https://github.com/open-ev-data/open-ev-data-dataset (CDLA-Permissive-2.0)"
               - slug: tesla-model-y-lr-awd-514
-                ad: Long Range AWD
+                ad: Elektrikli 514 hp (Uzun menzil, 4x4)
                 aile: EV
                 guc_hp: 514
                 sanziman: otomatik
@@ -3083,7 +3030,6 @@ markalar:
   - slug: mg
     ad: MG
     sira: 19
-    yayinda: false
     modeller:
       - slug: hs
         ad: HS
@@ -3105,16 +3051,16 @@ markalar:
                     birim: Nm
                     kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
       - slug: mg4
-        ad: MG4 Electric
+        ad: MG4
         sira: 2
         nesiller:
           - slug: mg4-1
-            ad: MG4 Electric
+            ad: MG4
             yil_baslangic: 2023
             govde: [hatchback]
             motorlar:
               - slug: mg-mg4-204
-                ad: Comfort / Luxury 204 hp
+                ad: Elektrikli 204 hp
                 aile: EV
                 guc_hp: 204
                 sanziman: otomatik
@@ -3134,7 +3080,6 @@ markalar:
   - slug: seat
     ad: SEAT
     sira: 20
-    yayinda: false
     modeller:
       - slug: leon
         ad: Leon
@@ -3177,7 +3122,6 @@ markalar:
   - slug: cupra
     ad: CUPRA
     sira: 21
-    yayinda: false
     modeller:
       - slug: formentor
         ad: Formentor
@@ -3201,19 +3145,18 @@ markalar:
   - slug: mercedes-benz
     ad: Mercedes-Benz
     sira: 22
-    yayinda: false
     modeller:
       - slug: c-serisi
-        ad: C-Serisi
+        ad: C Serisi
         sira: 1
         nesiller:
           - slug: c-serisi-w206
-            ad: C-Serisi (W206)
+            ad: C Serisi (W206)
             yil_baslangic: 2021
             govde: [sedan]
             motorlar:
               - slug: mercedes-c200-w206-15t-204
-                ad: C 200 4MATIC 204 hp
+                ad: C 200 1.5 Turbo 204 hp 4MATIC
                 aile: M264
                 guc_hp: 204
                 sanziman: otomatik
@@ -3229,7 +3172,6 @@ markalar:
   - slug: bmw
     ad: BMW
     sira: 23
-    yayinda: false
     modeller:
       - slug: 3-serisi
         ad: 3 Serisi
@@ -3282,7 +3224,6 @@ markalar:
   - slug: audi
     ad: Audi
     sira: 24
-    yayinda: false
     modeller:
       - slug: a3
         ad: A3
@@ -3294,7 +3235,7 @@ markalar:
             govde: [sedan, hatchback]
             motorlar:
               - slug: audi-a3-8y-35tfsi-150
-                ad: 35 TFSI 1.5 150 hp S tronic
+                ad: 1.5 TFSI 150 hp S tronic
                 aile: TSI15
                 guc_hp: 150
                 sanziman: otomatik
