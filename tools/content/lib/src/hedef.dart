@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
@@ -88,6 +89,7 @@ class CanliHedef implements Hedef {
     http.Client? istemci,
     Map<String, String>? ortam,
     this.zamanAsimi = const Duration(minutes: 2),
+    this.parcaSiniri = 1000000,
   }) : ref = ref ?? (ortam ?? Platform.environment)['SUPABASE_PROJECT_REF'] ?? 'piagwjkicetmveipjvhx',
        token = token ?? (ortam ?? Platform.environment)['SUPABASE_ACCESS_TOKEN'] ?? 'proxy',
        _istemci = istemci ?? _varsayilanIstemci();
@@ -95,7 +97,13 @@ class CanliHedef implements Hedef {
   final String ref;
   final String token;
   final Duration zamanAsimi;
+
+  /// Tek istekte gönderilecek en büyük gövde (bayt). Management API ~3-4 MB üstünü 413 ile reddeder;
+  /// daha büyük yayınlar `content_publish_chunk` tablosuna parça parça yüklenip tek işlemde uygulanır.
+  final int parcaSiniri;
   final http.Client _istemci;
+
+  static int _istekBoyu(String sql) => utf8.encode(jsonEncode({'query': sql})).length;
 
   @override
   String get ad => 'canlı ($ref)';
@@ -124,9 +132,7 @@ class CanliHedef implements Hedef {
     }
     final govde = utf8.decode(r.bodyBytes);
     if (r.statusCode == 401 || r.statusCode == 403) {
-      throw HedefHatasi(
-        'canlı yetki reddedildi (${r.statusCode}): SUPABASE_ACCESS_TOKEN tanımlı ve geçerli mi?',
-      );
+      throw HedefHatasi('canlı yetki reddedildi (${r.statusCode}): SUPABASE_ACCESS_TOKEN tanımlı ve geçerli mi?');
     }
     if (r.statusCode >= 400) {
       String mesaj = govde;
@@ -165,5 +171,78 @@ class CanliHedef implements Hedef {
   }
 
   @override
-  Future<void> uygula(String sql) => _sorgu(sql);
+  Future<void> uygula(String sql) => _istekBoyu(sql) <= parcaSiniri ? _sorgu(sql) : _parcaliUygula(sql);
+
+  /// `begin; ... commit;` biçimindeki büyük yayını parçalara böler. Parçalar canlı içeriğe dokunmayan
+  /// `content_publish_chunk` tablosuna yüklenir; son istek hepsini tek işlemde `execute` eder ve parçaları siler.
+  /// Yükleme sırasında hata olursa canlı içerik değişmemiştir (belirsiz değildir).
+  Future<void> _parcaliUygula(String sql) async {
+    final t = sql.trim();
+    if (!t.startsWith('begin;') || !t.endsWith('commit;')) {
+      throw HedefHatasi('büyük yayın SQL\'i tek işlem (begin; ... commit;) biçiminde değil');
+    }
+    final govde = t.substring('begin;'.length, t.length - 'commit;'.length);
+    final rnd = Random.secure();
+    final id = List.generate(16, (_) => rnd.nextInt(16).toRadixString(16)).join();
+    String parcaSql(int sira, String metin) =>
+        "insert into content_publish_chunk (yayin_id, sira, sql) values ('$id', $sira, "
+        "'${metin.replaceAll("'", "''")}');";
+    final sil = "delete from content_publish_chunk where yayin_id = '$id';";
+
+    // JSON kaçışı karakter başına olduğundan gövde boyu satırların kaçışlı boylarının toplamıdır.
+    int satirBoyu(String satir) => utf8.encode(jsonEncode(satir.replaceAll("'", "''"))).length - 2;
+    final sabit = _istekBoyu(parcaSql(0, '')) + 16;
+    final parcalar = <String>[];
+    final buf = StringBuffer();
+    var boy = sabit;
+    for (final satir in govde.split('\n')) {
+      final ek = satirBoyu(satir) + 2; // satır sonu JSON'da \n (2 bayt)
+      if (sabit + ek > parcaSiniri) {
+        throw HedefHatasi('yayın SQL\'inde tek satır parça sınırını aşıyor ($parcaSiniri bayt)');
+      }
+      if (buf.isNotEmpty && boy + ek > parcaSiniri) {
+        parcalar.add(buf.toString());
+        buf.clear();
+        boy = sabit;
+      }
+      buf
+        ..write(satir)
+        ..write('\n');
+      boy += ek;
+    }
+    if (buf.isNotEmpty) parcalar.add(buf.toString());
+
+    try {
+      await _sorgu("delete from content_publish_chunk where olusturuldu < now() - interval '1 day';");
+      for (var i = 0; i < parcalar.length; i++) {
+        await _sorgu(parcaSql(i, parcalar[i]));
+      }
+    } on HedefHatasi catch (e) {
+      try {
+        await _sorgu(sil);
+      } on HedefHatasi {
+        // eski parçalar bir sonraki yayında temizlenir
+      }
+      throw HedefHatasi('yayın parçaları yüklenemedi, canlı içerik değişmedi: ${e.mesaj}');
+    }
+    try {
+      await _sorgu(
+        'begin;\n'
+        "do \$yayin\$ begin if (select count(*) from content_publish_chunk where yayin_id = '$id') "
+        "<> ${parcalar.length} then raise exception 'yayın parçaları eksik'; end if; "
+        "execute (select string_agg(sql, '' order by sira) from content_publish_chunk where yayin_id = '$id'); "
+        'end \$yayin\$;\n'
+        '$sil\n'
+        'commit;\n',
+      );
+    } on HedefHatasi catch (e) {
+      if (e.belirsiz) rethrow;
+      try {
+        await _sorgu(sil);
+      } on HedefHatasi {
+        // eski parçalar bir sonraki yayında temizlenir
+      }
+      rethrow;
+    }
+  }
 }
