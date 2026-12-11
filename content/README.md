@@ -88,6 +88,20 @@ guvenlik?`
 - Ağaçta durum alanı yoktur. Yarım bir aracı yayına sokmamak için o düğüme `yayinda: false` yazılır.
 - Motor slug'ı kullanıcıların garajında saklanır. **Yayınlanmış bir motorun slug'ını değiştirmeyin.**
 
+## Açık Kaynak Referans Veritabanı (`tools/kaynak-veri`)
+
+Yeni araç ağacı (`araclar.yaml`) veya arıza akışı (`belirtiler/*.yaml`) taslağı hazırlarken harici kurulum gerektirmeyen yerel SQLite veritabanından yararlanabilirsiniz:
+
+```bash
+python3 tools/kaynak-veri/sorgula.py ozet
+python3 tools/kaynak-veri/sorgula.py arac --marka hyundai --model i20 --yaml
+python3 tools/kaynak-veri/sorgula.py obd P0420 --yaml
+python3 tools/kaynak-veri/sorgula.py filtre --marka toyota --model corolla --yil 2020
+```
+
+- Ayrıntılar ve SQLite tablo şeması için [`tools/kaynak-veri/README.md`](../tools/kaynak-veri/README.md), lisans/atıf kuralları için [`tools/kaynak-veri/LISANSLAR.md`](../tools/kaynak-veri/LISANSLAR.md) dosyasına bakın.
+- Bu veritabanından alınan tork, lastik ölçüsü ve yakıt deposu değerlerinde `kaynak:` alanı otomatik doldurulur; **motor yağı viskozitesi, onay kodu, yağ miktarı ve bakım aralığı** için mutlaka üretici kılavuzu/kataloğundan doğrulanmış kaynak yazılmalıdır.
+
 ## Yazım kuralları (taslak yazan Claude için)
 
 - Her yeni öğe `durum: taslak` ile başlar. `onay` alanı elle yazılmaz.
