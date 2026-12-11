@@ -26,7 +26,11 @@ void main() {
 
   test('jsonSorgu ilk satirin degerini cozer', () async {
     for (final govde in ['[{"x": {"a":1}}]', '[{"x": "{\\"a\\":1}"}]']) {
-      final h = CanliHedef(ref: 'abc', token: 't', istemci: MockClient((_) async => http.Response(govde, 200)));
+      final h = CanliHedef(
+        ref: 'abc',
+        token: 't',
+        istemci: MockClient((_) async => http.Response(govde, 200)),
+      );
       expect(await h.jsonSorgu('select'), {'a': 1});
     }
   });
@@ -53,12 +57,19 @@ void main() {
       ref: 'abc',
       token: 't',
       istemci: MockClient(
-        (_) async => http.Response.bytes(utf8.encode('{"message":"ERROR: P0001: medya bulunamadı: a.svg"}'), 400),
+        (_) async =>
+            http.Response.bytes(utf8.encode('{"message":"ERROR: P0001: medya bulunamadı: a.svg"}'), 400),
       ),
     );
     expect(
       h.uygula('select 1'),
-      throwsA(isA<HedefHatasi>().having((e) => e.mesaj, 'mesaj', allOf(contains('400'), contains('medya bulunamadı')))),
+      throwsA(
+        isA<HedefHatasi>().having(
+          (e) => e.mesaj,
+          'mesaj',
+          allOf(contains('400'), contains('medya bulunamadı')),
+        ),
+      ),
     );
   });
 
@@ -85,7 +96,11 @@ void main() {
   });
 
   test('ag hatasi sonucu belirsiz sayilir', () async {
-    final h = CanliHedef(ref: 'abc', token: 't', istemci: MockClient((_) async => throw http.ClientException('koptu')));
+    final h = CanliHedef(
+      ref: 'abc',
+      token: 't',
+      istemci: MockClient((_) async => throw http.ClientException('koptu')),
+    );
     expect(h.uygula('select 1'), throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isTrue)));
   });
 
@@ -95,7 +110,10 @@ void main() {
       token: 't',
       istemci: MockClient((_) async => http.Response('<html>proxy</html>', 200)),
     );
-    expect(h.jsonSorgu('select 1'), throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isTrue)));
+    expect(
+      h.jsonSorgu('select 1'),
+      throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isTrue)),
+    );
   });
 
   test('zaman asimi', () async {
@@ -108,7 +126,10 @@ void main() {
         return http.Response('[]', 200);
       }),
     );
-    expect(h.uygula('select 1'), throwsA(isA<HedefHatasi>().having((e) => e.mesaj, 'mesaj', contains('zaman aşımı'))));
+    expect(
+      h.uygula('select 1'),
+      throwsA(isA<HedefHatasi>().having((e) => e.mesaj, 'mesaj', contains('zaman aşımı'))),
+    );
   });
 
   test('401 belirsiz degildir', () async {
@@ -141,7 +162,8 @@ void main() {
       final kimlikler = {for (final q in parcalar) parcaRe.firstMatch(q)!.group(1)};
       expect(kimlikler, hasLength(1));
       final id = kimlikler.single!;
-      final birlesik = [for (final q in parcalar) parcaRe.firstMatch(q)!.group(3)!.replaceAll("''", "'")].join();
+      final birlesik = [for (final q in parcalar) parcaRe.firstMatch(q)!.group(3)!.replaceAll("''", "'")]
+          .join();
       expect(birlesik.trim(), govde);
       for (final q in parcalar) {
         expect(utf8.encode(jsonEncode({'query': q})).length, lessThanOrEqualTo(300 + 400));
@@ -169,7 +191,10 @@ void main() {
           return http.Response('[]', 201);
         }),
       );
-      await expectLater(h.uygula(sql), throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isFalse)));
+      await expectLater(
+        h.uygula(sql),
+        throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isFalse)),
+      );
       expect(sorgular.any((q) => q.contains('execute')), isFalse);
       expect(sorgular.last, startsWith('delete from content_publish_chunk where yayin_id ='));
     });

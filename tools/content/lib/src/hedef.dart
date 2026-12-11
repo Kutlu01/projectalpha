@@ -132,7 +132,9 @@ class CanliHedef implements Hedef {
     }
     final govde = utf8.decode(r.bodyBytes);
     if (r.statusCode == 401 || r.statusCode == 403) {
-      throw HedefHatasi('canlı yetki reddedildi (${r.statusCode}): SUPABASE_ACCESS_TOKEN tanımlı ve geçerli mi?');
+      throw HedefHatasi(
+        'canlı yetki reddedildi (${r.statusCode}): SUPABASE_ACCESS_TOKEN tanımlı ve geçerli mi?',
+      );
     }
     if (r.statusCode >= 400) {
       String mesaj = govde;
