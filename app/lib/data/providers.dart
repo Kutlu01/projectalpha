@@ -109,13 +109,13 @@ class Garage extends AsyncNotifier<GarageState> {
     ),
   );
 
-  /// Son bakımı [today] ve aracın güncel km'si olarak kaydeder.
-  Future<void> markServiceDone(String id, DateTime today) => _update(
+  /// Son bakımı [today] olarak kaydeder; km verilmezse aracın güncel km'si yazılır.
+  Future<void> markServiceDone(String id, DateTime today, {int? km}) => _update(
     id,
     (v) => v.withReminder(
       yearlyKm: v.yearlyKm,
       lastServiceDate: DateTime(today.year, today.month, today.day),
-      lastServiceKm: v.km,
+      lastServiceKm: km ?? v.km,
       lastInspectionDate: v.lastInspectionDate,
       registrationDate: v.registrationDate,
     ),

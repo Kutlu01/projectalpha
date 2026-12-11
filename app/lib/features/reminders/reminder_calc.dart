@@ -85,3 +85,12 @@ DateTime? inspectionDue(VehicleProfile v) {
 List<DateTime> notifyTimes(DateTime due, DateTime now) => [
   for (final g in const [30, 7]) DateTime(due.year, due.month, due.day - g, 10),
 ].where((t) => t.isAfter(now)).toList(growable: false);
+
+/// Geçmiş bir tarihteki km tahmini: güncel km'den, o tarihten bu yana yıllık kullanıma göre gidilen yol düşülür.
+int kmOnDate(VehicleProfile v, DateTime date) {
+  final gun = _gun(v.kmUpdatedAt).difference(_gun(date)).inDays;
+  if (gun <= 0) return v.km;
+  final yillik = v.yearlyKm != null && v.yearlyKm! > 0 ? v.yearlyKm! : defaultYearlyKm;
+  final km = v.km - (yillik * gun / 365).round();
+  return km < 0 ? 0 : km;
+}

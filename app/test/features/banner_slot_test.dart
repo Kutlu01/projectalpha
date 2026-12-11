@@ -53,7 +53,7 @@ void main() {
       await tester.tap(find.byKey(const Key('section-bakim')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('banner')), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('section-tamir')));
       await tester.pumpAndSettle();

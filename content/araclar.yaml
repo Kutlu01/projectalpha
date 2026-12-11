@@ -238,6 +238,9 @@ markalar:
                 guc_hp: 122
                 sanziman: cvt
                 degerler:
+                  - anahtar: yag_filtresi
+                    deger: "WIX 51394 / Mobil 1 M1-103A / K&N HP-1003"
+                    kaynak: "https://github.com/carbonautorepair/oilspec-commons (CC0-1.0)"
                   - anahtar: yag_viskozite
                     deger: "0W-16 (0W-20 de olur)"
                     kaynak: https://www.carsguide.com.au/car-advice/q-and-a/what-oil-does-a-toyota-corolla-take-89379
@@ -579,6 +582,9 @@ markalar:
                 guc_hp: 180
                 sanziman: cvt
                 degerler:
+                  - anahtar: yag_filtresi
+                    deger: "WIX 57356 / Mobil 1 M1-110A / K&N HP-1008"
+                    kaynak: "https://github.com/carbonautorepair/oilspec-commons (CC0-1.0)"
                   - anahtar: tork
                     deger: "240"
                     birim: Nm

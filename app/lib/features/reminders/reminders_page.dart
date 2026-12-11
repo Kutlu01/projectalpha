@@ -27,6 +27,7 @@ const _specEtiketleri = {
   'yag_viskozite': 'Yağ viskozitesi',
   'yag_onay': 'Yağ onayı',
   'yag_miktari': 'Yağ miktarı (filtreyle)',
+  'yag_filtresi': 'Yağ filtresi (eşdeğer)',
 };
 
 const _yapilacaklar = [
@@ -180,13 +181,52 @@ class _BakimKarti extends ConsumerWidget {
           const Text('Bu motorun bakım aralığı bilinmiyor; 12 ay / 15.000 km varsayım olarak kullanıldı.'),
         Text('Yıllık km tahmini: ${formatKm(estimatedYearlyKm(v))}'),
         const SizedBox(height: 8),
-        FilledButton(
-          onPressed: () => ref.read(garageProvider.notifier).markServiceDone(v.id, DateTime.now()),
-          child: const Text('Bakım yapıldı'),
+        _TakvimKarti(
+          key: const Key('service-date'),
+          etiket: 'Son bakım tarihi',
+          tarih: v.lastServiceDate,
+          onSecildi: (d) => ref.read(garageProvider.notifier).markServiceDone(v.id, d, km: kmOnDate(v, d)),
         ),
       ],
     );
   }
+}
+
+/// Son yapılış tarihini takvimden seçtiren kart; seçilen güne göre sonraki tarih yeniden hesaplanır.
+class _TakvimKarti extends StatelessWidget {
+  const _TakvimKarti({super.key, required this.etiket, required this.tarih, required this.onSecildi});
+
+  final String etiket;
+  final DateTime? tarih;
+  final void Function(DateTime) onSecildi;
+
+  Future<void> _sec(BuildContext context) async {
+    final n = DateTime.now();
+    final bugun = DateTime(n.year, n.month, n.day);
+    final d = await showDatePicker(
+      context: context,
+      initialDate: bugun,
+      firstDate: DateTime(1990),
+      lastDate: bugun,
+      helpText: etiket,
+      cancelText: 'Vazgeç',
+      confirmText: 'Tamam',
+    );
+    if (d != null) onSecildi(d);
+  }
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    child: ListTile(
+      leading: const Icon(Icons.calendar_month_outlined),
+      title: Text(etiket),
+      subtitle: Text(tarih == null ? 'Takvimden seçmek için dokunun' : tarihYaz(tarih!)),
+      trailing: const Icon(Icons.edit_calendar_outlined),
+      onTap: () => _sec(context),
+    ),
+  );
 }
 
 class _MuayeneKarti extends ConsumerWidget {
@@ -205,9 +245,11 @@ class _MuayeneKarti extends ConsumerWidget {
         if (due == null) const Text('Son muayene tarihini ya da sıfır araçsa ilk tescil tarihini girin.'),
         const Text('Sıfır araç ilk muayeneye 3 yılda, sonra 2 yılda bir girer.'),
         const SizedBox(height: 8),
-        FilledButton(
-          onPressed: () => ref.read(garageProvider.notifier).markInspectionDone(v.id, DateTime.now()),
-          child: const Text('Muayene yapıldı'),
+        _TakvimKarti(
+          key: const Key('inspection-date'),
+          etiket: 'Son muayene tarihi',
+          tarih: v.lastInspectionDate,
+          onSecildi: (d) => ref.read(garageProvider.notifier).markInspectionDone(v.id, d),
         ),
       ],
     );

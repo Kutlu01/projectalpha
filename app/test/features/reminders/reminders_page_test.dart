@@ -2,11 +2,14 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:projectalpha/features/reminders/reminder_calc.dart';
 import 'package:projectalpha/features/reminders/reminder_scheduler.dart';
+import 'package:projectalpha/features/reminders/reminders_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fakes.dart';
+import 'reminder_calc_test.dart' show arac;
 
 Map<String, Object> prefsWith(Map<String, Object?> extra) => {
   'agreement_v1': true,
@@ -39,7 +42,10 @@ void main() {
   testWidgets('bakim zamani gecmisse uyari; yapildi deyince ileri gider', (tester) async {
     await openReminders(tester, prefsWith({'last_service_date': '2020-01-01T00:00:00.000', 'last_service_km': 10000}));
     expect(find.text('Bakım zamanı geldi'), findsOneWidget);
-    await tester.tap(find.text('Bakım yapıldı'));
+    await tester.ensureVisible(find.byKey(const Key('service-date')));
+    await tester.tap(find.byKey(const Key('service-date')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tamam'));
     await tester.pumpAndSettle();
     expect(find.text('Bakım zamanı geldi'), findsNothing);
     final v = await storedVehicle();
@@ -96,5 +102,24 @@ void main() {
     s.onTap!(reminderPayload);
     await tester.pumpAndSettle();
     expect(find.text('Bakım bilgisi eksik'), findsOneWidget);
+  });
+
+  testWidgets('takvimden muayene tarihi secilince sonraki muayene 2 yil sonra', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await openReminders(tester, readyPrefs());
+    await tester.tap(find.byKey(const Key('inspection-date')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tamam'));
+    await tester.pumpAndSettle();
+    final n = DateTime.now();
+    expect(find.textContaining('Sonraki muayene: ${tarihYaz(addMonths(DateTime(n.year, n.month, n.day), 24))}'), findsOneWidget);
+  });
+
+  test('gecmis bakim tarihinde km yillik kullanima gore tahmin edilir', () {
+    final v = arac(km: 45000, yearlyKm: 18250, kmAt: DateTime.now());
+    expect(kmOnDate(v, DateTime.now().subtract(const Duration(days: 100))), 40000);
+    expect(kmOnDate(v, DateTime.now()), 45000);
   });
 }
