@@ -29,6 +29,6 @@ adimlar:
   - baslik: "Kapatın ve deneyin"
     metin: "Kapağı ve torpido gözünü yerine takın. Fanı açıp havanın güçlü ve kokusuz geldiğini kontrol edin."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: ba22e8ceb787bbc2
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 797aa90f96fbbbee

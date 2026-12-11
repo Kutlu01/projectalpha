@@ -80,6 +80,6 @@ adimlar:
   - baslik: "Cam suyunu kontrol edin"
     metin: "Cam suyu deposunun kapağında cam ve fıskiye simgesi bulunur. Depoyu cam suyuyla doldurun. Kışın donmaya karşı antifrizli cam suyu kullanın; yalnızca su kullanmayın."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 31c3ddfd61771303
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: f75d20c25a6ab582

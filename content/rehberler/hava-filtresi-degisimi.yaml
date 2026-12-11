@@ -85,6 +85,6 @@ adimlar:
   - baslik: "Kontrol edin"
     metin: "Motoru çalıştırın. Alışılmadık bir ıslık sesi geliyorsa kapak tam kapanmamıştır; motoru kapatıp yeniden kontrol edin."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 0744c0944acf4ebf
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 99edaf4a926bc2be

@@ -25,6 +25,6 @@ adimlar:
   - baslik: "Bağlanmıyorsa"
     metin: "Telefonda ve araçta eski eşleşmeyi silip yeniden deneyin. Telefonun ve aracın yazılımı güncel değilse sorun çıkabilir; sürmüyorsa yetkili servise sorun."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: dc06bbf59cbb78bd
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: e6d427680f99930e

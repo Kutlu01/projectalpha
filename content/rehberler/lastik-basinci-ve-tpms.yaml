@@ -26,6 +26,6 @@ adimlar:
   - baslik: "Uyarı yeniden yanarsa"
     metin: "Kısa süre sonra uyarı yeniden yanıyorsa lastiklerden biri hava kaçırıyordur. Lastikçiye ya da ustaya gösterin."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 00c5d929a31500b7
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: cdb575f0dd4bfb4e

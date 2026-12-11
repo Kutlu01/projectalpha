@@ -19,6 +19,6 @@ adimlar:
   - baslik: "Kontrol edin"
     metin: "Kontağı kapatıp açın. Bakım uyarısı sönmüş ve bir sonraki bakıma kalan süre ya da km görünüyor olmalıdır. Sönmezse ustaya sıfırlatın."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 29f3affd9ad9d945
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 8d01d5da8227572d

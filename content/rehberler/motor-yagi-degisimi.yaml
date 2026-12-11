@@ -34,6 +34,6 @@ adimlar:
   - baslik: "Bakım uyarısını sıfırlatın"
     metin: "Ustadan gösterge bakım uyarısını sıfırlamasını isteyin. Fatura ya da servis kaydında kullanılan yağın adı, miktarı ve aracın km'si yazmalıdır."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: b72884eaef460119
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 886ee3e6f1b88bca

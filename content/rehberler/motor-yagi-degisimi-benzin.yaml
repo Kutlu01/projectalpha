@@ -61,6 +61,6 @@ adimlar:
   - baslik: "Turbolu motorda turboyu koruyun"
     metin: "Uzun ve hızlı bir yolculuktan hemen sonra motoru kapatmak yerine birkaç saniye rölantide bekletmek turbonun soğumasına yardım eder. Motor soğukken de ilk dakikalarda yüksek devirden kaçının."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: b9876d36321feb6f
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: d738499680bb5594

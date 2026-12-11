@@ -85,6 +85,6 @@ adimlar:
   - baslik: "Hibrit araçlarda"
     metin: "Hibrit araçlarda takviye, kılavuzda gösterilen 12 volt bağlantı noktasından yapılır. **Turuncu kablolu yüksek voltaj parçalarına dokunmayın.** Hibrit aracı başka bir aracı takviye etmek için kullanmayın; kılavuz izin vermiyorsa sisteme zarar verebilir."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 166d5aa6fd4acff8
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 814ca2a61b7b536c

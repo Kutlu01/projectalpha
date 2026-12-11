@@ -78,6 +78,6 @@ adimlar:
     metin: "Seviye MIN'e yakın ya da altındaysa araç kılavuzunda belirtilen özellikteki yağdan **az miktarda** ekleyip tekrar ölçün. MAX'ın üzerine çıkmayın. Seviye sık sık düşüyorsa ustaya gösterin."
     uyari: "Fazla yağ da motora zarar verir."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 32b7546cd89ac586
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 0d13f97a212196a2

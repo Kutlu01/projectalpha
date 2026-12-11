@@ -59,6 +59,6 @@ adimlar:
   - baslik: "Teslim alırken kontrol edin"
     metin: "Motor ilk çalıştırmada düzgün ve sarsıntısız çalışmalı, motor arıza lambası yanmamalıdır. Değişimi ve km'yi servis kaydına yazdırın."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 5a42c207b879fcee
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 9462ae96d2ed8cc3
