@@ -66,6 +66,18 @@ class VehicleHomePage extends ConsumerWidget {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                 },
+                const SizedBox(height: 14),
+                Card(
+                  key: const Key('reminders-button'),
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    leading: const Icon(Icons.notifications_outlined),
+                    title: const Text('Hatırlatıcılar', style: TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: const Text('Bakım ve muayene zamanı'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/reminders'),
+                  ),
+                ),
               ],
             ),
     );

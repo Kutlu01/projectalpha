@@ -1,3 +1,5 @@
+import 'package:projectalpha/features/reminders/reminder_scheduler.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -97,4 +99,42 @@ class FakeAdsService extends AdsService {
 
   @override
   Widget buildBanner() => const SizedBox(height: 50, child: Text('test-banner'));
+}
+
+class ScheduledReminder {
+  ScheduledReminder(this.id, this.at, this.title, this.body, this.payload);
+  final int id;
+  final DateTime at;
+  final String title;
+  final String body;
+  final String payload;
+}
+
+class FakeReminderScheduler implements ReminderScheduler {
+  FakeReminderScheduler({this.permission = true});
+
+  bool permission;
+  int cancelAllCount = 0;
+  int permissionRequests = 0;
+  final scheduled = <ScheduledReminder>[];
+  void Function(String payload)? onTap;
+
+  @override
+  Future<void> init(void Function(String payload) onTap) async => this.onTap = onTap;
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    return permission;
+  }
+
+  @override
+  Future<void> cancelAll() async {
+    cancelAllCount++;
+    scheduled.clear();
+  }
+
+  @override
+  Future<void> schedule(int id, DateTime at, String title, String body, String payload) async =>
+      scheduled.add(ScheduledReminder(id, at, title, body, payload));
 }

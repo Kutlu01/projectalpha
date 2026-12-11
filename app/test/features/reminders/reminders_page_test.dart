@@ -1,0 +1,100 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:projectalpha/features/reminders/reminder_scheduler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../support/app_harness.dart';
+import '../../support/fakes.dart';
+
+Map<String, Object> prefsWith(Map<String, Object?> extra) => {
+  'agreement_v1': true,
+  'garage_v1': jsonEncode([{...clioVehicleJson(id: 'v1'), ...extra}]),
+  'garage_active_v1': 'v1',
+};
+
+Future<FakeReminderScheduler> openReminders(WidgetTester tester, Map<String, Object> prefs,
+    {bool permission = true}) async {
+  final s = FakeReminderScheduler(permission: permission);
+  await pumpApp(tester, api: clioApi(), prefs: prefs, extra: [reminderSchedulerProvider.overrideWithValue(s)]);
+  await tester.tap(find.byKey(const Key('reminders-button')));
+  await tester.pumpAndSettle();
+  return s;
+}
+
+Future<Map<String, dynamic>> storedVehicle() async {
+  final p = await SharedPreferences.getInstance();
+  return (jsonDecode(p.getString('garage_v1')!) as List).single as Map<String, dynamic>;
+}
+
+void main() {
+  testWidgets('ana sayfa dugmesi sayfayi acar; bilgi yoksa eksik yazar', (tester) async {
+    await openReminders(tester, readyPrefs());
+    expect(find.text('Hatırlatıcılar'), findsWidgets);
+    expect(find.text('Bakım bilgisi eksik'), findsOneWidget);
+    expect(find.text('Muayene bilgisi eksik'), findsOneWidget);
+  });
+
+  testWidgets('bakim zamani gecmisse uyari; yapildi deyince ileri gider', (tester) async {
+    await openReminders(tester, prefsWith({'last_service_date': '2020-01-01T00:00:00.000', 'last_service_km': 10000}));
+    expect(find.text('Bakım zamanı geldi'), findsOneWidget);
+    await tester.tap(find.text('Bakım yapıldı'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bakım zamanı geldi'), findsNothing);
+    final v = await storedVehicle();
+    expect(v['last_service_km'], 45000);
+    expect(DateTime.parse(v['last_service_date'] as String).year, DateTime.now().year);
+  });
+
+  testWidgets('spec yoksa kilavuzdaki deger ve varsayim notu', (tester) async {
+    await openReminders(tester, prefsWith({'last_service_date': DateTime.now().toIso8601String()}));
+    await tester.scrollUntilVisible(find.text('Motor yağı seviye kontrolü'), 300);
+    expect(find.text('Kılavuzdaki değer'), findsWidgets);
+    expect(find.textContaining('varsayım'), findsOneWidget);
+    expect(find.text('Motor yağı seviye kontrolü'), findsOneWidget); // ilgili rehber bağlantısı
+  });
+
+  testWidgets('bilgiler formdan girilir ve bildirim kurulur', (tester) async {
+    final s = await openReminders(tester, readyPrefs());
+    await tester.tap(find.text('Bilgileri düzenle'));
+    await tester.pumpAndSettle();
+    final y = DateTime.now().year;
+    await tester.enterText(find.widgetWithText(TextField, 'Son bakım tarihi'), '01.06.$y');
+    await tester.enterText(find.widgetWithText(TextField, 'Son bakımdaki km'), '40.000');
+    await tester.enterText(find.widgetWithText(TextField, 'Son muayene tarihi'), '01.06.$y');
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+    final v = await storedVehicle();
+    expect(v['last_service_km'], 40000);
+    expect(v['last_inspection_date'], startsWith('$y-06-01'));
+    expect(find.textContaining('Sonraki muayene'), findsOneWidget);
+    expect(s.scheduled, isNotEmpty);
+  });
+
+  testWidgets('gecersiz tarih kaydedilmez', (tester) async {
+    await openReminders(tester, readyPrefs());
+    await tester.tap(find.text('Bilgileri düzenle'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Son bakım tarihi'), '32.13.2026');
+    await tester.pump();
+    expect(find.text('GG.AA.YYYY biçiminde geçerli bir tarih girin'), findsOneWidget);
+  });
+
+  testWidgets('izin reddedilince sayfa calismaya devam eder', (tester) async {
+    final s = await openReminders(tester, readyPrefs(), permission: false);
+    await tester.tap(find.text('Bildirimlere izin ver'));
+    await tester.pumpAndSettle();
+    expect(s.permissionRequests, greaterThan(0));
+    expect(find.textContaining('izni verilmedi'), findsOneWidget);
+    expect(find.text('Bakım bilgisi eksik'), findsOneWidget);
+  });
+
+  testWidgets('bildirime dokununca sayfa acilir', (tester) async {
+    final s = FakeReminderScheduler();
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs(), extra: [reminderSchedulerProvider.overrideWithValue(s)]);
+    s.onTap!(reminderPayload);
+    await tester.pumpAndSettle();
+    expect(find.text('Bakım bilgisi eksik'), findsOneWidget);
+  });
+}
