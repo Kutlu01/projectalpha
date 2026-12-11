@@ -1,5 +1,5 @@
 slug: dpf-uyarisi
-durum: taslak
+durum: onaylandi
 baslik: "Dizel partikül filtresi (DPF) uyarısı ya da güç kaybı"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -28,3 +28,7 @@ ustaya_soyle:
     ipucu: "Araç belli bir devrin üstüne çıkmıyor mu?"
   - etiket: "Son yağ değişiminde hangi yağ kullanıldı?"
     ipucu: "DPF'li dizellerde düşük küllü (low SAPS) yağ gerekir"
+onay:
+  tarih: 2026-12-11
+  not: 4 yeni arıza akışı
+  ozet_hash: 9ed626ca80c749c4

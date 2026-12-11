@@ -1,5 +1,5 @@
 slug: egzoz-kukurt-kokusu
-durum: taslak
+durum: onaylandi
 baslik: "Egzozdan çürük yumurta kokusu geliyor ya da katalizör uyarısı var"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -32,3 +32,7 @@ ustaya_soyle:
     ipucu: "Soğuk çalıştırmada, hızlanırken, sürekli"
   - etiket: "Araç yağ eksiltiyor mu?"
     ipucu: "İki yağ değişimi arasında ne kadar tamamladınız?"
+onay:
+  tarih: 2026-12-11
+  not: 4 yeni arıza akışı
+  ozet_hash: a0f9024cd4e3605a

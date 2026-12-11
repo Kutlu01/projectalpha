@@ -1,5 +1,5 @@
 slug: fren-abs-uyarisi
-durum: taslak
+durum: onaylandi
 baslik: "Fren ya da ABS uyarı ışığı yandı"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -32,3 +32,7 @@ ustaya_soyle:
     ipucu: "Haznede MIN çizgisinin altında mı?"
   - etiket: "Yakın zamanda lastik ya da fren işi yapıldı mı?"
     ipucu: "Sensör kablosu takılmış olabilir"
+onay:
+  tarih: 2026-12-11
+  not: 4 yeni arıza akışı
+  ozet_hash: b4e6afd48e54019c

@@ -1,5 +1,5 @@
 slug: aku-sarj-uyarisi
-durum: taslak
+durum: onaylandi
 baslik: "Akü/şarj ışığı yanıyor ya da araç zor çalışıyor"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -38,3 +38,7 @@ ustaya_soyle:
     ipucu: "Akünün üzerindeki tarih ya da fatura"
   - etiket: "Sonradan takılan elektronik var mı?"
     ipucu: "Araç kamerası, alarm, çakmaklık şarj cihazı"
+onay:
+  tarih: 2026-12-11
+  not: 4 yeni arıza akışı
+  ozet_hash: 4a78263169540bd7
