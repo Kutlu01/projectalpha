@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,17 +83,30 @@ void main() {
   });
 
   testWidgets('StepVisual ortak rehber adımı için yerel varlık fotoğrafı gösterir', (t) async {
-    expect(stepVisualAsset('motor-yagi-seviye-kontrolu', 3), 'assets/steps/03-yag-cubugu-cek-sil.webp');
-    await pump(
-      t,
-      const StepVisual(
-        media: null,
-        supabaseUrl: '',
-        guideSlug: 'motor-yagi-seviye-kontrolu',
-        stepNo: 3,
-      ),
-    );
+    expect(stepVisualAsset('motor-yagi-seviye-kontrolu', 1), 'assets/steps/01-park-el-freni.webp');
+    await pump(t, const StepVisual(media: null, supabaseUrl: '', guideSlug: 'motor-yagi-seviye-kontrolu', stepNo: 1));
     expect(find.byKey(const Key('step-asset-visual')), findsOneWidget);
+    final clip = t.widget<ClipRRect>(find.byKey(const Key('step-asset-visual')));
+    expect(clip.borderRadius, BorderRadius.circular(16));
+    final img = t.widget<Image>(find.byType(Image));
+    expect((img.height, img.fit, img.width), (160.0, BoxFit.cover, double.infinity));
+  });
+
+  testWidgets('StepVisual hazır olmayan sahnede asset denemeden yer tutucu gösterir', (t) async {
+    expect(bundledStepVisuals['motor-yagi-seviye-kontrolu/3'], '03-yag-cubugu-cek-sil');
+    expect(stepVisualAsset('motor-yagi-seviye-kontrolu', 3), isNull);
+    await pump(t, const StepVisual(media: null, supabaseUrl: '', guideSlug: 'motor-yagi-seviye-kontrolu', stepNo: 3));
+    expect(find.byKey(const Key('step-placeholder')), findsOneWidget);
+    expect(find.byType(Image), findsNothing);
+  });
+
+  test('availableStepScenes, assets/steps klasöründeki dosyalarla birebir aynı', () {
+    final dosyalar = {
+      for (final f in Directory('assets/steps').listSync().whereType<File>())
+        if (f.path.endsWith('.webp')) f.uri.pathSegments.last.replaceAll('.webp', ''),
+    };
+    expect(availableStepScenes, dosyalar);
+    expect(bundledStepVisuals.values.toSet().containsAll(availableStepScenes), isTrue);
   });
 
   test('temalar: açık zemin ve tohum', () {

@@ -89,11 +89,32 @@ const bundledStepVisuals = <String, String>{
   'buji-degisimi/5': '32-usta-buji-bobin-tork',
 };
 
-/// Adım için yerel asset fotoğrafı varsa yolunu döndürür; yoksa `null`.
+/// `assets/steps/` altında gerçekten bulunan sahneler. Haritadaki diğer sahneler henüz çekilmedi; onlar için
+/// asset hiç denenmez (yükleme hatası ve konsol gürültüsü olmaz). Yeni görsel eklenince adı buraya da yazılır;
+/// test klasörle bu kümenin birebir aynı olduğunu denetler.
+const availableStepScenes = <String>{
+  '01-park-el-freni',
+  '02-motor-bekleme-soguma',
+  '05-yag-kapagi-ekleme',
+  '06-silecek-olcme',
+  '09-silecek-yeni-tak',
+  '13-lastik-basinc-olcum',
+  '17-polen-filtre-degisim',
+  '18-kabin-fan-kontrol',
+  '19-hava-filtre-kutusu',
+  '21-antifriz-genlesme-kabi',
+  '22-cam-suyu-haznesi',
+  '25-akuler-takviye-baglanti',
+  '29-gosterge-bakim-sifirla',
+  '30-multimedya-bluetooth-usb',
+};
+
+/// Adım için hazır bir yerel asset fotoğrafı varsa yolunu döndürür; yoksa `null`.
 String? stepVisualAsset(String? guideSlug, int? stepNo) {
   if (guideSlug == null || stepNo == null) return null;
   final scene = bundledStepVisuals['$guideSlug/$stepNo'];
-  return scene == null ? null : 'assets/steps/$scene.webp';
+  if (scene == null || !availableStepScenes.contains(scene)) return null;
+  return 'assets/steps/$scene.webp';
 }
 
 /// Adım görseli: önce yerel asset fotoğrafı, yoksa Supabase Storage (Lottie/SVG/foto),
