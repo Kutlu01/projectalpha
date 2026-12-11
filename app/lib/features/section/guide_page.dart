@@ -84,7 +84,7 @@ class _GuideBody extends StatelessWidget {
         const SizedBox(height: 24),
         Text('Adımlar', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
-        for (final s in guide.steps) ...[_StepCard(step: s), const SizedBox(height: 14)],
+        for (final s in guide.steps) ...[_StepCard(guideSlug: guide.slug, step: s), const SizedBox(height: 14)],
       ],
     );
   }
@@ -129,8 +129,9 @@ class _SafetyBox extends StatelessWidget {
 }
 
 class _StepCard extends StatelessWidget {
-  const _StepCard({required this.step});
+  const _StepCard({required this.guideSlug, required this.step});
 
+  final String guideSlug;
   final GuideStep step;
 
   @override
@@ -163,7 +164,12 @@ class _StepCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            StepVisual(media: step.media, supabaseUrl: AppConfig.supabaseUrl),
+            StepVisual(
+              media: step.media,
+              supabaseUrl: AppConfig.supabaseUrl,
+              guideSlug: guideSlug,
+              stepNo: step.stepNo,
+            ),
             const SizedBox(height: 12),
             ReadableText(step.bodyMd),
             if (warning != null && warning.isNotEmpty) ...[

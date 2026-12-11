@@ -28,12 +28,14 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
   YearOption? _year;
   EngineRef? _engine;
   final _km = TextEditingController();
+  final _yearlyKm = TextEditingController(text: '15.000');
   final _plate = TextEditingController();
   bool _saving = false;
 
   @override
   void dispose() {
     _km.dispose();
+    _yearlyKm.dispose();
     _plate.dispose();
     super.dispose();
   }
@@ -71,6 +73,7 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
               km: _kmValue!,
               kmUpdatedAt: now,
               plate: _plateEmpty ? null : _plateValue,
+              yearlyKm: parseKm(_yearlyKm.text) ?? 15000,
             ),
           );
     } on Object {
@@ -231,6 +234,18 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
             errorText: kmError,
           ),
           onChanged: (_) => setState(() {}),
+        ),
+        gap,
+        TextField(
+          controller: _yearlyKm,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9., ]'))],
+          decoration: const InputDecoration(
+            labelText: 'Yılda yaklaşık kaç km?',
+            helperText: 'Bakım hatırlatıcısı için. Bilmiyorsanız 15.000 kalabilir.',
+            prefixIcon: Icon(Icons.calendar_month_outlined),
+            suffixText: 'km',
+          ),
         ),
         gap,
         TextField(

@@ -326,6 +326,39 @@ void main() {
       expect(await db.jsonSorgu("select version from guide where slug = 'motor-yagi-seviye-kontrolu'"), 1);
     });
 
+    test('buyuk arac agaci marka partileri halinde ayri islemlerle yazilir', () async {
+      final tek = await testDb('icerik_yayin_tek', seed: false);
+      final parcali = await testDb('icerik_yayin_parti', seed: false);
+      final a = await yayinla(tek, gercek);
+      final b = await yayinla(parcali, gercek, partiSiniri: 1);
+      expect('begin;'.allMatches(a.sql).length, 1);
+      // Sınır 1 bayt: motor aileleri, her marka ve son işlem ayrı partide.
+      final partiler = 'begin;'.allMatches(b.sql).length;
+      expect(partiler, gercek.araclar.markalar.where((m) => m.yayinda).length + 2);
+      const ozet =
+          "select jsonb_build_object('release', get_content_release(), 'motor', (select count(*) from engine), "
+          "'spec', (select count(*) from spec), 'sync', (select count(*) from content_sync), "
+          "'katalog', md5(get_catalog()::text))";
+      expect(await parcali.jsonSorgu(ozet), await tek.jsonSorgu(ozet));
+      expect(await parcali.jsonSorgu('select get_content_release()'), 1);
+    });
+
+    test('partili yayinda sonradan release degisirse surum artmaz', () async {
+      final db = await testDb('icerik_yayin_parti_yaris', seed: false);
+      var n = 0;
+      final araya = _ArayaGiren(db, () async {
+        if (++n == 2) await db.uygula("insert into content_release (note) values ('başka yayın');");
+      });
+      await expectLater(
+        yayinla(araya, gercek, partiSiniri: 1),
+        throwsA(
+          isA<HedefHatasi>().having((e) => e.mesaj, 'mesaj', contains('yayın sırasında içerik değişti')),
+        ),
+      );
+      expect(await db.jsonSorgu('select get_content_release()'), 1);
+      expect(await db.jsonSorgu('select count(*) from content_sync'), 0);
+    });
+
     test('kuru calistirma veritabanini degistirmez', () async {
       final db = await testDb('icerik_yayin_kuru', seed: false);
       final s = await yayinla(db, gercek, kuru: true);
@@ -408,4 +441,20 @@ void main() {
       expect(await db.jsonSorgu("select count(*) from guide where slug = 'motor-yagi-seviye-kontrolu'"), 1);
     });
   });
+}
+
+/// Her `uygula` çağrısından önce [once]'ı çalıştıran hedef (yarış durumunu taklit eder).
+class _ArayaGiren implements Hedef {
+  _ArayaGiren(this.ic, this.once);
+  final Hedef ic;
+  final Future<void> Function() once;
+  @override
+  String get ad => ic.ad;
+  @override
+  Future<Object?> jsonSorgu(String sql) => ic.jsonSorgu(sql);
+  @override
+  Future<void> uygula(String sql) async {
+    await once();
+    await ic.uygula(sql);
+  }
 }

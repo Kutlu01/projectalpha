@@ -17,6 +17,50 @@ uygulanir:
   - motor_ailesi: FIRE14
   - motor_ailesi: M15A
   - motor_ailesi: 2ZR
+  - motor_ailesi: TSI10
+  - motor_ailesi: TSI15
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: TGDI10
+  - motor_ailesi: MPI12
+  - motor_ailesi: H4M
+  - motor_ailesi: B4D
+  - motor_ailesi: EB2
+  - motor_ailesi: DV5
+  - motor_ailesi: L15T
+  - motor_ailesi: K4M
+  - motor_ailesi: GSE15
+  - motor_ailesi: HYB15
+  - motor_ailesi: HYB16
+  - motor_ailesi: PHEV15
+  - motor_ailesi: D4D24
+  - motor_ailesi: TSI12
+  - motor_ailesi: TSI14
+  - motor_ailesi: ECOBOOST10
+  - motor_ailesi: ECOBOOST15
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: TIVCT15
+  - motor_ailesi: MPI10
+  - motor_ailesi: MPI14
+  - motor_ailesi: MPI16
+  - motor_ailesi: TGDI16
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: A14NET
+  - motor_ailesi: L15Z
+  - motor_ailesi: L15HEV
+  - motor_ailesi: DIGT10
+  - motor_ailesi: EPOWER15
+  - motor_ailesi: R9M
+  - motor_ailesi: ACT16
+  - motor_ailesi: PT15T
+  - motor_ailesi: B48T16
+  - motor_ailesi: B47
+  - motor_ailesi: M264
+  - motor_ailesi: ETEC12
+  - motor_ailesi: TGDI15
 aletler:
   - Temiz bez
   - İş eldiveni
@@ -34,6 +78,6 @@ adimlar:
     metin: "Seviye MIN'e yakın ya da altındaysa araç kılavuzunda belirtilen özellikteki yağdan **az miktarda** ekleyip tekrar ölçün. MAX'ın üzerine çıkmayın. Seviye sık sık düşüyorsa ustaya gösterin."
     uyari: "Fazla yağ da motora zarar verir."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 32b7546cd89ac586
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 0d13f97a212196a2

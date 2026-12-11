@@ -19,6 +19,11 @@ class VehicleProfile {
     required this.km,
     required this.kmUpdatedAt,
     this.plate,
+    this.yearlyKm,
+    this.lastServiceDate,
+    this.lastServiceKm,
+    this.lastInspectionDate,
+    this.registrationDate,
   });
 
   factory VehicleProfile.fromJson(Map<String, dynamic> j) {
@@ -36,7 +41,17 @@ class VehicleProfile {
       km: req(j, 'km'),
       kmUpdatedAt: updated,
       plate: opt(j, 'plate'),
+      yearlyKm: opt(j, 'yearly_km'),
+      lastServiceDate: _tarih(j, 'last_service_date'),
+      lastServiceKm: opt(j, 'last_service_km'),
+      lastInspectionDate: _tarih(j, 'last_inspection_date'),
+      registrationDate: _tarih(j, 'registration_date'),
     );
+  }
+
+  static DateTime? _tarih(Map<String, dynamic> j, String k) {
+    final s = opt<String>(j, k);
+    return s == null ? null : DateTime.tryParse(s);
   }
 
   final String id;
@@ -50,6 +65,15 @@ class VehicleProfile {
   final int km;
   final DateTime kmUpdatedAt;
   final String? plate;
+
+  // Hatırlatıcı bilgileri (isteğe bağlı; yalnız cihazda).
+  final int? yearlyKm;
+  final DateTime? lastServiceDate;
+  final int? lastServiceKm;
+  final DateTime? lastInspectionDate;
+
+  /// Hiç muayene olmamış araç için ilk tescil tarihi.
+  final DateTime? registrationDate;
 
   String get title => '$brand $generation · $engineName';
   String get subtitle => '$year · ${formatKm(km)}';
@@ -66,6 +90,11 @@ class VehicleProfile {
     'km': km,
     'km_updated_at': kmUpdatedAt.toIso8601String(),
     'plate': plate,
+    'yearly_km': yearlyKm,
+    'last_service_date': lastServiceDate?.toIso8601String(),
+    'last_service_km': lastServiceKm,
+    'last_inspection_date': lastInspectionDate?.toIso8601String(),
+    'registration_date': registrationDate?.toIso8601String(),
   };
 
   VehicleProfile copyWith({int? km, DateTime? kmUpdatedAt}) => VehicleProfile(
@@ -80,6 +109,37 @@ class VehicleProfile {
     km: km ?? this.km,
     kmUpdatedAt: kmUpdatedAt ?? this.kmUpdatedAt,
     plate: plate,
+    yearlyKm: yearlyKm,
+    lastServiceDate: lastServiceDate,
+    lastServiceKm: lastServiceKm,
+    lastInspectionDate: lastInspectionDate,
+    registrationDate: registrationDate,
+  );
+
+  /// Hatırlatıcı bilgilerinin hepsini verilen değerlerle değiştirir (verilmeyen alan silinir).
+  VehicleProfile withReminder({
+    int? yearlyKm,
+    DateTime? lastServiceDate,
+    int? lastServiceKm,
+    DateTime? lastInspectionDate,
+    DateTime? registrationDate,
+  }) => VehicleProfile(
+    id: id,
+    engineSlug: engineSlug,
+    brand: brand,
+    model: model,
+    generation: generation,
+    year: year,
+    engineName: engineName,
+    bodyType: bodyType,
+    km: km,
+    kmUpdatedAt: kmUpdatedAt,
+    plate: plate,
+    yearlyKm: yearlyKm,
+    lastServiceDate: lastServiceDate,
+    lastServiceKm: lastServiceKm,
+    lastInspectionDate: lastInspectionDate,
+    registrationDate: registrationDate,
   );
 }
 

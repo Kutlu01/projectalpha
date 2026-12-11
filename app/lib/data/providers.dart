@@ -87,6 +87,52 @@ class Garage extends AsyncNotifier<GarageState> {
   Future<void> setActive(String id) =>
       _mutate((s) => s.vehicles.any((e) => e.id == id) ? GarageState(vehicles: s.vehicles, activeId: id) : s);
 
+  Future<void> _update(String id, VehicleProfile Function(VehicleProfile v) f) => _mutate(
+    (s) => GarageState(vehicles: [for (final v in s.vehicles) v.id == id ? f(v) : v], activeId: s.activeId),
+  );
+
+  Future<void> updateReminderInfo(
+    String id, {
+    int? yearlyKm,
+    DateTime? lastServiceDate,
+    int? lastServiceKm,
+    DateTime? lastInspectionDate,
+    DateTime? registrationDate,
+  }) => _update(
+    id,
+    (v) => v.withReminder(
+      yearlyKm: yearlyKm,
+      lastServiceDate: lastServiceDate,
+      lastServiceKm: lastServiceKm,
+      lastInspectionDate: lastInspectionDate,
+      registrationDate: registrationDate,
+    ),
+  );
+
+  /// Son bakımı [today] olarak kaydeder; km verilmezse aracın güncel km'si yazılır.
+  Future<void> markServiceDone(String id, DateTime today, {int? km}) => _update(
+    id,
+    (v) => v.withReminder(
+      yearlyKm: v.yearlyKm,
+      lastServiceDate: DateTime(today.year, today.month, today.day),
+      lastServiceKm: km ?? v.km,
+      lastInspectionDate: v.lastInspectionDate,
+      registrationDate: v.registrationDate,
+    ),
+  );
+
+  /// Son muayeneyi [today] olarak kaydeder.
+  Future<void> markInspectionDone(String id, DateTime today) => _update(
+    id,
+    (v) => v.withReminder(
+      yearlyKm: v.yearlyKm,
+      lastServiceDate: v.lastServiceDate,
+      lastServiceKm: v.lastServiceKm,
+      lastInspectionDate: DateTime(today.year, today.month, today.day),
+      registrationDate: v.registrationDate,
+    ),
+  );
+
   Future<void> updateKm(String id, int km) => _mutate(
     (s) => GarageState(
       vehicles: [

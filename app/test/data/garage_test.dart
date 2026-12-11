@@ -104,4 +104,43 @@ void main() {
     await c.read(agreementAcceptedProvider.notifier).accept();
     expect((await SharedPreferences.getInstance()).getBool('agreement_v1'), isTrue);
   });
+
+  test('eski kayit (hatirlatici alani yok) okunur, yeni alanlar gidis-donus', () {
+    final eski = vehicle('a').toJson()
+      ..remove('yearly_km')
+      ..remove('last_service_date');
+    expect(VehicleProfile.fromJson(eski).lastServiceDate, isNull);
+    final yeni = vehicle('a').withReminder(
+      yearlyKm: 12000,
+      lastServiceDate: DateTime(2026, 5, 1),
+      lastServiceKm: 40000,
+      lastInspectionDate: DateTime(2025, 3, 2),
+      registrationDate: DateTime(2021, 3, 2),
+    );
+    final geri = VehicleProfile.fromJson(yeni.toJson());
+    expect(
+      [
+        geri.yearlyKm,
+        geri.lastServiceDate,
+        geri.lastServiceKm,
+        geri.lastInspectionDate,
+        geri.registrationDate,
+      ],
+      [12000, DateTime(2026, 5, 1), 40000, DateTime(2025, 3, 2), DateTime(2021, 3, 2)],
+    );
+    expect(geri.withReminder(yearlyKm: 12000).lastServiceDate, isNull);
+  });
+
+  test('bakim ve muayene yapildi kaydi', () async {
+    final c = container();
+    await c.read(garageProvider.future);
+    await c.read(garageProvider.notifier).add(vehicle('a', km: 61000));
+    await c.read(garageProvider.notifier).markServiceDone('a', DateTime(2026, 12, 5));
+    await c.read(garageProvider.notifier).markInspectionDone('a', DateTime(2026, 12, 6));
+    final v = c.read(garageProvider).value!.vehicles.single;
+    expect(
+      [v.lastServiceDate, v.lastServiceKm, v.lastInspectionDate],
+      [DateTime(2026, 12, 5), 61000, DateTime(2026, 12, 6)],
+    );
+  });
 }

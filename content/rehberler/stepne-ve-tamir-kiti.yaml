@@ -1,6 +1,6 @@
 slug: stepne-ve-tamir-kiti
 durum: onaylandi
-inceleme_notu: "Araçlarda (Clio, Megane, Egea, Corolla) stepne/kit donanımı ve kriko kaldırma noktaları kılavuzdan teyit edilmeli."
+inceleme_notu: "Stepne/kit donanımı ve kriko kaldırma noktaları araca göre değişir; kılavuzdan teyit edilmeli."
 kategori: tamir-yuruyen
 baslik: "Patlak lastik: stepne ya da tamir kiti"
 ozet: "Lastik patladığında güvenle durun, aracınızda stepne mi yoksa tamir kiti mi olduğunu öğrenin ve kullanın."
@@ -9,11 +9,7 @@ sure_dk: 30
 kendin_yap: true
 guvenlik: "Trafiğin aktığı tarafta çalışmayın. Kendinizi güvende hissetmiyorsanız yol yardımını arayın."
 uygulanir:
-  - nesil: renault/clio/clio-5
-  - nesil: renault/clio/clio-4
-  - nesil: renault/megane/megane-4
-  - nesil: fiat/egea/egea
-  - nesil: toyota/corolla/corolla-e210
+  - hepsi: true
 aletler:
   - İş eldiveni
   - ad: Reflektör (üçgen)
@@ -36,6 +32,6 @@ adimlar:
   - baslik: "Lastikçiye gidin"
     metin: "İnce (yedek tipi) stepnelerde hız sınırı üzerinde yazar. İlk fırsatta lastikçiye gidin ve bijon sıkılığını kontrol ettirin."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 4ee62867d71e9e6f
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 11b3d4e3fb6fc8c7

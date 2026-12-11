@@ -43,6 +43,8 @@ dependencies:
   google_mobile_ads: ^9.2.0
   flutter_svg: ^2.5.1
   lottie: ^3.8.2
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +70,7 @@ flutter:
   assets:
     - assets/silhouettes/
     - assets/lights/
+    - assets/steps/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

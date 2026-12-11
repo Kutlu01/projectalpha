@@ -12,6 +12,10 @@ import 'features/tamir/warning_light_page.dart';
 import 'features/vehicle_home/vehicle_home_page.dart';
 import 'features/garage/garage_page.dart';
 import 'features/garage/vehicle_add_page.dart';
+import 'features/reminders/reminder_scheduler.dart';
+import 'features/reminders/reminder_service.dart';
+import 'features/about/about_page.dart';
+import 'features/reminders/reminders_page.dart';
 import 'ui/theme.dart';
 
 const _onboarding = {'/welcome', '/agreement'};
@@ -34,10 +38,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       final accepted = ref.read(agreementAcceptedProvider);
       final garage = ref.read(garageProvider);
       final loc = state.matchedLocation;
-      if (accepted.isLoading || garage.isLoading) return loc == '/splash' ? null : '/splash';
+      // Yüklenirken istenen sayfa (ör. bildirimden /reminders) "to" ile saklanır, sonra oraya dönülür.
+      if (accepted.isLoading || garage.isLoading) {
+        return loc == '/splash' ? null : Uri(path: '/splash', queryParameters: {'to': state.uri.toString()}).toString();
+      }
       if (accepted.value != true) return _onboarding.contains(loc) ? null : '/welcome';
       if (garage.value?.active == null) return loc == '/vehicle/add' ? null : '/vehicle/add';
-      if (loc == '/splash' || _onboarding.contains(loc)) return '/';
+      if (loc == '/splash') {
+        final to = state.uri.queryParameters['to'];
+        return to != null && to.startsWith('/') && to != '/splash' && !_onboarding.contains(to) ? to : '/';
+      }
+      if (_onboarding.contains(loc)) return '/';
       return null;
     },
     routes: [
@@ -62,6 +73,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/light/:code',
         builder: (_, s) => WarningLightPage(code: s.pathParameters['code']!),
       ),
+      GoRoute(path: '/reminders', builder: (_, _) => const RemindersPage()),
+      GoRoute(path: '/about', builder: (_, _) => const AboutPage()),
       GoRoute(
         path: '/diagnosis/:slug',
         builder: (_, s) => DiagnosisPage(slug: s.pathParameters['slug']!),
@@ -75,6 +88,8 @@ class ProjectAlphaApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(reminderSyncProvider);
+    ref.watch(reminderInitProvider);
     return MaterialApp.router(
       title: 'ProjectAlpha',
       debugShowCheckedModeBanner: false,
@@ -82,6 +97,18 @@ class ProjectAlphaApp extends ConsumerWidget {
       darkTheme: buildDarkTheme(),
       themeMode: ThemeMode.system,
       routerConfig: ref.watch(routerProvider),
+      locale: const Locale('tr'),
+      supportedLocales: const [Locale('tr')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
     );
   }
 }
+
+/// Bildirim sistemini başlatır; bildirime dokunulunca payload'daki sayfaya gider.
+final reminderInitProvider = FutureProvider<void>((ref) async {
+  try {
+    await ref.read(reminderSchedulerProvider).init((payload) => ref.read(routerProvider).go(payload));
+  } on Object catch (e) {
+    debugPrint('Bildirimler başlatılamadı: $e');
+  }
+});

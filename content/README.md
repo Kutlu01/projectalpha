@@ -28,9 +28,47 @@ dart run bin/icerik.dart yayinla --hedef yerel|canli [--kuru] [--sil]
 - `kontrol --yayin`: yalnız yayını engelleyecek hataları gösterir (onaylı öğelerdeki ve ortak dosyalardaki hatalar). Taslaktaki eksikler geçer. CI kontrolü olarak kullanılabilir; hata varsa 1 ile çıkar.
 - `onayla`: `durum: onaylandi`, tarih ve içerik özetini (`ozet_hash`) yazar. Onaydan sonra içerik değişirse öğe
   yeniden onay bekler. `durum`, `onay`, `kaynaklar` ve `inceleme_notu` değişikliği onayı bozmaz.
-- `yayinla`: yalnızca onaylı öğeleri yazar, tek işlemde. Dosyadan kaldırılan öğeleri ancak `--sil` ile siler.
+- `yayinla`: yalnızca onaylı öğeleri yazar. Araç ağacı büyükse marka partileri hâlinde ayrı işlemlerle yazılır
+  (aşağıdaki "Canlı veritabanı sınırları"na bakın); yayın kaydı ve içerik sürümü son işlemde yazılır. Dosyadan
+  kaldırılan öğeleri ancak `--sil` ile siler.
   `--kuru` hiçbir şey yazmadan SQL'i gösterir. Canlı yetki `SUPABASE_ACCESS_TOKEN` ortam değişkeninden okunur (bulut
   oturumunda proxy ekler).
+
+## Canlı veritabanı sınırları
+
+Canlı Supabase projesi en küçük sunucu boyutundadır (NANO). Yayın Management API ile gider
+(`POST /v1/projects/{ref}/database/query`). 11 Aralık 2026'da 47 marka / 891 modellik ağaç (7,5 MB SQL) tek işlemde
+gönderildi. İstek 2 dakikada kesildi, veritabanı ~10 dakika yanıt vermedi ve uygulama "internet hatası" gösterdi.
+Bunun tekrarlanmaması için:
+
+- **İstek boyu:** API tek istekte ~3-4 MB üstünü `413` ile reddeder. `CanliHedef` ~1 MB'ı aşan bir işlemi
+  `content_publish_chunk` tablosuna parça parça yükler, sonra tek işlemde uygular. Bu tablo yalnız service_role'e
+  açıktır.
+- **İstek süresi:** Cloudflare her isteği **~120 saniyede keser** (`524`). Sunucuda işlem sürerken veritabanı
+  kilitlenebilir. Bu yüzden araç ağacı ~300 KB'lık marka partilerine bölünür (`yayinPartileri`, `partiSiniri`).
+  NANO'da parti başına birkaç saniye sürer; 31 partilik tam yayın ~1 dk 40 sn sürdü.
+  - Partiler upsert'tir, yeniden çalıştırılabilir.
+  - İçerik sürümü yalnız son işlemde artar. Yarıda kalan bir yayında istemciler eski ağacı kullanmaya devam eder;
+    aynı komut yeniden çalıştırılınca yayın tamamlanır.
+- **Kurallar:**
+  - Canlıya tek seferde büyük SQL elle (`curl` ile) göndermeyin, `statement_timeout`'u yükseltmeyin. Her zaman
+    `yayinla --hedef canli` kullanın.
+  - Büyük bir içerik değişikliğinden önce `yayinla --hedef yerel` ile süreyi ölçün. Yerelde ~5 sn'yi aşan tek bir
+    işlem varsa canlıya göndermeden önce bölün. NANO, bu bulut makinesinden kat kat yavaştır: tam ağaç yerelde psql ile
+    3 sn sürdü, canlıda tek işlemde 2 dakikayı aştı.
+  - Yeni bir tablo ya da yavaş bir sorgu eklerseniz `get_catalog` süresini canlıda ölçün. Şu an ~1,5 sn ve
+    ~100 KB (gzip). Uygulamanın indirme zaman aşımı 30 sn'dir.
+- **Kilitlenirse:**
+  - Sağlık durumunu okuyun:
+    `GET https://api.supabase.com/v1/projects/{ref}/health?services=db&services=rest`
+  - `Connection terminated due to connection timeout` yanıtı sürdükçe yeni sorgu göndermeyin; işlem bitince ya da
+    geri alınınca kendiliğinden düzelir. Panelde hata görünmeyebilir.
+  - Düzelmezse proje sahibi panelden **Restart project** yapar. Yarım işlem geri alınır, veri kaybolmaz.
+  - Ardından `select count(*) from content_publish_chunk` ile kalan parçaları kontrol edin. 1 günden eski parçalar
+    sonraki yayında silinir.
+- **Şema değişikliği:** yeni migration `supabase/migrations/` altına eklenir ve `bash scripts/test_db.sh` ile denenir.
+  Sonra Management API ile canlıya uygulanır ve `supabase_migrations.schema_migrations` tablosuna kaydedilir.
+  Canlıya şema değişikliği proje sahibinin onayıyla yapılır.
 
 ## Dosyalar
 
@@ -87,6 +125,23 @@ guvenlik?`
   bulunur.
 - Ağaçta durum alanı yoktur. Yarım bir aracı yayına sokmamak için o düğüme `yayinda: false` yazılır.
 - Motor slug'ı kullanıcıların garajında saklanır. **Yayınlanmış bir motorun slug'ını değiştirmeyin.**
+
+## Açık Kaynak Referans Veritabanı (`tools/kaynak-veri`)
+
+Yeni araç ağacı (`araclar.yaml`) veya arıza akışı (`belirtiler/*.yaml`) taslağı hazırlarken harici kurulum gerektirmeyen yerel SQLite veritabanından yararlanabilirsiniz:
+
+```bash
+python3 tools/kaynak-veri/sorgula.py ozet
+python3 tools/kaynak-veri/sorgula.py modeller --marka mercedes-benz
+python3 tools/kaynak-veri/sorgula.py ilk100
+python3 tools/kaynak-veri/sorgula.py arac --marka hyundai --model i20 --yaml
+python3 tools/kaynak-veri/sorgula.py ev --marka tesla --model model-y
+python3 tools/kaynak-veri/sorgula.py obd P0420 --yaml
+python3 tools/kaynak-veri/sorgula.py filtre --marka toyota --model corolla --yil 2020
+```
+
+- Ayrıntılar ve SQLite tablo şeması için [`tools/kaynak-veri/README.md`](../tools/kaynak-veri/README.md), lisans/atıf kuralları için [`tools/kaynak-veri/LISANSLAR.md`](../tools/kaynak-veri/LISANSLAR.md) dosyasına bakın.
+- Bu veritabanından alınan tork, lastik ölçüsü ve yakıt deposu değerlerinde `kaynak:` alanı otomatik doldurulur; **motor yağı viskozitesi, onay kodu, yağ miktarı ve bakım aralığı** için mutlaka üretici kılavuzu/kataloğundan doğrulanmış kaynak yazılmalıdır.
 
 ## Yazım kuralları (taslak yazan Claude için)
 

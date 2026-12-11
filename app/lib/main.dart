@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/config.dart';
 import 'features/ads/ads_service.dart';
+import 'features/reminders/reminder_scheduler.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,7 +36,10 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: [adsServiceProvider.overrideWithValue(ads)],
+      overrides: [
+        adsServiceProvider.overrideWithValue(ads),
+        reminderSchedulerProvider.overrideWithValue(LocalReminderScheduler()),
+      ],
       child: const ProjectAlphaApp(),
     ),
   );

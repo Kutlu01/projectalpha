@@ -10,7 +10,6 @@ import '../../ui/plate_badge.dart';
 import '../../ui/theme.dart';
 import '../../ui/vehicle_silhouette.dart';
 import '../ads/ads_service.dart';
-import '../ads/banner_slot.dart';
 import '../common/retry_view.dart';
 import 'km_update_dialog.dart';
 
@@ -37,18 +36,17 @@ class VehicleHomePage extends ConsumerWidget {
           ),
           ListenableBuilder(
             listenable: ads,
-            builder: (context, _) => ads.privacyOptionsRequired
-                ? PopupMenuButton<void>(
-                    tooltip: 'Diğer',
-                    itemBuilder: (_) => [
-                      PopupMenuItem(onTap: ads.showPrivacyOptions, child: const Text('Reklam tercihleri')),
-                    ],
-                  )
-                : const SizedBox.shrink(),
+            builder: (context, _) => PopupMenuButton<void>(
+              tooltip: 'Diğer',
+              itemBuilder: (_) => [
+                PopupMenuItem(onTap: () => context.push('/about'), child: const Text('Hakkında')),
+                if (ads.privacyOptionsRequired)
+                  PopupMenuItem(onTap: ads.showPrivacyOptions, child: const Text('Reklam tercihleri')),
+              ],
+            ),
           ),
         ],
       ),
-      bottomNavigationBar: const BannerSlot(),
       // Araç silinirken (yönlendirici araç eklemeye geçene kadar) boş gövde.
       body: vehicle == null
           ? const SizedBox.shrink()
@@ -68,6 +66,18 @@ class VehicleHomePage extends ConsumerWidget {
                     child: Center(child: CircularProgressIndicator()),
                   ),
                 },
+                const SizedBox(height: 14),
+                Card(
+                  key: const Key('reminders-button'),
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    leading: const Icon(Icons.notifications_outlined),
+                    title: const Text('Hatırlatıcılar', style: TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: const Text('Bakım ve muayene zamanı'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/reminders'),
+                  ),
+                ),
               ],
             ),
     );

@@ -136,4 +136,82 @@ void main() {
     final h = CanliHedef(ref: 'abc', token: 't', istemci: MockClient((_) async => http.Response('{}', 401)));
     expect(h.uygula('select 1'), throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isFalse)));
   });
+
+  group('buyuk yayin parcali gider', () {
+    final parcaRe = RegExp(
+      r"^insert into content_publish_chunk \(yayin_id, sira, sql\) values \('([0-9a-f]+)', (\d+), '(.*)'\);$",
+      dotAll: true,
+    );
+    final govde = [for (var i = 0; i < 40; i++) "insert into x values ($i, 'o''nun');"].join('\n');
+    final sql = 'begin;\n$govde\ncommit;\n';
+
+    test('parcalar sinirin altinda yuklenir, son istek tek islemde uygular', () async {
+      final sorgular = <String>[];
+      final h = CanliHedef(
+        ref: 'abc',
+        token: 't',
+        parcaSiniri: 300,
+        istemci: MockClient((r) async {
+          sorgular.add((jsonDecode(r.body) as Map)['query'] as String);
+          return http.Response('[]', 201);
+        }),
+      );
+      await h.uygula(sql);
+      final parcalar = sorgular.where(parcaRe.hasMatch).toList();
+      expect(parcalar.length, greaterThan(1));
+      final kimlikler = {for (final q in parcalar) parcaRe.firstMatch(q)!.group(1)};
+      expect(kimlikler, hasLength(1));
+      final id = kimlikler.single!;
+      final birlesik = [for (final q in parcalar) parcaRe.firstMatch(q)!.group(3)!.replaceAll("''", "'")]
+          .join();
+      expect(birlesik.trim(), govde);
+      for (final q in parcalar) {
+        expect(utf8.encode(jsonEncode({'query': q})).length, lessThanOrEqualTo(300 + 400));
+      }
+      final son = sorgular.last;
+      expect(son, startsWith('begin;'));
+      expect(son, contains('execute'));
+      expect(son, contains("yayin_id = '$id'"));
+      expect(son, contains('<> ${parcalar.length}'));
+      expect(son, contains("delete from content_publish_chunk where yayin_id = '$id'"));
+      expect(son.trimRight(), endsWith('commit;'));
+    });
+
+    test('parca yuklenemezse canli degismez: belirsiz degil, temizlik yapilir', () async {
+      final sorgular = <String>[];
+      var n = 0;
+      final h = CanliHedef(
+        ref: 'abc',
+        token: 't',
+        parcaSiniri: 300,
+        istemci: MockClient((r) async {
+          final q = (jsonDecode(r.body) as Map)['query'] as String;
+          sorgular.add(q);
+          if (parcaRe.hasMatch(q) && ++n == 2) return http.Response('{"message":"boom"}', 500);
+          return http.Response('[]', 201);
+        }),
+      );
+      await expectLater(
+        h.uygula(sql),
+        throwsA(isA<HedefHatasi>().having((e) => e.belirsiz, 'belirsiz', isFalse)),
+      );
+      expect(sorgular.any((q) => q.contains('execute')), isFalse);
+      expect(sorgular.last, startsWith('delete from content_publish_chunk where yayin_id ='));
+    });
+
+    test('begin/commit olmayan buyuk SQL reddedilir', () async {
+      var istek = 0;
+      final h = CanliHedef(
+        ref: 'abc',
+        token: 't',
+        parcaSiniri: 300,
+        istemci: MockClient((_) async {
+          istek++;
+          return http.Response('[]', 201);
+        }),
+      );
+      await expectLater(h.uygula(govde), throwsA(isA<HedefHatasi>()));
+      expect(istek, 0);
+    });
+  });
 }

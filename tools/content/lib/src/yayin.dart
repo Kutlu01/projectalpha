@@ -166,6 +166,14 @@ String _medyaKorumasi(String? yol) => yol == null
 String _medyaId(String? yol) => yol == null ? 'null' : '(select id from media where path = ${sqlMetin(yol)})';
 
 String _aracAgaciSql(Araclar a) {
+  final s = StringBuffer(_aileSql(a));
+  for (final b in a.markalar.where((x) => x.yayinda)) {
+    s.write(_markaSql(b));
+  }
+  return s.toString();
+}
+
+String _aileSql(Araclar a) {
   final s = StringBuffer('-- araç ağacı\n');
   for (final f in a.aileler) {
     s.writeln(
@@ -173,43 +181,46 @@ String _aracAgaciSql(Araclar a) {
       '${sqlMetin(f.yakit)}) on conflict (code) do update set name = excluded.name, fuel = excluded.fuel;',
     );
   }
-  for (final b in a.markalar.where((x) => x.yayinda)) {
+  return s.toString();
+}
+
+String _markaSql(Marka b) {
+  final s = StringBuffer();
+  s.writeln(
+    'insert into brand (slug, name, sort) values (${sqlMetin(b.slug)}, ${sqlMetin(b.ad)}, ${b.sira}) '
+    'on conflict (slug) do update set name = excluded.name, sort = excluded.sort;',
+  );
+  for (final m in b.modeller.where((x) => x.yayinda)) {
     s.writeln(
-      'insert into brand (slug, name, sort) values (${sqlMetin(b.slug)}, ${sqlMetin(b.ad)}, ${b.sira}) '
-      'on conflict (slug) do update set name = excluded.name, sort = excluded.sort;',
+      'insert into model (brand_id, slug, name, sort) select id, ${sqlMetin(m.slug)}, ${sqlMetin(m.ad)}, '
+      '${m.sira} from brand where slug = ${sqlMetin(b.slug)} '
+      'on conflict (brand_id, slug) do update set name = excluded.name, sort = excluded.sort;',
     );
-    for (final m in b.modeller.where((x) => x.yayinda)) {
+    final modelId = kapsamIdSql(Kapsam(KapsamTuru.model, '${b.slug}/${m.slug}', 0));
+    for (final n in m.nesiller.where((x) => x.yayinda)) {
       s.writeln(
-        'insert into model (brand_id, slug, name, sort) select id, ${sqlMetin(m.slug)}, ${sqlMetin(m.ad)}, '
-        '${m.sira} from brand where slug = ${sqlMetin(b.slug)} '
-        'on conflict (brand_id, slug) do update set name = excluded.name, sort = excluded.sort;',
+        'insert into generation (model_id, slug, name, year_from, year_to, body_types) values ($modelId, '
+        '${sqlMetin(n.slug)}, ${sqlMetin(n.ad)}, ${n.yilBaslangic}, ${sqlSayi(n.yilBitis)}, ${sqlDizi(n.govde)}) '
+        'on conflict (model_id, slug) do update set name = excluded.name, year_from = excluded.year_from, '
+        'year_to = excluded.year_to, body_types = excluded.body_types;',
       );
-      final modelId = kapsamIdSql(Kapsam(KapsamTuru.model, '${b.slug}/${m.slug}', 0));
-      for (final n in m.nesiller.where((x) => x.yayinda)) {
+      final nesilId = kapsamIdSql(Kapsam(KapsamTuru.nesil, '${b.slug}/${m.slug}/${n.slug}', 0));
+      for (final e in n.motorlar.where((x) => x.yayinda)) {
+        final aile = kapsamIdSql(Kapsam(KapsamTuru.motorAilesi, e.aile, 0));
         s.writeln(
-          'insert into generation (model_id, slug, name, year_from, year_to, body_types) values ($modelId, '
-          '${sqlMetin(n.slug)}, ${sqlMetin(n.ad)}, ${n.yilBaslangic}, ${sqlSayi(n.yilBitis)}, ${sqlDizi(n.govde)}) '
-          'on conflict (model_id, slug) do update set name = excluded.name, year_from = excluded.year_from, '
-          'year_to = excluded.year_to, body_types = excluded.body_types;',
+          'insert into engine (generation_id, engine_family_id, slug, display_name, power_hp, transmission) '
+          'values ($nesilId, $aile, ${sqlMetin(e.slug)}, ${sqlMetin(e.ad)}, ${sqlSayi(e.gucHp)}, '
+          '${sqlMetin(e.sanziman)}) on conflict (slug) do update set generation_id = excluded.generation_id, '
+          'engine_family_id = excluded.engine_family_id, display_name = excluded.display_name, '
+          'power_hp = excluded.power_hp, transmission = excluded.transmission;',
         );
-        final nesilId = kapsamIdSql(Kapsam(KapsamTuru.nesil, '${b.slug}/${m.slug}/${n.slug}', 0));
-        for (final e in n.motorlar.where((x) => x.yayinda)) {
-          final aile = kapsamIdSql(Kapsam(KapsamTuru.motorAilesi, e.aile, 0));
+        final motorId = kapsamIdSql(Kapsam(KapsamTuru.motor, e.slug, 0));
+        s.writeln('delete from spec where engine_id = $motorId;');
+        for (final d in e.degerler) {
           s.writeln(
-            'insert into engine (generation_id, engine_family_id, slug, display_name, power_hp, transmission) '
-            'values ($nesilId, $aile, ${sqlMetin(e.slug)}, ${sqlMetin(e.ad)}, ${sqlSayi(e.gucHp)}, '
-            '${sqlMetin(e.sanziman)}) on conflict (slug) do update set generation_id = excluded.generation_id, '
-            'engine_family_id = excluded.engine_family_id, display_name = excluded.display_name, '
-            'power_hp = excluded.power_hp, transmission = excluded.transmission;',
+            'insert into spec (engine_id, key, value, unit, source_note) values ($motorId, '
+            '${sqlMetin(d.anahtar)}, ${sqlMetin(d.deger)}, ${sqlMetin(d.birim)}, ${sqlMetin(d.kaynak)});',
           );
-          final motorId = kapsamIdSql(Kapsam(KapsamTuru.motor, e.slug, 0));
-          s.writeln('delete from spec where engine_id = $motorId;');
-          for (final d in e.degerler) {
-            s.writeln(
-              'insert into spec (engine_id, key, value, unit, source_note) values ($motorId, '
-              '${sqlMetin(d.anahtar)}, ${sqlMetin(d.deger)}, ${sqlMetin(d.birim)}, ${sqlMetin(d.kaynak)});',
-            );
-          }
         }
       }
     }
@@ -336,16 +347,11 @@ String _belirtiSql(Belirti b) {
 }
 
 /// Plandaki değişiklikleri tek işlemde uygulayan SQL.
-String yayinSql(IcerikDeposu depo, YayinPlani plan) {
+String yayinSql(IcerikDeposu depo, YayinPlani plan, {bool aracAgaciYazildi = false}) {
   final yaz = plan.yazilacak.toSet();
   final s = StringBuffer('begin;\n');
-  s.writeln(
-    _do(
-      "begin if get_content_release() <> ${plan.release} then "
-      "raise exception 'yayın sırasında içerik değişti; yeniden deneyin'; end if; end",
-    ),
-  );
-  if (yaz.contains('arac_agaci/hepsi')) s.writeln(_aracAgaciSql(depo.araclar));
+  s.writeln(_releaseKontrolu(plan));
+  if (yaz.contains('arac_agaci/hepsi') && !aracAgaciYazildi) s.writeln(_aracAgaciSql(depo.araclar));
   if (yaz.contains('aletler/hepsi')) s.writeln(_aletlerSql(depo.aletler));
   for (final r in depo.rehberler) {
     if (yaz.contains('rehber/${r.slug}')) s.writeln(_rehberSql(r, depo.araclar));
@@ -388,6 +394,38 @@ String yayinSql(IcerikDeposu depo, YayinPlani plan) {
   return s.toString();
 }
 
+String _releaseKontrolu(YayinPlani plan) => _do(
+  "begin if get_content_release() <> ${plan.release} then "
+  "raise exception 'yayın sırasında içerik değişti; yeniden deneyin'; end if; end",
+);
+
+/// Yayını sırayla uygulanacak işlemlere böler. Araç ağacı [partiSiniri] baytı aşarsa marka gruplarına
+/// ayrılır: her grup kendi işleminde yazılır (upsert, yeniden çalıştırılabilir), son işlem geri kalan öğeleri,
+/// yayın kaydını ve içerik sürümünü yazar. Sürüm yalnız sonda arttığı için istemciler yarım ağacı indirmez.
+/// Küçük sunucuda tek dev işlem bağlantı zaman aşımına takıldığı için gereklidir.
+List<String> yayinPartileri(IcerikDeposu depo, YayinPlani plan, {int partiSiniri = 300000}) {
+  if (!plan.yazilacak.contains('arac_agaci/hepsi')) return [yayinSql(depo, plan)];
+  final a = depo.araclar;
+  final markalar = [for (final b in a.markalar.where((x) => x.yayinda)) _markaSql(b)];
+  final aile = _aileSql(a);
+  final toplam = aile.length + markalar.fold<int>(0, (t, m) => t + m.length);
+  if (toplam <= partiSiniri) return [yayinSql(depo, plan)];
+  final kontrol = _releaseKontrolu(plan);
+  final partiler = <String>[];
+  var buf = StringBuffer(aile);
+  void kapat() {
+    partiler.add('begin;\n$kontrol\n$buf\ncommit;\n');
+    buf = StringBuffer();
+  }
+
+  for (final m in markalar) {
+    if (buf.isNotEmpty && buf.length + m.length > partiSiniri) kapat();
+    buf.write(m);
+  }
+  if (buf.isNotEmpty) kapat();
+  return [...partiler, yayinSql(depo, plan, aracAgaciYazildi: true)];
+}
+
 /// Yayından sonra anon rolüyle her motorun gördüğü rehber sayısını ve sürümü okur.
 /// Management API bu biçimde de son SELECT'in sonucunu döner ve rol `anon` olur (canlıda denendi).
 const dogrulamaSql =
@@ -422,6 +460,7 @@ Future<YayinSonucu> yayinla(
   bool sil = false,
   List<Bulgu> yuklemeBulgulari = const [],
   String? dogrulama,
+  int partiSiniri = 300000,
 }) async {
   final yukleme = yuklemeBulgulari.where((b) => b.seviye == Seviye.hata).toList();
   if (yukleme.isNotEmpty) {
@@ -462,18 +501,27 @@ Future<YayinSonucu> yayinla(
       }
     }
   }
-  final sql = yayinSql(depo, plan);
+  final partiler = yayinPartileri(depo, plan, partiSiniri: partiSiniri);
+  final sql = partiler.join('\n');
   if (kuru) return YayinSonucu(plan, sql, null);
   if (plan.degisiklikVar || plan.eslesen.isNotEmpty || plan.ozetler.isNotEmpty) {
-    try {
-      await hedef.uygula(sql);
-    } on HedefHatasi catch (e) {
-      if (!e.belirsiz) rethrow;
-      throw HedefHatasi(
-        'yayının sonucu bilinmiyor (${e.mesaj}); uygulanmış olabilir. '
-        'Durumu görmek için --kuru ile yeniden çalıştırın.',
-        belirsiz: true,
-      );
+    for (var i = 0; i < partiler.length; i++) {
+      try {
+        await hedef.uygula(partiler[i]);
+      } on HedefHatasi catch (e) {
+        // Önceki partiler araç ağacını kısmen yazmış olabilir; sürüm artmadığı için istemciler etkilenmez
+        // ve aynı yayın yeniden çalıştırılınca kaldığı yerden tamamlanır.
+        final kismi = i > 0
+            ? ' Araç ağacının ${partiler.length - 1} partisinden $i tanesi yazıldı; '
+                  'sürüm artmadı, yayını yeniden çalıştırın.'
+            : '';
+        if (!e.belirsiz) throw HedefHatasi('${e.mesaj}$kismi');
+        throw HedefHatasi(
+          'yayının sonucu bilinmiyor (${e.mesaj}); uygulanmış olabilir.$kismi '
+          'Durumu görmek için --kuru ile yeniden çalıştırın.',
+          belirsiz: true,
+        );
+      }
     }
   }
   try {
