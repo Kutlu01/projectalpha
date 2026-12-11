@@ -1,0 +1,30 @@
+slug: dpf-uyarisi
+durum: taslak
+baslik: "Dizel partikül filtresi (DPF) uyarısı ya da güç kaybı"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://github.com/foerbsnavi/OBDex (P2002, P2463, CC0-1.0)"
+inceleme_notu: "Rejenerasyon sürüşü üreticiye göre değişir; araca özel hız/süre yazılmadı, kılavuza yönlendirildi."
+akis:
+  soru: "Araç dizel mi ve göstergede ne görüyorsunuz?"
+  cevaplar:
+    - etiket: "Yalnız DPF/partikül filtresi ışığı yanıyor, araç normal gidiyor"
+      kontrol: "Filtrede is birikmiştir; genellikle kısa şehir içi yolculuklardan olur. Kullanım kılavuzunuzdaki temizleme (rejenerasyon) sürüşünü uygulayın: trafiğin uygun olduğu bir yolda, kurallara uyarak bir süre sabit hızla gidin. Işık sönmezse ustaya gösterin. Uyarı yanarken aracı uzun süre rölantide bırakmayın."
+    - etiket: "DPF ışığıyla birlikte motor arıza ışığı da yandı, çekiş azaldı"
+      kontrol: "Motor kendini korumak için gücü kısıtlamış olabilir (acil durum modu). **Sert gaz vermeyin,** aracı sakin sürerek servise götürün. Filtre ağır tıkanmış ya da basınç sensörü arızalı olabilir; zorla temizleme servis cihazıyla yapılır."
+      ustaya_git: true
+    - etiket: "Egzozdan yoğun siyah duman çıkıyor"
+      kontrol: "Filtre çatlamış, sökülmüş ya da başka bir yakıt/hava sorunu olabilir. Bu durum muayeneden kalmanıza da yol açar. Aracı ustaya gösterin."
+      ustaya_git: true
+    - etiket: "Yanık kokusu ya da egzoz çevresinden duman var"
+      kontrol: "**Aracı güvenli bir yerde durdurun, motoru kapatın ve araçtan uzaklaşın.** Egzoz aşırı ısınmış olabilir; kuru ot üzerinde park etmeyin. Soğuduktan sonra ustaya çekiciyle götürün."
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Hangi ışıklar yandı?"
+    ipucu: "DPF, motor arıza, ön ısıtma (bobin) ışığı"
+  - etiket: "Aracı genelde nasıl kullanıyorsunuz?"
+    ipucu: "Kısa şehir içi mi, uzun yol mu?"
+  - etiket: "Güç kaybı var mı?"
+    ipucu: "Araç belli bir devrin üstüne çıkmıyor mu?"
+  - etiket: "Son yağ değişiminde hangi yağ kullanıldı?"
+    ipucu: "DPF'li dizellerde düşük küllü (low SAPS) yağ gerekir"

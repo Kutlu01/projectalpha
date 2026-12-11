@@ -31,6 +31,41 @@ motor_aileleri:
     ad: 1.8 Hybrid
     yakit: hibrit
 
+  # 2. dalga (yayinda: false) aileleri; kısa iç kodlar. Kod değil, ad ekranda görünür.
+  - kod: TSI10
+    ad: 1.0 TSI
+    yakit: benzin
+  - kod: TSI15
+    ad: 1.5 TSI
+    yakit: benzin
+  - kod: TDI16
+    ad: 1.6 TDI
+    yakit: dizel
+  - kod: TDI20
+    ad: 2.0 TDI
+    yakit: dizel
+  - kod: TGDI10
+    ad: 1.0 T-GDi
+    yakit: benzin
+  - kod: MPI12
+    ad: 1.2 MPi
+    yakit: benzin
+  - kod: H4M
+    ad: 1.6 SCe
+    yakit: benzin
+  - kod: B4D
+    ad: 1.0 SCe
+    yakit: benzin
+  - kod: EB2
+    ad: 1.2 PureTech
+    yakit: benzin
+  - kod: DV5
+    ad: 1.5 BlueHDi
+    yakit: dizel
+  - kod: L15T
+    ad: 1.5 VTEC Turbo
+    yakit: benzin
+
 markalar:
   - slug: renault
     ad: Renault
@@ -54,6 +89,10 @@ markalar:
                   - anahtar: yag_onay
                     deger: "RN17"
                     kaynak: https://cdn.group.renault.com/ren/ua/2025/09/08/motor-oil-catalog.pdf.asset.pdf/58fd2c4229.pdf
+                  - anahtar: tork
+                    deger: "260"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: renault-clio-5-10tce-100
                 ad: 1.0 TCe 100 hp
                 aile: H4D
@@ -63,6 +102,10 @@ markalar:
                   - anahtar: yag_onay
                     deger: "RN17"
                     kaynak: https://cdn.group.renault.com/ren/ua/2025/09/08/motor-oil-catalog.pdf.asset.pdf/58fd2c4229.pdf
+                  - anahtar: tork
+                    deger: "160"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
           - slug: clio-4
             ad: Clio 4
             yil_baslangic: 2012
@@ -78,11 +121,24 @@ markalar:
                   - anahtar: yag_onay
                     deger: "RN0720"
                     kaynak: https://cdn.group.renault.com/ren/ua/2025/09/08/motor-oil-catalog.pdf.asset.pdf/58fd2c4229.pdf
+                  - anahtar: tork
+                    deger: "220"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+                  - anahtar: yakit_deposu
+                    deger: "45"
+                    birim: L
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: renault-clio-4-09tce-90
                 ad: 0.9 TCe 90 hp
                 aile: H4B
                 guc_hp: 90
                 sanziman: manuel
+                degerler:
+                  - anahtar: yakit_deposu
+                    deger: "45"
+                    birim: L
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
       - slug: megane
         ad: Megane
         sira: 2
@@ -97,6 +153,11 @@ markalar:
                 aile: K9K
                 guc_hp: 110
                 sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "260"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: renault-megane-4-13tce-140
                 ad: 1.3 TCe 140 hp
                 aile: H5H
@@ -129,16 +190,30 @@ markalar:
                     deger: "12"
                     birim: ay
                     kaynak: https://araclo.com/vehicles/fiat-egea-1.3-multijet
+                  - anahtar: tork
+                    deger: "200"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: fiat-egea-16mjt-120
                 ad: 1.6 Multijet 120 hp
                 aile: MJT16
                 guc_hp: 120
                 sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "320"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
               - slug: fiat-egea-14fire-95
                 ad: 1.4 Fire 95 hp
                 aile: FIRE14
                 guc_hp: 95
                 sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "127"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
   - slug: toyota
     ad: Toyota
     sira: 3
@@ -178,3 +253,333 @@ markalar:
                     deger: "12"
                     birim: ay
                     kaynak: https://www.carsguide.com.au/car-advice/q-and-a/what-oil-does-a-toyota-corolla-take-89379
+                  - anahtar: tork
+                    deger: "142"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+                  - anahtar: yakit_deposu
+                    deger: "43.2"
+                    birim: L
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+
+  # ---- 2. dalga iskeleti (yayinda: false). Kaynak: tools/kaynak-veri (gor3a/vehicle-makes-models).
+  # Yağ ve bakım aralığı değerleri üretici kılavuzuyla doğrulanınca eklenecek.
+  - slug: volkswagen
+    ad: Volkswagen
+    sira: 4
+    yayinda: false
+    modeller:
+      - slug: golf
+        ad: Golf
+        sira: 1
+        nesiller:
+          - slug: golf-8
+            ad: Golf 8
+            yil_baslangic: 2020
+            govde: [hatchback]
+            motorlar:
+              - slug: volkswagen-golf-8-10etsi-110
+                ad: 1.0 eTSI 110 hp
+                aile: TSI10
+                guc_hp: 110
+                sanziman: otomatik
+              - slug: volkswagen-golf-8-15etsi-150
+                ad: 1.5 eTSI 150 hp
+                aile: TSI15
+                guc_hp: 150
+                sanziman: otomatik
+                degerler:
+                  - anahtar: tork
+                    deger: "250"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: volkswagen-golf-8-20tdi-115
+                ad: 2.0 TDI 115 hp
+                aile: TDI20
+                guc_hp: 115
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "300"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+      - slug: polo
+        ad: Polo
+        sira: 2
+        nesiller:
+          - slug: polo-6
+            ad: Polo 6
+            yil_baslangic: 2017
+            govde: [hatchback]
+            motorlar:
+              - slug: volkswagen-polo-6-10tsi-95
+                ad: 1.0 TSI 95 hp
+                aile: TSI10
+                guc_hp: 95
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "175"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: volkswagen-polo-6-10tsi-110
+                ad: 1.0 TSI 110 hp
+                aile: TSI10
+                guc_hp: 110
+                sanziman: otomatik
+                degerler:
+                  - anahtar: tork
+                    deger: "200"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: volkswagen-polo-6-16tdi-95
+                ad: 1.6 TDI 95 hp
+                aile: TDI16
+                guc_hp: 95
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "250"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+  - slug: hyundai
+    ad: Hyundai
+    sira: 5
+    yayinda: false
+    modeller:
+      - slug: i20
+        ad: i20
+        sira: 1
+        nesiller:
+          - slug: i20-3
+            ad: i20 (3. nesil)
+            yil_baslangic: 2020
+            govde: [hatchback]
+            # Türkiye üretimi 1.4 MPi 100 hp veritabanında yok; kılavuzdan eklenecek.
+            motorlar:
+              - slug: hyundai-i20-3-10tgdi-100
+                ad: 1.0 T-GDi 100 hp
+                aile: TGDI10
+                guc_hp: 100
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "172"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: hyundai-i20-3-10tgdi-100-dct
+                ad: 1.0 T-GDi 100 hp DCT
+                aile: TGDI10
+                guc_hp: 100
+                sanziman: otomatik
+                degerler:
+                  - anahtar: tork
+                    deger: "172"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: hyundai-i20-3-12mpi-84
+                ad: 1.2 MPi 84 hp
+                aile: MPI12
+                guc_hp: 84
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "118"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+  - slug: dacia
+    ad: Dacia
+    sira: 6
+    yayinda: false
+    modeller:
+      - slug: duster
+        ad: Duster
+        sira: 1
+        nesiller:
+          - slug: duster-2
+            ad: Duster 2
+            yil_baslangic: 2018
+            govde: [suv]
+            motorlar:
+              - slug: dacia-duster-2-16sce-115
+                ad: 1.6 SCe 115 hp
+                aile: H4M
+                guc_hp: 115
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "156"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: dacia-duster-2-13tce-130
+                ad: 1.3 TCe 130 hp
+                aile: H5H
+                guc_hp: 130
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "240"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: dacia-duster-2-15dci-110
+                ad: 1.5 dCi 110 hp
+                aile: K9K
+                guc_hp: 110
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "260"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: dacia-duster-2-15dci-115
+                ad: 1.5 Blue dCi 115 hp
+                aile: K9K
+                guc_hp: 115
+                sanziman: manuel
+      - slug: sandero
+        ad: Sandero
+        sira: 2
+        nesiller:
+          - slug: sandero-3
+            ad: Sandero 3
+            yil_baslangic: 2021
+            govde: [hatchback]
+            motorlar:
+              - slug: dacia-sandero-3-10sce-65
+                ad: 1.0 SCe 65 hp
+                aile: B4D
+                guc_hp: 65
+                sanziman: manuel
+              - slug: dacia-sandero-3-10tce-90
+                ad: 1.0 TCe 90 hp
+                aile: H4D
+                guc_hp: 90
+                sanziman: manuel
+              - slug: dacia-sandero-3-10tce-90-cvt
+                ad: 1.0 TCe 90 hp CVT
+                aile: H4D
+                guc_hp: 90
+                sanziman: cvt
+  - slug: opel
+    ad: Opel
+    sira: 7
+    yayinda: false
+    modeller:
+      - slug: corsa
+        ad: Corsa
+        sira: 1
+        nesiller:
+          - slug: corsa-f
+            ad: Corsa F
+            yil_baslangic: 2019
+            govde: [hatchback]
+            motorlar:
+              - slug: opel-corsa-f-12-75
+                ad: 1.2 75 hp
+                aile: EB2
+                guc_hp: 75
+                sanziman: manuel
+              - slug: opel-corsa-f-12t-100
+                ad: 1.2 Turbo 100 hp
+                aile: EB2
+                guc_hp: 100
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "205"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: opel-corsa-f-12t-130
+                ad: 1.2 Turbo 130 hp
+                aile: EB2
+                guc_hp: 130
+                sanziman: otomatik
+                degerler:
+                  - anahtar: tork
+                    deger: "230"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: opel-corsa-f-15d-102
+                ad: 1.5 Dizel 102 hp
+                aile: DV5
+                guc_hp: 102
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "250"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+  - slug: peugeot
+    ad: Peugeot
+    sira: 8
+    yayinda: false
+    modeller:
+      - slug: 2008
+        ad: 2008
+        sira: 1
+        nesiller:
+          - slug: 2008-2
+            ad: 2008 (2. nesil)
+            yil_baslangic: 2020
+            govde: [suv]
+            motorlar:
+              - slug: peugeot-2008-2-12pt-100
+                ad: 1.2 PureTech 100 hp
+                aile: EB2
+                guc_hp: 100
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "205"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: peugeot-2008-2-12pt-130
+                ad: 1.2 PureTech 130 hp
+                aile: EB2
+                guc_hp: 130
+                sanziman: otomatik
+                degerler:
+                  - anahtar: tork
+                    deger: "230"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: peugeot-2008-2-15hdi-110
+                ad: 1.5 BlueHDi 110 hp
+                aile: DV5
+                guc_hp: 110
+                sanziman: manuel
+                degerler:
+                  - anahtar: tork
+                    deger: "250"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"
+              - slug: peugeot-2008-2-15hdi-130
+                ad: 1.5 BlueHDi 130 hp
+                aile: DV5
+                guc_hp: 130
+                sanziman: otomatik
+  - slug: honda
+    ad: Honda
+    sira: 9
+    yayinda: false
+    modeller:
+      - slug: civic
+        ad: Civic
+        sira: 1
+        nesiller:
+          - slug: civic-11
+            ad: Civic (11. nesil)
+            yil_baslangic: 2021
+            govde: [sedan]
+            # Türkiye satışındaki önceki nesil 1.6 i-VTEC veritabanında yok; kılavuzdan eklenecek.
+            motorlar:
+              - slug: honda-civic-11-15t-180
+                ad: 1.5 VTEC Turbo 180 hp
+                aile: L15T
+                guc_hp: 180
+                sanziman: cvt
+                degerler:
+                  - anahtar: tork
+                    deger: "240"
+                    birim: Nm
+                    kaynak: "https://github.com/gor3a/vehicle-makes-models (ODbL-1.0)"

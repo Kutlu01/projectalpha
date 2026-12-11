@@ -36,14 +36,14 @@ class VehicleHomePage extends ConsumerWidget {
           ),
           ListenableBuilder(
             listenable: ads,
-            builder: (context, _) => ads.privacyOptionsRequired
-                ? PopupMenuButton<void>(
-                    tooltip: 'Diğer',
-                    itemBuilder: (_) => [
-                      PopupMenuItem(onTap: ads.showPrivacyOptions, child: const Text('Reklam tercihleri')),
-                    ],
-                  )
-                : const SizedBox.shrink(),
+            builder: (context, _) => PopupMenuButton<void>(
+              tooltip: 'Diğer',
+              itemBuilder: (_) => [
+                PopupMenuItem(onTap: () => context.push('/about'), child: const Text('Hakkında')),
+                if (ads.privacyOptionsRequired)
+                  PopupMenuItem(onTap: ads.showPrivacyOptions, child: const Text('Reklam tercihleri')),
+              ],
+            ),
           ),
         ],
       ),

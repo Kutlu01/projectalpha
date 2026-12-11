@@ -73,6 +73,9 @@ void main() {
 
   testWidgets('gerekli değilse "Reklam tercihleri" menüde yok', (tester) async {
     await pumpApp(tester, api: clioApi(), prefs: readyPrefs());
-    expect(find.byTooltip('Diğer'), findsNothing);
+    await tester.tap(find.byTooltip('Diğer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hakkında'), findsOneWidget);
+    expect(find.text('Reklam tercihleri'), findsNothing);
   });
 }

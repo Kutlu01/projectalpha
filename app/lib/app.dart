@@ -14,6 +14,7 @@ import 'features/garage/garage_page.dart';
 import 'features/garage/vehicle_add_page.dart';
 import 'features/reminders/reminder_scheduler.dart';
 import 'features/reminders/reminder_service.dart';
+import 'features/about/about_page.dart';
 import 'features/reminders/reminders_page.dart';
 import 'ui/theme.dart';
 
@@ -73,6 +74,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => WarningLightPage(code: s.pathParameters['code']!),
       ),
       GoRoute(path: '/reminders', builder: (_, _) => const RemindersPage()),
+      GoRoute(path: '/about', builder: (_, _) => const AboutPage()),
       GoRoute(
         path: '/diagnosis/:slug',
         builder: (_, s) => DiagnosisPage(slug: s.pathParameters['slug']!),

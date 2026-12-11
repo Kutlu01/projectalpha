@@ -1,0 +1,34 @@
+slug: egzoz-kukurt-kokusu
+durum: taslak
+baslik: "Egzozdan çürük yumurta kokusu geliyor ya da katalizör uyarısı var"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://github.com/foerbsnavi/OBDex (P0420, CC0-1.0)"
+inceleme_notu: "OBDex P0420 belirti/nedenlerinden özgün yazıldı."
+akis:
+  soru: "Motor arıza (sarı motor şekilli) ışığı nasıl?"
+  cevaplar:
+    - etiket: "Sürekli yanıyor, araç normal gidiyor"
+      kontrol: "Katalizör verimi düşmüş ya da arka oksijen sensörü yanlış ölçüyor olabilir. Acil değildir ama muayeneden kalmanıza neden olabilir. Yağ seviyesini kontrol edin (yağ eksiltmek katalizöre zarar verir) ve ustaya arıza kodunu okutun."
+      rehber: motor-yagi-seviye-kontrolu
+    - etiket: "Yanıp sönüyor ya da motor tekliyor"
+      kontrol: "Ateşleme hatası var; yanmamış yakıt katalizörü aşırı ısıtıp bozabilir. **Yükü azaltın, gaz vermeden sakin sürün ve en kısa sürede durun.** Aracı ustaya götürün; uzun yol yapmayın."
+      ustaya_git: true
+    - etiket: "Işık yok, yalnız koku var"
+      soru: "Koku ne zaman çıkıyor?"
+      cevaplar:
+        - etiket: "Yeni yakıt aldıktan sonra ya da sert hızlanmada"
+          kontrol: "Yakıttaki kükürt kısa süreli koku yapabilir. Farklı bir istasyondan yakıt alıp birkaç gün izleyin. Koku sürerse ustaya söyleyin."
+        - etiket: "Sürekli, araç içine de giriyor"
+          kontrol: "Katalizör ya da egzoz hattında sorun olabilir; egzoz gazı kabine sızıyorsa tehlikelidir. **Camları açarak sürün** ve aracı ustaya gösterin."
+          ustaya_git: true
+    - etiket: "Alttan tıngırtı ve güç kaybı var"
+      kontrol: "Katalizörün içi dağılmış ve egzozu tıkıyor olabilir. Araç giderek güç kaybeder. Aracı ustaya götürün."
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Motor arıza ışığı yanıyor mu, yanıp sönüyor mu?"
+    ipucu: "Varsa okunan arıza kodu (ör. P0420)"
+  - etiket: "Koku ne zaman çıkıyor?"
+    ipucu: "Soğuk çalıştırmada, hızlanırken, sürekli"
+  - etiket: "Araç yağ eksiltiyor mu?"
+    ipucu: "İki yağ değişimi arasında ne kadar tamamladınız?"

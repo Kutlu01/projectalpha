@@ -1,0 +1,34 @@
+slug: fren-abs-uyarisi
+durum: taslak
+baslik: "Fren ya da ABS uyarı ışığı yandı"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://github.com/foerbsnavi/OBDex (C0035 ve diğer tekerlek hız sensörü kodları, CC0-1.0)"
+inceleme_notu: "Fren sistemi: bütün yollar ustaya yönlendirir; kendin yap yok."
+akis:
+  soru: "Hangi ışık yanıyor?"
+  cevaplar:
+    - etiket: "Kırmızı fren ışığı (daire içinde ünlem)"
+      soru: "El freni tamamen indirilmiş mi?"
+      cevaplar:
+        - etiket: "Evet, el freni inik ama ışık yanıyor"
+          kontrol: "Fren hidroliği azalmış ya da fren sisteminde arıza var. **Güvenli bir yerde durun ve aracı kullanmayın.** Motor soğukken kaputu açıp hidrolik haznesine yalnız bakabilirsiniz; seviye MIN altındaysa sızıntı vardır. Hidrolik eklemeyin, aracı çekiciyle ustaya götürün."
+          ustaya_git: true
+        - etiket: "Hayır, el freni çekiliydi"
+          kontrol: "El frenini tamamen indirin. Işık sönüyorsa sorun yoktur. Sönmüyorsa **aracı kullanmayın** ve ustaya başvurun."
+          ustaya_git: true
+    - etiket: "Sarı ABS ışığı yanıyor, fren normal tutuyor"
+      kontrol: "Normal fren çalışır ama ani frende tekerlekler kilitlenebilir; ESP de devre dışı kalmış olabilir. Takip mesafesini artırın, sert frenden kaçının ve aracı kısa sürede ustaya götürün. Genellikle tekerlek hız sensörü ya da kablosudur; ustaya arıza kodunu okutun."
+      ustaya_git: true
+    - etiket: "İki ışık birlikte yanıyor ya da pedal yumuşak/derin"
+      kontrol: "**Hemen güvenli bir yerde durun ve aracı kullanmayın.** Fren sistemi ciddi arızalıdır. Aracı çekiciyle ustaya götürün."
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Hangi ışık ya da ışıklar yandı?"
+    ipucu: "Kırmızı fren, sarı ABS, ESP"
+  - etiket: "Fren pedalı nasıl?"
+    ipucu: "Normal, yumuşak, derine gidiyor, titriyor"
+  - etiket: "Hidrolik seviyesi neydi?"
+    ipucu: "Haznede MIN çizgisinin altında mı?"
+  - etiket: "Yakın zamanda lastik ya da fren işi yapıldı mı?"
+    ipucu: "Sensör kablosu takılmış olabilir"
