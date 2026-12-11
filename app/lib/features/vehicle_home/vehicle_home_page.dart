@@ -10,7 +10,6 @@ import '../../ui/plate_badge.dart';
 import '../../ui/theme.dart';
 import '../../ui/vehicle_silhouette.dart';
 import '../ads/ads_service.dart';
-import '../ads/banner_slot.dart';
 import '../common/retry_view.dart';
 import 'km_update_dialog.dart';
 
@@ -48,7 +47,6 @@ class VehicleHomePage extends ConsumerWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const BannerSlot(),
       // Araç silinirken (yönlendirici araç eklemeye geçene kadar) boş gövde.
       body: vehicle == null
           ? const SizedBox.shrink()

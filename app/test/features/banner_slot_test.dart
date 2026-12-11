@@ -33,7 +33,7 @@ void main() {
     expect(find.byKey(const Key('banner')), findsOneWidget);
   });
 
-  testWidgets('karşılama, sözleşme ve araç eklemede reklam alanı yok; araç ana ekranında var', (
+  testWidgets('karşılama, sözleşme, araç ekleme ve araç ana ekranında reklam yok; Tamir/Bakım sayfasında var', (
     tester,
   ) async {
     final ads = FakeAdsService(canShowAds: true);
@@ -49,6 +49,14 @@ void main() {
     expect(find.byType(BannerSlot), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, api: clioApi(), prefs: readyPrefs(), ads: ads);
+    expect(find.byKey(const Key('banner')), findsNothing);
+    await tester.tap(find.byKey(const Key('section-bakim')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('banner')), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('section-tamir')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('banner')), findsOneWidget);
   });
 
