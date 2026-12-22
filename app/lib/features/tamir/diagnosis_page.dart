@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/km.dart';
 import '../../core/models/vehicle_bundle.dart';
+import '../../data/garage.dart';
 import '../../data/providers.dart';
 import '../../ui/readable_text.dart';
 import '../common/retry_view.dart';
+import '../common/share_text.dart';
 
 /// Arıza tespiti sekmesi: belirti listesi.
 class SymptomList extends ConsumerWidget {
@@ -65,23 +68,48 @@ class DiagnosisPage extends ConsumerWidget {
   }
 }
 
-class _Flow extends StatefulWidget {
+/// Ustaya gönderilecek metin. Plaka bilerek yazılmaz.
+String handoverText(Symptom symptom, List<DiagNode> path, VehicleProfile? vehicle) => [
+  if (vehicle != null) ...['${vehicle.title} (${vehicle.year})', formatKm(vehicle.km), ''],
+  'Şikâyet: ${symptom.title}',
+  for (var i = 1; i < path.length; i++) '${path[i - 1].question ?? ''} ${path[i].answerLabel ?? ''}'.trim(),
+  '',
+  'Ustaya söylenecekler:',
+  for (final h in symptom.handover) '- ${h.label}',
+].join('\n');
+
+class _Flow extends ConsumerStatefulWidget {
   const _Flow({required this.symptom});
 
   final Symptom symptom;
 
   @override
-  State<_Flow> createState() => _FlowState();
+  ConsumerState<_Flow> createState() => _FlowState();
 }
 
-class _FlowState extends State<_Flow> {
-  late DiagNode _node = _root;
+class _FlowState extends ConsumerState<_Flow> {
+  /// Kökten bulunulan soruya kadar geçilen düğümler.
+  late List<DiagNode> _path = [_root];
+
+  DiagNode get _node => _path.last;
 
   DiagNode get _root => widget.symptom.nodes.firstWhere((n) => n.parentId == null);
 
   List<DiagNode> _children(DiagNode n) =>
       widget.symptom.nodes.where((c) => c.parentId == n.id).toList()
         ..sort((a, b) => a.sort.compareTo(b.sort));
+
+  Future<void> _share() async {
+    try {
+      await ref.read(shareTextProvider)(handoverText(widget.symptom, _path, ref.read(activeVehicleProvider)));
+    } on Object catch (e) {
+      debugPrint('Paylaşılamadı: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Paylaşım açılamadı.')));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -113,19 +141,30 @@ class _FlowState extends State<_Flow> {
                   padding: const EdgeInsets.symmetric(horizontal: 18),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
-                onPressed: () => setState(() => _node = c),
+                onPressed: () => setState(() => _path = [..._path, c]),
                 child: Text(c.answerLabel ?? '', style: const TextStyle(fontSize: 16)),
               ),
               const SizedBox(height: 10),
             ],
           ] else
             ..._result(context),
-          if (_node != _root) ...[
+          if (_path.length > 1) ...[
             const SizedBox(height: 12),
-            TextButton.icon(
-              onPressed: () => setState(() => _node = _root),
-              icon: const Icon(Icons.restart_alt),
-              label: const Text('Baştan başla'),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: [
+                TextButton.icon(
+                  onPressed: () => setState(() => _path = _path.sublist(0, _path.length - 1)),
+                  icon: const Icon(Icons.arrow_back),
+                  label: const Text('Önceki soru'),
+                ),
+                TextButton.icon(
+                  onPressed: () => setState(() => _path = [_root]),
+                  icon: const Icon(Icons.restart_alt),
+                  label: const Text('Baştan başla'),
+                ),
+              ],
             ),
           ],
         ],
@@ -183,6 +222,12 @@ class _FlowState extends State<_Flow> {
                 ),
             ],
           ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: _share,
+          icon: const Icon(Icons.share_outlined),
+          label: const Text('Listeyi paylaş'),
         ),
       ],
     ];

@@ -22,9 +22,15 @@ Future<FakeReminderScheduler> openReminders(WidgetTester tester, Map<String, Obj
     {bool permission = true}) async {
   final s = FakeReminderScheduler(permission: permission);
   await pumpApp(tester, api: clioApi(), prefs: prefs, extra: [reminderSchedulerProvider.overrideWithValue(s)]);
-  await tester.tap(find.byKey(const Key('reminders-button')));
+  await openRemindersPage(tester);
   await tester.pumpAndSettle();
   return s;
+}
+
+Future<void> openRemindersPage(WidgetTester tester) async {
+  final b = find.byKey(const Key('reminders-button'));
+  await tester.scrollUntilVisible(b, 200, scrollable: find.byType(Scrollable).first);
+  await tester.tap(b);
 }
 
 Future<Map<String, dynamic>> storedVehicle() async {
@@ -112,7 +118,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('reminders-button')), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'ProjectAlpha'), findsOneWidget);
     // Aynı bildirime ikinci kez dokunmak da sayfayı açar.
     s.onTap!(reminderPayload);
     await tester.pumpAndSettle();
@@ -205,7 +211,7 @@ void main() {
       prefs: readyPrefs(),
       extra: [reminderSchedulerProvider.overrideWithValue(s)],
     );
-    await tester.tap(find.byKey(const Key('reminders-button')));
+    await openRemindersPage(tester);
     await tester.pumpAndSettle();
     expect(find.text('Aracınıza uygun yağ'), findsNothing);
     expect(find.text('Motor yağı değişimi'), findsNothing);

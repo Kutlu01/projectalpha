@@ -80,7 +80,7 @@ void goTo(WidgetTester tester, String location) {
   ProviderScope.containerOf(tester.element(find.byType(ProjectAlphaApp))).read(routerProvider).go(location);
 }
 
-/// Açık menüdeki bir DropdownMenu seçeneğine dokunur.
+/// Araç ekleme sayfasında bir alanı açıp listeden seçer.
 Future<void> pickFrom(WidgetTester tester, String field, String item) async {
   await tester.tap(find.byKey(Key('dd-$field')));
   await tester.pumpAndSettle();

@@ -19,9 +19,12 @@ Widget? specialTab(String categorySlug) => switch (categorySlug) {
 
 /// Tamir ya da Bakım bölümü: kategori sekmeleri ve rehber kartları.
 class SectionPage extends ConsumerWidget {
-  const SectionPage({super.key, required this.section});
+  const SectionPage({super.key, required this.section, this.initialTab});
 
   final String section;
+
+  /// Açılışta seçili olacak kategori; yoksa ilk sekme.
+  final String? initialTab;
 
   String get _title => section == 'bakim' ? 'Bakım' : 'Tamir';
 
@@ -43,8 +46,10 @@ class SectionPage extends ConsumerWidget {
 
   Widget _tabs(BuildContext context, VehicleBundle bundle) {
     final categories = bundle.categoriesIn(section);
+    final ilk = categories.indexWhere((c) => c.slug == initialTab);
     return DefaultTabController(
       length: categories.length,
+      initialIndex: ilk < 0 ? 0 : ilk,
       child: Scaffold(
         appBar: AppBar(
           title: Text(_title),

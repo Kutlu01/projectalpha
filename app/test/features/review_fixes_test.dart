@@ -55,6 +55,29 @@ void main() {
     expect(find.text('Ustaya gidin'), findsOneWidget);
   });
 
+  testWidgets('büyük yazı boyutunda ana sayfa, araç bilgileri, rehber ve seçim listesi taşmaz', (tester) async {
+    disableAnimations(tester);
+    setSmallPhone(tester, textScale: 2.0);
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs(plate: '34 AG 4560'));
+    for (final yer in ['/', '/vehicle-info', '/guide/motor-yagi-seviye-kontrolu', '/search', '/vehicle/add']) {
+      goTo(tester, yer);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: yer);
+      for (var i = 0; i < 6; i++) {
+        final s = find.byType(ListView);
+        if (s.evaluate().isEmpty) break;
+        await tester.drag(s.first, const Offset(0, -400));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: yer);
+      }
+    }
+    await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('dd-brand')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('kayıt yazılamazsa Kaydet tekrar etkinleşir ve hata gösterilir', (tester) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.6;
