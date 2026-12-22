@@ -1,5 +1,5 @@
 slug: ayna-cami-degisimi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.halfords.com/motoring/how-to-guides/how-to-replace-your-mirror-glass.html"
   - "https://uk.haynes.com/de/blogs/tips-tutorials/wing-mirror-replacement-how-to-fit-wing-mirror-glass"
@@ -36,3 +36,7 @@ adimlar:
     metin: "Kabloları yerine takın. Camı yuvasına ortalayın ve **avucunuzla ortasından** eşit bastırarak klik sesini duyun. Kenardan bastırmayın, kırılır."
   - baslik: "Deneyin"
     metin: "Aynayı elektrikle dört yöne oynatın ve ısıtmayı deneyin. Cam oynuyorsa tam oturmamıştır. Motor çalışmıyorsa ustaya gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 775dddf651de9cb9

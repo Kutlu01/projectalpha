@@ -1,5 +1,5 @@
 slug: kis-hazirligi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.resmigazete.gov.tr/eskiler/2025/10/20251004-3.htm (15 Kasım - 15 Nisan)"
   - "https://www.resmigazete.gov.tr/eskiler/2017/04/20170401-14.htm"
@@ -35,3 +35,7 @@ adimlar:
     metin: "Buz kazıyıcı, eldiven, el feneri, takviye kablosu ve gidilecek yere göre zincir bulundurun. Zinciri önceden bir kez deneyin."
   - baslik: "Lastikleri saklayın"
     metin: "Çıkan lastikleri temizleyip serin, kuru ve güneş görmeyen bir yerde saklayın. Hangi tekerlekten çıktığını üzerine yazın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: eea74ef8ae8ed08f

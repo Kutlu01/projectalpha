@@ -1,5 +1,5 @@
 slug: motor-hararet-yapinca
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.rac.co.uk/drive/advice/car-maintenance/car-overheating"
   - "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-engine-coolant"
@@ -87,3 +87,7 @@ adimlar:
     metin: "Motor soğuduktan sonra genleşme kabındaki seviyeye bakın. MIN çizgisinin altındaysa aracınıza uygun soğutma suyuyla tamamlayın. Aracın altında su birikintisi varsa kaçak vardır."
   - baslik: "Yola devam mı, çekici mi?"
     metin: "Su kaçırıyorsa, gösterge yeniden yükseliyorsa ya da nedenini bulamadıysanız aracı çekiciyle ustaya gönderin. Hararetli motorla sürmek silindir kapağı contasını yakabilir."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 45773dd3d164315e

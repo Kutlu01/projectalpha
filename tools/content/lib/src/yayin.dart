@@ -426,12 +426,14 @@ List<String> yayinPartileri(IcerikDeposu depo, YayinPlani plan, {int partiSiniri
   return [...partiler, yayinSql(depo, plan, aracAgaciYazildi: true)];
 }
 
-/// Yayından sonra anon rolüyle her motorun gördüğü rehber sayısını ve sürümü okur.
+/// Yayından sonra anon rolüyle sürümü ve her motor ailesinden bir motorun gördüğü rehber sayısını okur.
+/// Bütün motorlara bakılmaz: 6.800 paket yerelde bir dakikayı aşar, küçük canlı sunucuyu kilitler.
 /// Management API bu biçimde de son SELECT'in sonucunu döner ve rol `anon` olur (canlıda denendi).
 const dogrulamaSql =
     "begin; set local role anon; select jsonb_build_object('release', get_content_release(), "
     "'motorlar', coalesce((select jsonb_object_agg(slug, jsonb_array_length(get_vehicle_bundle(slug)->'guides')) "
-    "from engine), '{}'::jsonb)); rollback;";
+    "from (select distinct on (engine_family_id) slug from engine order by engine_family_id, id) e), "
+    "'{}'::jsonb)); rollback;";
 
 /// Yayına girecek dosyalardaki (araç ağacı, aletler, onayı geçerli öğeler) kontrol hataları.
 List<Bulgu> _yayinDosyasiHatalari(IcerikDeposu depo) {

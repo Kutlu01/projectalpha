@@ -1,5 +1,5 @@
 slug: yuzeysel-cizik-giderme
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://turtlewax.co.uk/blogs/how-to/how-to-use-a-car-paint-scratch-remover"
   - "https://3mcanada.ca/3M/en_CA/auto-repair-ca/how-to/scratch-removal"
@@ -38,3 +38,7 @@ adimlar:
     metin: "Bez ile temizleyin ve üzerine cila ya da boya koruyucu sürün."
   - baslik: "Derin çizikte"
     metin: "Metal görünüyorsa paslanmaması için yüzeyi temizleyip aracın boya kodundaki rötuş boyasıyla ince bir kat kapatın. Görünümü önemliyse boyacıya gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 558bd70fab85f94b

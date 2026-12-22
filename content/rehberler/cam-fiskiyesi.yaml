@@ -1,5 +1,5 @@
 slug: cam-fiskiyesi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.honestjohn.co.uk/askhj/answer/188324/how-do-i-unclog-my-windscreen-washers-"
   - "https://www.carwow.co.uk/news/10427/mot-failures-washer-jet-faults-uk"
@@ -32,3 +32,7 @@ adimlar:
     metin: "Su camın ortasına gelmelidir. Bazı fıskiyeler iğneyle hafifçe döndürülür, bazıları ayarlanmaz; kılavuza bakın."
   - baslik: "Hâlâ gelmiyorsa"
     metin: "Hortum çıkmış ya da pompa bozulmuş olabilir. Aracın önünden cam suyu sızıyorsa hortumu ustaya gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 2cf03c268cf85b20

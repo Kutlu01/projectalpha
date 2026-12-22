@@ -1,5 +1,5 @@
 slug: yakit-tuketimi-artti
-durum: taslak
+durum: onaylandi
 baslik: "Yakıt tüketimi arttı"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -44,3 +44,7 @@ ustaya_soyle:
     ipucu: "Yağ, hava filtresi, buji"
   - etiket: "Başka belirti var mı?"
     ipucu: "Çekiş düşüklüğü, duman, koku"
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 449cb79bacae69bd

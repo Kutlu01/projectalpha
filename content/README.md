@@ -50,6 +50,8 @@ Bunun tekrarlanmaması için:
   - Partiler upsert'tir, yeniden çalıştırılabilir.
   - İçerik sürümü yalnız son işlemde artar. Yarıda kalan bir yayında istemciler eski ağacı kullanmaya devam eder;
     aynı komut yeniden çalıştırılınca yayın tamamlanır.
+- **Doğrulama sorgusu:** Yayından sonra her motor ailesinden yalnız bir motorun paketi okunur. Bütün motorlara bakmak
+  yerelde bir dakikayı aşıyordu; canlıda 120 sn sınırına takılıp veritabanını kilitlerdi.
 - **Kurallar:**
   - Canlıya tek seferde büyük SQL elle (`curl` ile) göndermeyin, `statement_timeout`'u yükseltmeyin. Her zaman
     `yayinla --hedef canli` kullanın.

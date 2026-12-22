@@ -1,5 +1,5 @@
 slug: elektrikli-sarj-olmuyor
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://ownersmanual.kia.com/full_webhelp/CV1/2024/tr_TR/topics/chapter1_9_1.html (planlanan şarj ve konektör kilidi başlıkları)"
   - "https://www.hyundai.com/tr/tr/electrification/owning-an-electric-vehicle/reasons-why/charging.html"
@@ -30,3 +30,7 @@ adimlar:
     metin: "Sigorta ya da kaçak akım rölesi attıysa bir kez kaldırın. Yeniden atıyorsa kullanmayı bırakın ve elektrikçi çağırın. Şarj için uzatma kablosu kullanmayın."
   - baslik: "Yine olmuyorsa"
     metin: "Hiçbir noktada şarj olmuyorsa ya da araçta elektrik sistemi uyarısı varsa yetkili servise gidin. Mesajı ve denediğiniz istasyonları söyleyin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: a4f47a9de048a8d5

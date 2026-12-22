@@ -1,5 +1,5 @@
 slug: ampul-degisimi
-durum: taslak
+durum: onaylandi
 inceleme_notu: "Kapsam bütün araçlara genişletildi (önce yalnız 5 nesildi), Clio 5 cümlesi çıkarıldı, xenon uyarısı eklendi. Yeniden onay ister."
 kategori: tamir-dis-aksam
 baslik: "Ampul değişimi"
@@ -32,6 +32,6 @@ adimlar:
   - baslik: "Deneyin"
     metin: "Kapağı takmadan önce lambayı yakıp deneyin. Çalışıyorsa kapağı sıkıca kapatın; açık kalan kapaktan farın içine nem girer."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 5003b81678878679
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 190ab3f43d1d777c

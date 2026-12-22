@@ -406,6 +406,21 @@ void main() {
       expect(await db.jsonSorgu('select count(*) from symptom'), 0);
     });
 
+    test('dogrulama her motor ailesinden bir motora bakar', () async {
+      // Bütün motorların paketini üretmek küçük canlı sunucuda dakikalar sürer ve veritabanını kilitler.
+      final db = await testDb('icerik_yayin_ornekleme', seed: false);
+      final ilk = ((await yayinla(db, gercek)).dogrulama!['motorlar'] as Map).keys.toSet();
+      await db.uygula(
+        'insert into engine (generation_id, engine_family_id, slug, display_name, transmission) '
+        "select generation_id, engine_family_id, slug || '-ikinci', display_name || ' ikinci', transmission "
+        'from engine;',
+      );
+      final d = await db.jsonSorgu(dogrulamaSql) as Map;
+      final aileler = await db.jsonSorgu('select count(distinct engine_family_id) from engine');
+      expect((d['motorlar'] as Map).keys.toSet(), ilk);
+      expect(ilk, hasLength(aileler as int));
+    });
+
     test('dogrulama okunamazsa yayin uygulandi diye raporlanir', () async {
       final db = await testDb('icerik_yayin_dogrulama', seed: false);
       final s = await yayinla(db, gercek, dogrulama: 'select 1/0');

@@ -1,5 +1,5 @@
 slug: elektrikli-batarya-bakimi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://ownersmanual.kia.com/full_webhelp/SW1K/2026/en_RG/topics/t00006.html"
   - "https://www.skoda-auto.com/emobility/emobility-battery-tips"
@@ -26,3 +26,7 @@ adimlar:
     metin: "Elektrikli araçta kapılar, ekran ve ışıklar küçük bir 12V aküyle çalışır. 12V akü uyarısı yandıysa ya da araç geç açılıyorsa aküyü servise ölçtürün."
   - baslik: "Yıllık kontrolü atlamayın"
     metin: "Yağ değişimi olmasa da batarya soğutma sıvısı, kabin filtresi, lastikler ve frenler periyodik kontrol ister. Bakım aralığı kılavuzda yazar."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: f587e22f63f4967e

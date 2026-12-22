@@ -1,5 +1,5 @@
 slug: sigorta-kontrolu
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://ownersmanual.kia.com/full_webhelp/CV1/2024/tr_TR/topics/chapter9_12.html"
   - "https://www.volvocars.com/tr/support/car/xc40/article/0b56df1a57aeb0b7c0a80151199c4ac2/"
@@ -35,3 +35,7 @@ adimlar:
     uyari: "Daha yüksek amperli sigorta, tel ya da folyo takmayın; kablolar yanabilir."
   - baslik: "Yeniden atarsa"
     metin: "Yeni sigorta da atıyorsa kısa devre vardır. Takmaya devam etmeyin, oto elektrikçiye gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 9e2b9fe8f738ba9e

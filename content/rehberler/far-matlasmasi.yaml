@@ -1,5 +1,5 @@
 slug: far-matlasmasi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.oreillyauto.com/how-to-hub/lighting/headlight-restoration"
   - "https://www.ifixit.com/Guide/How+to+restore+UV+Damaged+Headlights/167522"
@@ -33,3 +33,7 @@ adimlar:
     metin: "**Bu adımı atlamayın.** Koruyucu sürülmezse far birkaç ay içinde yeniden sararır. Setin talimatındaki kuruma süresini bekleyin ve o sırada farı ıslatmayın."
   - baslik: "Işığı kontrol edin"
     metin: "Gece duvara karşı iki farın ışığını karşılaştırın. Biri hâlâ zayıfsa ampulü ya da far ayarını kontrol ettirin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 21b95c2b6d99d0d1

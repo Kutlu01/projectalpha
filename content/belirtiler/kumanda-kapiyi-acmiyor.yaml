@@ -1,5 +1,5 @@
 slug: kumanda-kapiyi-acmiyor
-durum: taslak
+durum: onaylandi
 baslik: "Kumanda kapıyı açmıyor ya da anahtar tanınmıyor"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -35,3 +35,7 @@ ustaya_soyle:
     ipucu: "Yeni pille denediniz mi?"
   - etiket: "Nerede oldu?"
     ipucu: "Belirli bir otoparkta mı, her yerde mi?"
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: db4ac538948ee5bb

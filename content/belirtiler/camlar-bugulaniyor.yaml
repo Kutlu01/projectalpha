@@ -1,5 +1,5 @@
 slug: camlar-bugulaniyor
-durum: taslak
+durum: onaylandi
 baslik: "Camlar sürekli buğulanıyor"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -38,3 +38,7 @@ ustaya_soyle:
     ipucu: "Kalorifer açılınca"
   - etiket: "Soğutma suyu eksiliyor mu?"
     ipucu: "Son ne zaman eklediniz?"
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: df4a480f33eb6552

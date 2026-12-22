@@ -1,5 +1,5 @@
 slug: fren-hidroligi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.ford.com.tr/getmedia/608e9fdd-0e52-4b35-a108-e5272330432f/Fiesta_CE1_periyodik_bakim_kapsami.pdf.aspx (ayrıca Focus 2011-2018 ve EcoSport 11/2017+ belgeleri): her 2 yılda bir"
   - "https://www.renault.com.tr/servis-ve-bakim/fren.html: 4 yılda bir ya da 120.000 km"
@@ -27,3 +27,7 @@ adimlar:
     metin: "Hidrolik, araç az kullanılsa bile süreyle eskir. Aralık markaya göre değişir; kılavuzdaki yılı takip edin."
   - baslik: "Ustadan isteyin"
     metin: "Hidrolikteki nem oranını ölçtürün. Değişimde kılavuzdaki DOT sınıfının kullanılmasını ve sistemin havasının alınmasını isteyin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 683e0a2255ef4593

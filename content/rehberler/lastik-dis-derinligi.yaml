@@ -1,5 +1,5 @@
 slug: lastik-dis-derinligi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.continental-tires.com/tr/tr/tire-knowledge/tread-depth/"
   - "https://www.resmigazete.gov.tr/eskiler/2017/04/20170401-14.htm (madde 6/4: kamyonet, minibüs ve otomobilde kış lastiği diş derinliği 1,6 mm'den az olamaz)"
@@ -29,3 +29,7 @@ adimlar:
     metin: "Yanaktaki DOT kodunun son dört hanesi üretim tarihidir. Örneğin 2324, 2024'ün 23. haftası demektir. Eskiyen lastik dişi derin olsa da sertleşir; kılavuzdaki en yüksek yaşa uyun."
   - baslik: "Hasar arayın"
     metin: "Yanakta şişlik, kesik ya da çatlak varsa o lastikle sürmeyin ve lastikçiye gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: b746f0d213a1068d

@@ -1,5 +1,5 @@
 slug: zift-recine-kus-pisligi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.carwow.co.uk/editorial/owning-a-car/everyday-car-tips/how-to-remove-bird-droppings"
   - "https://www.cars.com/articles/how-to-get-tar-off-a-car-430041"
@@ -36,3 +36,7 @@ adimlar:
     metin: "Bölgeyi şampuanlı suyla yıkayıp durulayın ve kurulayın. Temizlenen yere cila sürün; koruma da silinmiştir."
   - baslik: "İz kaldıysa"
     metin: "Yüzeyde hafif bir iz varsa ince pastayla azaltılabilir. Boya kabarmış ya da rengi değişmişse boyacıya gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: de8875e12572ed5c

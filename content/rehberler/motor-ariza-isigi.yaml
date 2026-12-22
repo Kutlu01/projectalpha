@@ -1,5 +1,5 @@
 slug: motor-ariza-isigi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.continental-tires.com/tr/tr/tire-knowledge/engine-fault-lamp/"
   - "https://www.webtekno.com/motor-ariza-lambasi-neden-yanar-h127386.html"
@@ -81,3 +81,7 @@ adimlar:
     metin: "Kod, bozuk parçayı değil sorunun olduğu bölgeyi gösterir. Yalnızca koda bakarak parça almayın. Kodu silmek de arızayı gidermez; ustanın işine yarayacak kaydı siler."
   - baslik: "Ustaya gösterin"
     metin: "Kodu, ışığın ne zaman yandığını ve araçta fark ettiğiniz değişikliği (titreme, çekiş düşüklüğü, koku) ustaya söyleyin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 6bfa03339999ba24

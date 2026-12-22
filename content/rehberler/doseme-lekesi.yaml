@@ -1,5 +1,5 @@
 slug: doseme-lekesi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.bissell.com/en-us/blog/how-to-clean-car-seat-upholstery/"
   - "https://www.yourmechanic.com/article/how-to-clean-liquid-spills-on-car-upholstery-by-jason-unrau"
@@ -33,3 +33,7 @@ adimlar:
     uyari: "Koltuğu sırılsıklam etmeyin. İçinde ısıtma, ağırlık sensörü ve hava yastığı kabloları olabilir."
   - baslik: "Tam kurutun"
     metin: "Camları aralık bırakın. Kumaş birkaç saatte kurur ama sünger daha uzun sürer; nemli kalırsa kokar."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 0c64da7c16b17a63

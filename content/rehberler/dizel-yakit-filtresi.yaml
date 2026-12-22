@@ -1,5 +1,5 @@
 slug: dizel-yakit-filtresi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://ownersmanual.kia.com/full_webhelp/PU/2024/en_RG/topics/chapter8_14.html"
   - "https://www.ford.com.tr/getmedia/608e9fdd-0e52-4b35-a108-e5272330432f/Fiesta_CE1_periyodik_bakim_kapsami.pdf.aspx (ayrıca Focus 2011-2018 ve EcoSport 11/2017+ belgeleri)"
@@ -36,3 +36,7 @@ adimlar:
     uyari: "Motor çalışırken yakıt borularına dokunmayın; basınçlı yakıt deriyi delebilir."
   - baslik: "Ustadan isteyin"
     metin: "Aracınıza uygun filtre takılmasını, varsa su tahliyesinin yapılmasını ve değişimin bakım kaydına yazılmasını isteyin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 385a0c83bd9ce62e

@@ -1,5 +1,5 @@
 slug: sanziman-yagi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf: DSG'li belirli araçlarda şanzıman yağı değişimi"
   - "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf: otomatik şanzımanda yağ ve filtre değişir"
@@ -75,3 +75,7 @@ adimlar:
     metin: "Her şanzıman kendi onaylı yağını ister. **Genel amaçlı yağ koydurmayın**; yanlış yağ şanzımanı bozar."
   - baslik: "Ustadan isteyin"
     metin: "Yağın kodunu faturaya yazdırın. Filtresi olan şanzımanlarda filtreyi de değiştirtin. Seviye, üreticinin istediği yağ sıcaklığında ölçülmelidir."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 318398ef576ec06d

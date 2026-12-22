@@ -1,5 +1,5 @@
 slug: arac-yikama
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.edmunds.com/how-to/wash-a-car.html"
   - "https://www.cars.com/articles/the-best-way-to-wash-your-car-1420695111006"
@@ -33,3 +33,7 @@ adimlar:
   - baslik: "Kışın altını da yıkatın"
     metin: "Yollara atılan tuz sacı paslandırır. Kış boyunca aracın altını düzenli olarak basınçlı suyla yıkatın."
     uyari: "Kaputun altına ve elektrikli araçta şarj soketine basınçlı su tutmayın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: c9b7bdb8a9dd55a7

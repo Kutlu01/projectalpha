@@ -1,5 +1,5 @@
 slug: vites-zor-geciyor
-durum: taslak
+durum: onaylandi
 baslik: "Vites zor geçiyor ya da debriyaj kaçırıyor"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -45,3 +45,7 @@ ustaya_soyle:
     ipucu: "Tarihi ve kilometresi"
   - etiket: "Koku ya da ses var mı?"
     ipucu: "Yanık kokusu, gıcırtı, vuruntu"
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 9861141a95301dfd

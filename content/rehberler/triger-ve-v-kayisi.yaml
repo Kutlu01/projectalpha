@@ -1,5 +1,5 @@
 slug: triger-ve-v-kayisi
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.ford.com.tr/getmedia/608e9fdd-0e52-4b35-a108-e5272330432f/Fiesta_CE1_periyodik_bakim_kapsami.pdf.aspx (ayrıca Focus 2011-2018 ve EcoSport 11/2017+ belgeleri): triger kayışı motora göre 135.000 km / 4 ya da 9 yıl"
   - "https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf: triger kayışı 'her 120.000 km' grubunda"
@@ -78,3 +78,7 @@ adimlar:
     metin: "Ustaya kayışla birlikte gergi rulmanlarını sorun. Devirdaim (su pompası) kayışla dönüyorsa onu da aynı işte değiştirtmek ikinci bir işçiliği önler."
   - baslik: "Kaydını tutun"
     metin: "Değişim tarihini ve kilometresini bakım kaydınıza yazın, faturayı saklayın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 91d45fb472438044

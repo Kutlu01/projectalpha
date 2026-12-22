@@ -1,5 +1,5 @@
 slug: kucuk-gocuk
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.arabam.com/blog/genel/boyasiz-gocuk-duzeltme-islemi-nedir/"
   - "https://www.araclo.com/kendin-yap/gocuk-duzeltme"
@@ -23,3 +23,7 @@ adimlar:
     metin: "**Boyasız göçük düzeltme** yapan bir usta arayın. Önceki işlerinin fotoğrafını ve boya yapılıp yapılmayacağını sorun; fiyatı işten önce netleştirin."
   - baslik: "Sigortayı düşünün"
     metin: "Dolu ya da park hasarında poliçenizdeki mini onarım hizmetine bakın. Bazı poliçelerde bu hizmet hasarsızlık indirimini etkilemez; sigortanıza sorun."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 84a3a0dab908da81

@@ -1,5 +1,5 @@
 slug: klima-sogutmuyor
-durum: taslak
+durum: onaylandi
 baslik: "Klima soğutmuyor"
 kategori: tamir-ariza-tespiti
 kaynaklar:
@@ -37,3 +37,7 @@ ustaya_soyle:
     ipucu: "Tarihi ve kaç kez yapıldığı"
   - etiket: "Ses ya da koku var mı?"
     ipucu: "Klimayı açınca gelen tık sesi, vızıltı, küf kokusu"
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 4ae18fc8737420a3

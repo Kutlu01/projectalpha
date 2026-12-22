@@ -1,5 +1,5 @@
 slug: klima-kokusu-ve-sogutma
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://www.araclo.com/blog/yaz-sicaginda-arac-klimasi-neden-sogutmuyor-gaz-kompresor-ve-bakim-rehberi"
   - "https://www.turkgun.com/faydali-bilgiler/araba-klimasi-neden-sogutmuyor/391483"
@@ -30,3 +30,7 @@ adimlar:
   - baslik: "Gazı ustaya bırakın"
     metin: "Gaz kendiliğinden bitmez; azaldıysa kaçak vardır. **Kaçak bulunmadan gaz doldurtmayın.** Gaz tipi ve miktarı kaputun altındaki etikette yazar."
     uyari: "Klima gazı basınçlıdır ve cildi dondurur. Evde dolum yapmayın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: f3ec0e4b65d1d3ed

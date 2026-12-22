@@ -1,5 +1,5 @@
 slug: rot-ve-balans
-durum: taslak
+durum: onaylandi
 kaynaklar:
   - "https://mechanicbase.com/suspension/bad-shock-absorber-symptoms/"
   - "https://www.continental-tires.com/tr/tr/tire-knowledge/replacing-tires/"
@@ -28,3 +28,7 @@ adimlar:
     metin: "Rot cihazının ayardan önceki ve sonraki değerlerini gösteren çıktısını isteyin. Değer tutmuyorsa rot başı ya da salıncak gibi bir parça gevşemiş olabilir."
   - baslik: "Beklenmeyecek durum"
     metin: "Titreme aniden başladıysa ya da vuruntu sesi varsa **hemen güvenli bir yerde durun** ve bijonlara bakın. Gevşek bijonla sürmeyin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 612a8c6a8261bca9
