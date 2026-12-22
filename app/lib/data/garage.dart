@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/km.dart';
@@ -19,6 +20,14 @@ class VehicleProfile {
     required this.km,
     required this.kmUpdatedAt,
     this.plate,
+    this.yearlyKm,
+    this.lastServiceDate,
+    this.lastServiceKm,
+    this.lastInspectionDate,
+    this.registrationDate,
+    this.commercial = false,
+    this.serviceIntervalKm,
+    this.serviceIntervalMonths,
   });
 
   factory VehicleProfile.fromJson(Map<String, dynamic> j) {
@@ -36,7 +45,20 @@ class VehicleProfile {
       km: req(j, 'km'),
       kmUpdatedAt: updated,
       plate: opt(j, 'plate'),
+      yearlyKm: opt(j, 'yearly_km'),
+      lastServiceDate: _tarih(j, 'last_service_date'),
+      lastServiceKm: opt(j, 'last_service_km'),
+      lastInspectionDate: _tarih(j, 'last_inspection_date'),
+      registrationDate: _tarih(j, 'registration_date'),
+      commercial: opt<bool>(j, 'commercial') ?? false,
+      serviceIntervalKm: opt(j, 'service_interval_km'),
+      serviceIntervalMonths: opt(j, 'service_interval_months'),
     );
+  }
+
+  static DateTime? _tarih(Map<String, dynamic> j, String k) {
+    final s = opt<String>(j, k);
+    return s == null ? null : DateTime.tryParse(s);
   }
 
   final String id;
@@ -50,6 +72,22 @@ class VehicleProfile {
   final int km;
   final DateTime kmUpdatedAt;
   final String? plate;
+
+  // Hatırlatıcı bilgileri (isteğe bağlı; yalnız cihazda).
+  final int? yearlyKm;
+  final DateTime? lastServiceDate;
+  final int? lastServiceKm;
+  final DateTime? lastInspectionDate;
+
+  /// Hiç muayene olmamış araç için ilk tescil tarihi.
+  final DateTime? registrationDate;
+
+  /// Ticari araç ya da kamyonet: muayenesi her yıldır (hususi otomobilde 3, sonra 2 yıl).
+  final bool commercial;
+
+  /// Kullanıcının kılavuzdan girdiği bakım aralığı; girilmediyse içerikteki değer kullanılır.
+  final int? serviceIntervalKm;
+  final int? serviceIntervalMonths;
 
   String get title => '$brand $generation · $engineName';
   String get subtitle => '$year · ${formatKm(km)}';
@@ -66,9 +104,70 @@ class VehicleProfile {
     'km': km,
     'km_updated_at': kmUpdatedAt.toIso8601String(),
     'plate': plate,
+    'yearly_km': yearlyKm,
+    'last_service_date': lastServiceDate?.toIso8601String(),
+    'last_service_km': lastServiceKm,
+    'last_inspection_date': lastInspectionDate?.toIso8601String(),
+    'registration_date': registrationDate?.toIso8601String(),
+    'commercial': commercial,
+    'service_interval_km': serviceIntervalKm,
+    'service_interval_months': serviceIntervalMonths,
   };
 
-  VehicleProfile copyWith({int? km, DateTime? kmUpdatedAt}) => VehicleProfile(
+  VehicleProfile copyWith({
+    int? km,
+    DateTime? kmUpdatedAt,
+    DateTime? lastServiceDate,
+    int? lastServiceKm,
+    DateTime? lastInspectionDate,
+    bool? commercial,
+  }) => _with(
+    km: km ?? this.km,
+    kmUpdatedAt: kmUpdatedAt ?? this.kmUpdatedAt,
+    yearlyKm: yearlyKm,
+    lastServiceDate: lastServiceDate ?? this.lastServiceDate,
+    lastServiceKm: lastServiceKm ?? this.lastServiceKm,
+    lastInspectionDate: lastInspectionDate ?? this.lastInspectionDate,
+    registrationDate: registrationDate,
+    commercial: commercial ?? this.commercial,
+    serviceIntervalKm: serviceIntervalKm,
+    serviceIntervalMonths: serviceIntervalMonths,
+  );
+
+  /// Hatırlatıcı formundaki bilgilerin hepsini verilen değerlerle değiştirir (verilmeyen alan silinir).
+  VehicleProfile withReminder({
+    int? yearlyKm,
+    DateTime? lastServiceDate,
+    int? lastServiceKm,
+    DateTime? lastInspectionDate,
+    DateTime? registrationDate,
+    int? serviceIntervalKm,
+    int? serviceIntervalMonths,
+  }) => _with(
+    km: km,
+    kmUpdatedAt: kmUpdatedAt,
+    yearlyKm: yearlyKm,
+    lastServiceDate: lastServiceDate,
+    lastServiceKm: lastServiceKm,
+    lastInspectionDate: lastInspectionDate,
+    registrationDate: registrationDate,
+    commercial: commercial,
+    serviceIntervalKm: serviceIntervalKm,
+    serviceIntervalMonths: serviceIntervalMonths,
+  );
+
+  VehicleProfile _with({
+    required int km,
+    required DateTime kmUpdatedAt,
+    required int? yearlyKm,
+    required DateTime? lastServiceDate,
+    required int? lastServiceKm,
+    required DateTime? lastInspectionDate,
+    required DateTime? registrationDate,
+    required bool commercial,
+    required int? serviceIntervalKm,
+    required int? serviceIntervalMonths,
+  }) => VehicleProfile(
     id: id,
     engineSlug: engineSlug,
     brand: brand,
@@ -77,9 +176,17 @@ class VehicleProfile {
     year: year,
     engineName: engineName,
     bodyType: bodyType,
-    km: km ?? this.km,
-    kmUpdatedAt: kmUpdatedAt ?? this.kmUpdatedAt,
+    km: km,
+    kmUpdatedAt: kmUpdatedAt,
     plate: plate,
+    yearlyKm: yearlyKm,
+    lastServiceDate: lastServiceDate,
+    lastServiceKm: lastServiceKm,
+    lastInspectionDate: lastInspectionDate,
+    registrationDate: registrationDate,
+    commercial: commercial,
+    serviceIntervalKm: serviceIntervalKm,
+    serviceIntervalMonths: serviceIntervalMonths,
   );
 }
 
@@ -98,6 +205,19 @@ class GarageState {
   }
 }
 
+/// Araç kayıtlarını okur; bozuk kayıt atlanır, diğer araçlar kalır.
+List<VehicleProfile> parseVehicles(List<dynamic> json) {
+  final out = <VehicleProfile>[];
+  for (final e in json) {
+    try {
+      out.add(VehicleProfile.fromJson(e as Map<String, dynamic>));
+    } on Object catch (hata) {
+      debugPrint('Bozuk araç kaydı atlandı: $hata');
+    }
+  }
+  return out;
+}
+
 class GarageStore {
   static const _listKey = 'garage_v1';
   static const _activeKey = 'garage_active_v1';
@@ -107,12 +227,12 @@ class GarageStore {
     final raw = p.getString(_listKey);
     if (raw == null) return const GarageState();
     try {
-      final list = (jsonDecode(raw) as List<dynamic>)
-          .map((e) => VehicleProfile.fromJson(e as Map<String, dynamic>))
-          .toList(growable: false);
-      return GarageState(vehicles: list, activeId: p.getString(_activeKey));
+      return GarageState(
+        vehicles: parseVehicles(jsonDecode(raw) as List<dynamic>),
+        activeId: p.getString(_activeKey),
+      );
     } on Object {
-      // Bozuk kayıt: boş garajla açılır, kullanıcı aracını yeniden ekler.
+      // Kaydın tamamı okunamıyor: boş garajla açılır, kullanıcı aracını yeniden ekler.
       return const GarageState();
     }
   }

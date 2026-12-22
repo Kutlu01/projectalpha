@@ -59,7 +59,7 @@ void main() {
       scrollable: scroll,
     );
     expect(find.text('Motor sıcaksa parçalara dokunmayın.'), findsOneWidget);
-    expect(find.byKey(const Key('step-placeholder')), findsWidgets);
+    expect(find.byKey(const Key('step-asset-visual')), findsWidgets);
   });
 
   testWidgets("boş kategori (Kozmetik) 'Bu bölüm için içerik hazırlanıyor.'", (tester) async {

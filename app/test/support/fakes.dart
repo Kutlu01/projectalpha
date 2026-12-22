@@ -1,12 +1,16 @@
+import 'package:projectalpha/features/reminders/reminder_scheduler.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:projectalpha/data/content_api.dart';
 import 'package:projectalpha/data/content_store.dart';
 import 'package:projectalpha/features/ads/ads_service.dart';
+import 'package:projectalpha/features/garage/backup.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'dart:io';
+import 'dart:typed_data';
 
 /// test/fixtures altındaki JSON dosyasını okur (scripts/export_fixtures.sh üretir).
 Map<String, dynamic> readFixture(String name) =>
@@ -31,7 +35,11 @@ class FakeContentApi implements ContentApi {
   /// true ise sürüm sorgusu hiç yanıt vermez (asılı kalan bağlantı).
   bool hang = false;
 
+  /// true ise internet vardır ama sunucu hata döndürür (bakım, kota, 5xx).
+  bool serverDown = false;
+
   void _check() {
+    if (serverDown) throw StateError('500 (test)');
     if (offline) throw const SocketException('çevrimdışı (test)');
   }
 
@@ -97,4 +105,72 @@ class FakeAdsService extends AdsService {
 
   @override
   Widget buildBanner() => const SizedBox(height: 50, child: Text('test-banner'));
+}
+
+class ScheduledReminder {
+  ScheduledReminder(this.id, this.at, this.title, this.body, this.payload);
+  final int id;
+  final DateTime at;
+  final String title;
+  final String body;
+  final String payload;
+}
+
+class FakeReminderScheduler implements ReminderScheduler {
+  FakeReminderScheduler({this.permission = true, this.initGate});
+
+  bool permission;
+
+  /// Verilirse bildirim sistemi bu tamamlanana kadar hazır olmaz; önce çağrılan işlemler hata verir.
+  final Completer<void>? initGate;
+  bool ready = false;
+  int cancelAllCount = 0;
+  int permissionRequests = 0;
+  final scheduled = <ScheduledReminder>[];
+  void Function(String payload)? onTap;
+
+  @override
+  Future<void> init(void Function(String payload) onTap) async {
+    this.onTap = onTap;
+    await initGate?.future;
+    ready = true;
+  }
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    return permission;
+  }
+
+  @override
+  Future<void> cancelAll() async {
+    if (!ready && initGate != null) throw StateError('bildirim sistemi hazır değil');
+    cancelAllCount++;
+    scheduled.clear();
+  }
+
+  @override
+  Future<void> schedule(int id, DateTime at, String title, String body, String payload) async =>
+      scheduled.add(ScheduledReminder(id, at, title, body, payload));
+}
+
+/// Dosya seçici açmayan yedekleme: kaydedileni bellekte tutar, [toOpen] içeriğini seçilmiş dosya gibi verir.
+class FakeBackupFiles implements BackupFiles {
+  FakeBackupFiles({this.toOpen, this.cancel = false});
+
+  String? toOpen;
+  bool cancel;
+  String? savedName;
+  String? saved;
+
+  @override
+  Future<bool> save(String name, Uint8List bytes) async {
+    if (cancel) return false;
+    savedName = name;
+    saved = utf8.decode(bytes);
+    return true;
+  }
+
+  @override
+  Future<String?> open() async => cancel ? null : toOpen;
 }

@@ -10,3 +10,5 @@ tools/content/.cikti/
 tools/visuals/.env
 tools/visuals/.cikti/
 tools/visuals/**/__pycache__/
+tools/kaynak-veri/.cache/
+tools/**/__pycache__/

@@ -2,6 +2,9 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- AdMob reklam kimliği; Play "Veri güvenliği" formunda beyan edilir. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <!-- Bakım/muayene hatırlatıcıları: bildirim izni (Android 13+) ve yeniden başlatmada yeniden kurma. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="ProjectAlpha"
         android:allowBackup="false"
@@ -29,6 +32,15 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
         <!-- AdMob uygulama kimliği: şimdilik Google TEST kimliği. Yayından önce gerçek kimlikle değiştirilecek. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

@@ -1,0 +1,93 @@
+slug: motor-hararet-yapinca
+durum: onaylandi
+kaynaklar:
+  - "https://www.rac.co.uk/drive/advice/car-maintenance/car-overheating"
+  - "https://www.theaa.com/breakdown-cover/advice/how-to-check-your-engine-coolant"
+  - "https://www.racq.com.au/articles/drive/2023/1/What-to-do-if-youre-engine-overheats"
+kategori: tamir-motor
+baslik: "Motor hararet yaptı: yolda ne yapmalı?"
+ozet: "Sıcaklık göstergesi kırmızıya çıktıysa doğru sırayla davranmak motoru büyük hasardan korur."
+zorluk: 2
+sure_dk: 45
+kendin_yap: true
+guvenlik: "Sıcak soğutma sistemi basınç altındadır. Motor tamamen soğumadan hiçbir kapağı açmayın."
+uygulanir:
+  - motor_ailesi: K9K
+  - motor_ailesi: H4B
+  - motor_ailesi: H4D
+  - motor_ailesi: H5H
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: FIRE14
+  - motor_ailesi: M15A
+  - motor_ailesi: 2ZR
+  - motor_ailesi: TSI10
+  - motor_ailesi: TSI15
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: TGDI10
+  - motor_ailesi: MPI12
+  - motor_ailesi: H4M
+  - motor_ailesi: B4D
+  - motor_ailesi: EB2
+  - motor_ailesi: DV5
+  - motor_ailesi: L15T
+  - motor_ailesi: K4M
+  - motor_ailesi: GSE15
+  - motor_ailesi: HYB15
+  - motor_ailesi: HYB16
+  - motor_ailesi: PHEV15
+  - motor_ailesi: D4D24
+  - motor_ailesi: TSI12
+  - motor_ailesi: TSI14
+  - motor_ailesi: ECOBOOST10
+  - motor_ailesi: ECOBOOST15
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: TIVCT15
+  - motor_ailesi: MPI10
+  - motor_ailesi: MPI14
+  - motor_ailesi: MPI16
+  - motor_ailesi: TGDI16
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: A14NET
+  - motor_ailesi: L15Z
+  - motor_ailesi: L15HEV
+  - motor_ailesi: DIGT10
+  - motor_ailesi: EPOWER15
+  - motor_ailesi: R9M
+  - motor_ailesi: ACT16
+  - motor_ailesi: PT15T
+  - motor_ailesi: B48T16
+  - motor_ailesi: B47
+  - motor_ailesi: M264
+  - motor_ailesi: ETEC12
+  - motor_ailesi: TGDI15
+aletler:
+  - İş eldiveni
+  - Reflektör (üçgen)
+parcalar:
+  - tur: "Soğutma suyu"
+    ozellik: "kılavuzdaki tip"
+    miktar: "gerektiği kadar"
+adimlar:
+  - baslik: "Motorun yükünü azaltın"
+    metin: "Klimayı kapatın, gazı azaltın ve durabileceğiniz ilk güvenli yeri seçin. Göstergenin düşmesini bekleyerek yola devam etmeyin."
+  - baslik: "Durun ve motoru kapatın"
+    metin: "Trafikten uzak bir yerde durun, dörtlüleri yakın ve motoru kapatın."
+  - baslik: "Kaputu ne zaman açmalı?"
+    metin: "Kaputtan buhar çıkıyorsa açmayın, uzaktan bekleyin. Buhar yoksa kaputu açık bırakmak motorun soğumasını hızlandırır."
+    uyari: "Soğutma fanı motor kapalıyken de kendiliğinden çalışabilir. Elinizi ve giysinizi fandan uzak tutun."
+  - baslik: "Tamamen soğumasını bekleyin"
+    metin: "Motorun soğuması yarım saatten uzun sürebilir. Bu sırada **radyatör ya da genleşme kabı kapağına dokunmayın**."
+    uyari: "Sıcak kapağı açarsanız kaynar su ve buhar fışkırır; ağır yanık oluşur."
+  - baslik: "Soğutma suyuna bakın"
+    metin: "Motor soğuduktan sonra genleşme kabındaki seviyeye bakın. MIN çizgisinin altındaysa aracınıza uygun soğutma suyuyla tamamlayın. Aracın altında su birikintisi varsa kaçak vardır."
+  - baslik: "Yola devam mı, çekici mi?"
+    metin: "Su kaçırıyorsa, gösterge yeniden yükseliyorsa ya da nedenini bulamadıysanız aracı çekiciyle ustaya gönderin. Hararetli motorla sürmek silindir kapağı contasını yakabilir."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 45773dd3d164315e

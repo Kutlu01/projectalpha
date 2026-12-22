@@ -1,0 +1,32 @@
+slug: amortisor-kontrolu
+durum: onaylandi
+kaynaklar:
+  - "https://www.startrescue.co.uk/breakdown-cover/motoring-advice/car-servicing-and-repairs/when-should-you-replace-your-car-shock-absorbers"
+  - "https://mechanicbase.com/suspension/bad-shock-absorber-symptoms/"
+kategori: tamir-yuruyen
+baslik: "Amortisör kontrolü (değişimi ustaya bırakın)"
+ozet: "Bozuk amortisör aracı sallar, lastiği aşındırır ve durma mesafesini uzatır. Belirtileri kendiniz görebilirsiniz."
+zorluk: 3
+sure_dk: 120
+kendin_yap: false
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: El feneri
+    not: "tekerleğin arkasına bakmak için"
+adimlar:
+  - baslik: "Sürüşteki belirtiler"
+    metin: "Tümsekten sonra araç birkaç kez sallanıyorsa, frende burnu fazla dalıyorsa ya da virajda çok yatıyorsa amortisör zayıflamış olabilir."
+  - baslik: "Bastırıp bırakın"
+    metin: "Araç düz yerde dururken her köşeye ağırlığınızla bir kez bastırıp bırakın. Köşe bir iki hareketten sonra durmalıdır; sallanmaya devam ediyorsa kontrol ettirin. Yeni araçlarda bu deneme her zaman sonuç vermez."
+  - baslik: "Lastiğe bakın"
+    metin: "Diş yüzeyinde elinizi gezdirin. Dalga dalga aşınma amortisör ya da balans sorununu düşündürür."
+  - baslik: "Yağ sızıntısı"
+    metin: "Tekerleğin arkasından görünen amortisör gövdesinde yağlı ıslaklık varsa conta kaçırıyordur."
+    uyari: "Aracın altına girmeyin; yalnızca dışarıdan bakın."
+  - baslik: "Değişimde neler istenir?"
+    metin: "Amortisörler aynı dingilde çift olarak değişir. Takoz ve rulmanları da kontrol ettirin; işten sonra rot ayarı yaptırın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 8c726e3fc8eef98d

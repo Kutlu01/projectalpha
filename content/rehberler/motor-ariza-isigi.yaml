@@ -1,0 +1,87 @@
+slug: motor-ariza-isigi
+durum: onaylandi
+kaynaklar:
+  - "https://www.continental-tires.com/tr/tr/tire-knowledge/engine-fault-lamp/"
+  - "https://www.webtekno.com/motor-ariza-lambasi-neden-yanar-h127386.html"
+  - "https://www.araclo.com/blog/motor-ariza-lambasi-yandi-ne-yapmali-yaygin-obd-kodlari"
+kategori: tamir-motor
+baslik: "Motor arıza ışığı yandı: ilk kontroller ve arıza kodu"
+ozet: "Sarı motor simgesi, motor yönetim sisteminin bir arıza kaydettiğini gösterir. Önce ışığın nasıl yandığına bakın, sonra kodu okutun."
+zorluk: 1
+sure_dk: 15
+kendin_yap: true
+uygulanir:
+  - motor_ailesi: K9K
+  - motor_ailesi: H4B
+  - motor_ailesi: H4D
+  - motor_ailesi: H5H
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: FIRE14
+  - motor_ailesi: M15A
+  - motor_ailesi: 2ZR
+  - motor_ailesi: TSI10
+  - motor_ailesi: TSI15
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: TGDI10
+  - motor_ailesi: MPI12
+  - motor_ailesi: H4M
+  - motor_ailesi: B4D
+  - motor_ailesi: EB2
+  - motor_ailesi: DV5
+  - motor_ailesi: L15T
+  - motor_ailesi: K4M
+  - motor_ailesi: GSE15
+  - motor_ailesi: HYB15
+  - motor_ailesi: HYB16
+  - motor_ailesi: PHEV15
+  - motor_ailesi: D4D24
+  - motor_ailesi: TSI12
+  - motor_ailesi: TSI14
+  - motor_ailesi: ECOBOOST10
+  - motor_ailesi: ECOBOOST15
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: TIVCT15
+  - motor_ailesi: MPI10
+  - motor_ailesi: MPI14
+  - motor_ailesi: MPI16
+  - motor_ailesi: TGDI16
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: A14NET
+  - motor_ailesi: L15Z
+  - motor_ailesi: L15HEV
+  - motor_ailesi: DIGT10
+  - motor_ailesi: EPOWER15
+  - motor_ailesi: R9M
+  - motor_ailesi: ACT16
+  - motor_ailesi: PT15T
+  - motor_ailesi: B48T16
+  - motor_ailesi: B47
+  - motor_ailesi: M264
+  - motor_ailesi: ETEC12
+  - motor_ailesi: TGDI15
+aletler:
+  - ad: OBD-II kod okuyucu
+    not: "isteğe bağlı; ustada da bulunur"
+adimlar:
+  - baslik: "Sabit mi, yanıp sönüyor mu?"
+    metin: "Işık **yanıp sönüyorsa** motor tekliyor olabilir ve egzozdaki katalitik konvertör zarar görebilir. Gazı azaltın, güvenli bir yerde durun, motoru kapatın ve ustaya haber verin. Işık sabit yanıyorsa ve araç normal gidiyorsa sakin sürerek ilk fırsatta kontrol ettirin."
+  - baslik: "Başka ışık var mı?"
+    metin: "Yağ basıncı ya da motor sıcaklığı ışığı da kırmızı yanıyorsa yola devam etmeyin. Güvenli bir yerde durun ve motoru kapatın."
+  - baslik: "Yakıt kapağına bakın"
+    metin: "Benzinli araçlarda gevşek kalan yakıt kapağı bu ışığı yakabilir. Kapağı çıkarıp yeniden takın ve klik sesi gelene kadar çevirin. Işık hemen değil, birkaç sürüşten sonra sönebilir."
+  - baslik: "Arıza kodunu okuyun"
+    metin: "OBD-II soketi çoğu araçta direksiyonun altındadır. Araç dururken kod okuyucuyu takın, kontağı açın ve ekrandaki kodu not edin. Okuyucunuz yoksa kodu usta okuyabilir."
+    uyari: "Kod okuyucuyu sürüş sırasında takılı bırakıp kullanmayın."
+  - baslik: "Kodu doğru yorumlayın"
+    metin: "Kod, bozuk parçayı değil sorunun olduğu bölgeyi gösterir. Yalnızca koda bakarak parça almayın. Kodu silmek de arızayı gidermez; ustanın işine yarayacak kaydı siler."
+  - baslik: "Ustaya gösterin"
+    metin: "Kodu, ışığın ne zaman yandığını ve araçta fark ettiğiniz değişikliği (titreme, çekiş düşüklüğü, koku) ustaya söyleyin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 6bfa03339999ba24

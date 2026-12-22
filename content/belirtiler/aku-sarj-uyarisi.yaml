@@ -1,0 +1,44 @@
+slug: aku-sarj-uyarisi
+durum: onaylandi
+baslik: "Akü/şarj ışığı yanıyor ya da araç zor çalışıyor"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://github.com/foerbsnavi/OBDex (P0562 System Voltage Low, CC0-1.0)"
+inceleme_notu: "OBDex P0562/P0620 belirti ve nedenlerinden özgün olarak yazıldı; araca özel sayı yok."
+akis:
+  soru: "Uyarı ne zaman ortaya çıkıyor?"
+  cevaplar:
+    - etiket: "Motor çalışırken akü şeklindeki kırmızı ışık yanıyor"
+      soru: "Farlar, göstergeler ya da klima fanı zayıflıyor mu?"
+      cevaplar:
+        - etiket: "Evet, ışıklar sönükleşiyor"
+          kontrol: "Akü şarj olmuyor; araç yalnız aküdeki enerjiyle gidiyor ve **kısa sürede durabilir**. Klimayı, radyoyu ve gereksiz tüketicileri kapatın, en yakın güvenli yere ya da servise gidin. Motor kapanırsa yeniden çalışmayabilir. Alternatör ve kayışı ustaya kontrol ettirin."
+          ustaya_git: true
+        - etiket: "Hayır, her şey normal görünüyor"
+          kontrol: "Motoru durdurup kaputu açın (motor soğumadan kayışa dokunmayın). Akü kutup başlarında beyaz/yeşil pas ya da gevşeklik varsa not edin. Işık sönmüyorsa şarj sistemi yine de arızalı olabilir; uzun yola çıkmadan ustaya gösterin."
+          rehber: aku-kontrolu-ve-takviye
+    - etiket: "Sabah marş zor basıyor, 'tık tık' sesi geliyor"
+      soru: "Akü kaç yaşında?"
+      cevaplar:
+        - etiket: "4 yıldan eski ya da bilmiyorum"
+          kontrol: "Akü ömrünü doldurmuş olabilir. Takviye ile çalıştırabilirsiniz; sonra aküyü ustaya ya da akücüye test cihazıyla ölçtürün. Soğuk havada sorun belirginleşir."
+          rehber: aku-kontrolu-ve-takviye
+        - etiket: "Yeni sayılır"
+          kontrol: "Yeni akü boşalıyorsa ya kutup başları gevşek/paslıdır ya da araç kapalıyken bir şey akım çekiyordur (bagaj lambası, sonradan takılan cihaz). Kutup başlarını kontrol edin; sorun sürerse ustaya kaçak akım ölçtürün."
+          rehber: aku-kontrolu-ve-takviye
+    - etiket: "Marşa hiç tepki yok, göstergeler de yanmıyor"
+      kontrol: "Akü tamamen boşalmış ya da bağlantı kopmuş olabilir. Kutup başlarını kontrol edip takviye deneyin. Takviyeyle de çalışmıyorsa ustaya ya da yol yardımına başvurun."
+      rehber: aku-kontrolu-ve-takviye
+ustaya_soyle:
+  - etiket: "Hangi uyarı ışığı yandı?"
+    ipucu: "Akü/şarj ışığı, motor arıza ışığı ya da birden fazla ışık"
+  - etiket: "Işıklar sönükleşiyor mu?"
+    ipucu: "Farlar, göstergeler, klima fanı"
+  - etiket: "Akü kaç yaşında?"
+    ipucu: "Akünün üzerindeki tarih ya da fatura"
+  - etiket: "Sonradan takılan elektronik var mı?"
+    ipucu: "Araç kamerası, alarm, çakmaklık şarj cihazı"
+onay:
+  tarih: 2026-12-11
+  not: 4 yeni arıza akışı
+  ozet_hash: 4a78263169540bd7

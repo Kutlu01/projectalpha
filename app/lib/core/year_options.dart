@@ -6,6 +6,13 @@ class YearOption {
   final int year;
   final GenerationNode generation;
   final String label;
+
+  /// Seçenek listesi her çizimde yeniden kurulur; aynı yıl ve nesil aynı seçimdir.
+  @override
+  bool operator ==(Object other) => other is YearOption && other.year == year && other.generation == generation;
+
+  @override
+  int get hashCode => Object.hash(year, generation);
 }
 
 /// Modelin yıl seçenekleri, azalan sırada. Bir yıl birden fazla nesle düşüyorsa her nesil

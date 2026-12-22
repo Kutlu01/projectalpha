@@ -6,12 +6,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/km.dart';
 import '../../core/models/catalog.dart';
 import '../../core/plate.dart';
+import '../../core/tr_text.dart';
+import '../../core/vehicle_labels.dart';
 import '../../core/year_options.dart';
 import '../../data/garage.dart';
 import '../../data/providers.dart';
 import '../../ui/vehicle_silhouette.dart';
 import '../common/retry_view.dart';
 import '../common/save_error.dart';
+import 'backup.dart';
+import 'picker_field.dart';
 
 /// Araç ekleme: Marka → Model → Yıl → Motor → Kilometre → Plaka (isteğe bağlı).
 /// Bir üst seçim değişince alttaki seçimler sıfırlanır.
@@ -28,12 +32,14 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
   YearOption? _year;
   EngineRef? _engine;
   final _km = TextEditingController();
+  final _yearlyKm = TextEditingController(text: '15.000');
   final _plate = TextEditingController();
   bool _saving = false;
 
   @override
   void dispose() {
     _km.dispose();
+    _yearlyKm.dispose();
     _plate.dispose();
     super.dispose();
   }
@@ -71,6 +77,7 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
               km: _kmValue!,
               kmUpdatedAt: now,
               plate: _plateEmpty ? null : _plateValue,
+              yearlyKm: parseKm(_yearlyKm.text) ?? 15000,
             ),
           );
     } on Object {
@@ -92,39 +99,15 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
       body: SafeArea(
         child: switch (catalog) {
           AsyncData(:final value) => _form(context, value),
-          AsyncError() => RetryView(onRetry: () => ref.invalidate(catalogProvider)),
+          AsyncError(:final error) => RetryView(error: error, onRetry: () => ref.invalidate(catalogProvider)),
           _ => const Center(child: CircularProgressIndicator()),
         },
       ),
     );
   }
 
-  Widget _dropdown<T>({
-    required String field,
-    required String label,
-    required IconData icon,
-    required Object? resetKey,
-    required List<(T, String)> items,
-    required T? value,
-    required bool enabled,
-    required ValueChanged<T?> onSelected,
-  }) {
-    return LayoutBuilder(
-      builder: (context, c) => DropdownMenu<T>(
-        // Üst seçim değişince alan yeniden kurulur: metni ve seçimi sıfırlanır.
-        key: ValueKey('dd-$field|$resetKey'),
-        width: c.maxWidth,
-        enabled: enabled,
-        label: Text(label),
-        leadingIcon: Icon(icon),
-        initialSelection: value,
-        menuHeight: 320,
-        requestFocusOnTap: false,
-        dropdownMenuEntries: [for (final (v, l) in items) DropdownMenuEntry(value: v, label: l)],
-        onSelected: onSelected,
-      ),
-    );
-  }
+  static List<PickerItem<T>> _sorted<T>(List<PickerItem<T>> items) =>
+      items..sort((a, b) => compareTr(a.label, b.label));
 
   Widget _form(BuildContext context, Catalog catalog) {
     final years = _model == null ? <YearOption>[] : yearOptionsFor(_model!, currentYear: DateTime.now().year);
@@ -148,76 +131,69 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
           ),
         ),
         const SizedBox(height: 16),
-        KeyedSubtree(
+        PickerField<BrandNode>(
           key: const Key('dd-brand'),
-          child: _dropdown<BrandNode>(
-            field: 'brand',
-            label: 'Marka',
-            icon: Icons.directions_car_outlined,
-            resetKey: null,
-            items: [for (final b in catalog.brands) (b, b.name)],
-            value: _brand,
-            enabled: true,
-            onSelected: (b) => setState(() {
-              if (b == _brand) return;
-              _brand = b;
-              _model = null;
-              _year = null;
-              _engine = null;
-            }),
-          ),
+          label: 'Marka',
+          icon: Icons.directions_car_outlined,
+          searchHint: 'Marka ara',
+          items: _sorted([for (final b in catalog.brands) (value: b, label: b.name, detail: null)]),
+          value: _brand,
+          onSelected: (b) => setState(() {
+            if (b == _brand) return;
+            _brand = b;
+            _model = null;
+            _year = null;
+            _engine = null;
+          }),
         ),
         gap,
-        KeyedSubtree(
+        PickerField<ModelNode>(
           key: const Key('dd-model'),
-          child: _dropdown<ModelNode>(
-            field: 'model',
-            label: 'Model',
-            icon: Icons.category_outlined,
-            resetKey: _brand?.slug,
-            items: [for (final m in _brand?.models ?? const <ModelNode>[]) (m, m.name)],
-            value: _model,
-            enabled: _brand != null,
-            onSelected: (m) => setState(() {
-              if (m == _model) return;
-              _model = m;
-              _year = null;
-              _engine = null;
-            }),
-          ),
+          label: 'Model',
+          icon: Icons.category_outlined,
+          searchHint: 'Model ara',
+          items: _sorted([
+            for (final m in _brand?.models ?? const <ModelNode>[]) (value: m, label: m.name, detail: null),
+          ]),
+          value: _model,
+          enabled: _brand != null,
+          onSelected: (m) => setState(() {
+            if (m == _model) return;
+            _model = m;
+            _year = null;
+            _engine = null;
+          }),
         ),
         gap,
-        KeyedSubtree(
+        PickerField<YearOption>(
           key: const Key('dd-year'),
-          child: _dropdown<YearOption>(
-            field: 'year',
-            label: 'Yıl',
-            icon: Icons.calendar_today_outlined,
-            resetKey: '${_brand?.slug}/${_model?.slug}',
-            items: [for (final y in years) (y, y.label)],
-            value: _year,
-            enabled: _model != null,
-            onSelected: (y) => setState(() {
-              if (y == _year) return;
-              // Aynı nesil içinde yıl değişirse motor seçimi geçerli kalır.
-              if (y?.generation != _year?.generation) _engine = null;
-              _year = y;
-            }),
-          ),
+          label: 'Yıl',
+          icon: Icons.calendar_today_outlined,
+          items: [for (final y in years) (value: y, label: y.label, detail: null)],
+          value: _year,
+          enabled: _model != null,
+          onSelected: (y) => setState(() {
+            // Aynı nesil içinde yıl değişirse motor seçimi geçerli kalır.
+            if (y.generation != _year?.generation) _engine = null;
+            _year = y;
+          }),
         ),
         gap,
-        KeyedSubtree(
+        PickerField<EngineRef>(
           key: const Key('dd-engine'),
-          child: _dropdown<EngineRef>(
-            field: 'engine',
-            label: 'Motor',
-            icon: Icons.settings_outlined,
-            resetKey: '${_brand?.slug}/${_model?.slug}/${_year?.generation.slug}',
-            items: [for (final e in engines) (e, e.displayName)],
-            value: _engine,
-            enabled: _year != null,
-            onSelected: (e) => setState(() => _engine = e),
-          ),
+          label: 'Motor',
+          icon: Icons.settings_outlined,
+          items: [
+            for (final e in engines)
+              (
+                value: e,
+                label: e.displayName,
+                detail: [?fuelLabel(e.fuel), ?transmissionLabel(e.transmission)].join(' · '),
+              ),
+          ],
+          value: _engine,
+          enabled: _year != null,
+          onSelected: (e) => setState(() => _engine = e),
         ),
         gap,
         TextField(
@@ -234,6 +210,19 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
         ),
         gap,
         TextField(
+          controller: _yearlyKm,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9., ]'))],
+          decoration: const InputDecoration(
+            labelText: 'Yılda yaklaşık kaç km?',
+            helperText: 'Bakım hatırlatıcısı için. Bilmiyorsanız 15.000 kalabilir.',
+            helperMaxLines: 2,
+            prefixIcon: Icon(Icons.calendar_month_outlined),
+            suffixText: 'km',
+          ),
+        ),
+        gap,
+        TextField(
           controller: _plate,
           textCapitalization: TextCapitalization.characters,
           decoration: InputDecoration(
@@ -246,6 +235,17 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
         ),
         const SizedBox(height: 28),
         FilledButton(onPressed: _valid && !_saving ? _save : null, child: const Text('Kaydet')),
+        if (ref.watch(activeVehicleProvider) == null) ...[
+          const SizedBox(height: 8),
+          TextButton.icon(
+            icon: const Icon(Icons.settings_backup_restore),
+            label: const Text('Yedekten geri yükle'),
+            onPressed: () async {
+              final ok = await restoreBackup(context, ref);
+              if (ok && context.mounted) context.go('/');
+            },
+          ),
+        ],
       ],
     );
   }

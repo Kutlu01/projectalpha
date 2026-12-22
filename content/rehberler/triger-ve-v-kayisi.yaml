@@ -1,0 +1,84 @@
+slug: triger-ve-v-kayisi
+durum: onaylandi
+kaynaklar:
+  - "https://www.ford.com.tr/getmedia/608e9fdd-0e52-4b35-a108-e5272330432f/Fiesta_CE1_periyodik_bakim_kapsami.pdf.aspx (ayrıca Focus 2011-2018 ve EcoSport 11/2017+ belgeleri): triger kayışı motora göre 135.000 km / 4 ya da 9 yıl"
+  - "https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf: triger kayışı 'her 120.000 km' grubunda"
+  - "https://www.turkiyesigorta.com.tr/blog/arac/triger-kayisi-nedir-koparsa-ne-olur"
+inceleme_notu: "Aralıklar motora göre değiştiği için metne sayı yazılmadı."
+kategori: bakim-motor
+baslik: "Triger ve V kayışı değişimi (ustaya bırakın)"
+ozet: "Triger kayışı koparsa motor ağır hasar görebilir. Aracınızda kayış mı zincir mi olduğunu ve değişim zamanını öğrenin."
+zorluk: 3
+sure_dk: 240
+kendin_yap: false
+uygulanir:
+  - motor_ailesi: K9K
+  - motor_ailesi: H4B
+  - motor_ailesi: H4D
+  - motor_ailesi: H5H
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: FIRE14
+  - motor_ailesi: M15A
+  - motor_ailesi: 2ZR
+  - motor_ailesi: TSI10
+  - motor_ailesi: TSI15
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: TGDI10
+  - motor_ailesi: MPI12
+  - motor_ailesi: H4M
+  - motor_ailesi: B4D
+  - motor_ailesi: EB2
+  - motor_ailesi: DV5
+  - motor_ailesi: L15T
+  - motor_ailesi: K4M
+  - motor_ailesi: GSE15
+  - motor_ailesi: HYB15
+  - motor_ailesi: HYB16
+  - motor_ailesi: PHEV15
+  - motor_ailesi: D4D24
+  - motor_ailesi: TSI12
+  - motor_ailesi: TSI14
+  - motor_ailesi: ECOBOOST10
+  - motor_ailesi: ECOBOOST15
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: TIVCT15
+  - motor_ailesi: MPI10
+  - motor_ailesi: MPI14
+  - motor_ailesi: MPI16
+  - motor_ailesi: TGDI16
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: A14NET
+  - motor_ailesi: L15Z
+  - motor_ailesi: L15HEV
+  - motor_ailesi: DIGT10
+  - motor_ailesi: EPOWER15
+  - motor_ailesi: R9M
+  - motor_ailesi: ACT16
+  - motor_ailesi: PT15T
+  - motor_ailesi: B48T16
+  - motor_ailesi: B47
+  - motor_ailesi: M264
+  - motor_ailesi: ETEC12
+  - motor_ailesi: TGDI15
+adimlar:
+  - baslik: "Kayış mı, zincir mi?"
+    metin: "Bazı motorlarda triger kayışı, bazılarında zincir vardır. Kılavuzun bakım tablosuna bakın ya da şasi numarasıyla servise sorun. Zincirin sabit bir değişim aralığı yoktur; ses yaparsa kontrol ettirilir."
+  - baslik: "Değişim zamanını öğrenin"
+    metin: "Kayış hem kilometreyle hem yılla eskir; hangisi önce dolarsa o geçerlidir. Süre motordan motora çok değişir, bu yüzden **yalnızca kendi motorunuzun kılavuzdaki değerine** uyun."
+  - baslik: "İkinci el aldıysanız"
+    metin: "Kayışın değiştiğini gösteren fatura ya da servis kaydı isteyin. Kayıt yoksa ne zaman değiştiği bilinmiyor demektir; ustaya kontrol ettirin."
+  - baslik: "Belirtileri bilin"
+    metin: "Triger kayışı çoğu zaman belirti vermeden kopar. V kayışı ise soğukta ıslık gibi ses çıkarabilir, yüzeyinde çatlak görülebilir. V kayışı koparsa akü şarj olmaz."
+  - baslik: "Set olarak değiştirtin"
+    metin: "Ustaya kayışla birlikte gergi rulmanlarını sorun. Devirdaim (su pompası) kayışla dönüyorsa onu da aynı işte değiştirtmek ikinci bir işçiliği önler."
+  - baslik: "Kaydını tutun"
+    metin: "Değişim tarihini ve kilometresini bakım kaydınıza yazın, faturayı saklayın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 91d45fb472438044

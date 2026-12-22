@@ -1,0 +1,42 @@
+slug: zift-recine-kus-pisligi
+durum: onaylandi
+kaynaklar:
+  - "https://www.carwow.co.uk/editorial/owning-a-car/everyday-car-tips/how-to-remove-bird-droppings"
+  - "https://www.cars.com/articles/how-to-get-tar-off-a-car-430041"
+  - "https://mwg.aaa.com/via/car/how-to-remove-sap"
+kategori: tamir-kozmetik
+baslik: "Kuş pisliği, reçine ve zift temizliği"
+ozet: "Kuş pisliği ve reçine boyayı kısa sürede yakar. Kazımadan, yumuşatarak temizleyin."
+zorluk: 1
+sure_dk: 20
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: Mikrofiber bez
+    not: "birkaç adet, temiz"
+parcalar:
+  - tur: "Zift ve reçine çözücü"
+    ozellik: "oto boyasına uygun"
+    miktar: "gerekirse"
+  - tur: "Cila"
+    miktar: "az miktar"
+adimlar:
+  - baslik: "Bekletmeyin"
+    metin: "Kuş pisliği asitlidir ve sıcakta boyada iz bırakır. Gördüğünüz gün temizleyin."
+  - baslik: "Önce yumuşatın"
+    metin: "Lekenin üzerine ılık suyla ıslatılmış bez koyup birkaç dakika bekleyin."
+    uyari: "Kuru lekeyi kazımayın ve ovmayın; içindeki kum boyayı çizer."
+  - baslik: "Kaldırarak alın"
+    metin: "Yumuşayan kiri mikrofiber bezle bastırmadan, kaldırır gibi alın. Bezin temiz yüzünü kullanın."
+  - baslik: "Reçine ve zift için"
+    metin: "Oto boyasına uygun zift ve reçine çözücü kullanın. Ürünü beze sürün, kısa süre bekleyip silin."
+    uyari: "Tiner, aseton ve oje çıkarıcı verniği bozar; kullanmayın."
+  - baslik: "Yıkayın ve koruyun"
+    metin: "Bölgeyi şampuanlı suyla yıkayıp durulayın ve kurulayın. Temizlenen yere cila sürün; koruma da silinmiştir."
+  - baslik: "İz kaldıysa"
+    metin: "Yüzeyde hafif bir iz varsa ince pastayla azaltılabilir. Boya kabarmış ya da rengi değişmişse boyacıya gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: de8875e12572ed5c

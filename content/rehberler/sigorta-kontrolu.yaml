@@ -1,0 +1,41 @@
+slug: sigorta-kontrolu
+durum: onaylandi
+kaynaklar:
+  - "https://ownersmanual.kia.com/full_webhelp/CV1/2024/tr_TR/topics/chapter9_12.html"
+  - "https://www.volvocars.com/tr/support/car/xc40/article/0b56df1a57aeb0b7c0a80151199c4ac2/"
+  - "https://www.arabam.com/blog/?p=85127"
+kategori: tamir-ic-aksam
+baslik: "Sigorta kontrolü ve değişimi"
+ozet: "Çakmaklık, radyo ya da cam gibi tek bir donanım birden çalışmaz olduysa önce sigortaya bakın."
+zorluk: 2
+sure_dk: 15
+kendin_yap: true
+guvenlik: "Hibrit ve elektrikli araçlarda turuncu kablolu kutulara dokunmayın. Yalnızca kılavuzda kullanıcıya açık gösterilen sigortaları değiştirin."
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: Sigorta maşası
+    not: "çoğu araçta sigorta kutusunun içindedir"
+  - El feneri
+parcalar:
+  - tur: "Bıçak sigorta"
+    ozellik: "atanla aynı amper ve boyda"
+    miktar: "1 adet"
+adimlar:
+  - baslik: "Doğru sigortayı bulun"
+    metin: "Sigorta kutusu genellikle direksiyonun altında, torpidoda ya da kaputun altındadır. Hangi sigortanın neyi koruduğu kutu kapağının içinde ve kılavuzda yazar."
+  - baslik: "Kontağı kapatın"
+    metin: "Kontağı kapatın, çalışmayan donanımı da kapalı konuma alın."
+  - baslik: "Sigortayı çıkarın"
+    metin: "Kutudaki plastik maşayla sigortayı düz çekin. Hangi yuvadan çıktığını unutmamak için fotoğraf çekin."
+  - baslik: "Atmış mı, bakın"
+    metin: "Saydam gövdenin içindeki ince telin kopuk ya da kararmış olması sigortanın attığını gösterir."
+  - baslik: "Aynı amperde yenisini takın"
+    metin: "Üzerinde yazan sayı ve renk **birebir aynı** olmalıdır. Kutuda yedek sigorta bulunabilir."
+    uyari: "Daha yüksek amperli sigorta, tel ya da folyo takmayın; kablolar yanabilir."
+  - baslik: "Yeniden atarsa"
+    metin: "Yeni sigorta da atıyorsa kısa devre vardır. Takmaya devam etmeyin, oto elektrikçiye gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 9e2b9fe8f738ba9e

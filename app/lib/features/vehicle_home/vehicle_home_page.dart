@@ -10,7 +10,6 @@ import '../../ui/plate_badge.dart';
 import '../../ui/theme.dart';
 import '../../ui/vehicle_silhouette.dart';
 import '../ads/ads_service.dart';
-import '../ads/banner_slot.dart';
 import '../common/retry_view.dart';
 import 'km_update_dialog.dart';
 
@@ -37,18 +36,17 @@ class VehicleHomePage extends ConsumerWidget {
           ),
           ListenableBuilder(
             listenable: ads,
-            builder: (context, _) => ads.privacyOptionsRequired
-                ? PopupMenuButton<void>(
-                    tooltip: 'Diğer',
-                    itemBuilder: (_) => [
-                      PopupMenuItem(onTap: ads.showPrivacyOptions, child: const Text('Reklam tercihleri')),
-                    ],
-                  )
-                : const SizedBox.shrink(),
+            builder: (context, _) => PopupMenuButton<void>(
+              tooltip: 'Diğer',
+              itemBuilder: (_) => [
+                PopupMenuItem(onTap: () => context.push('/about'), child: const Text('Hakkında')),
+                if (ads.privacyOptionsRequired)
+                  PopupMenuItem(onTap: ads.showPrivacyOptions, child: const Text('Reklam tercihleri')),
+              ],
+            ),
           ),
         ],
       ),
-      bottomNavigationBar: const BannerSlot(),
       // Araç silinirken (yönlendirici araç eklemeye geçene kadar) boş gövde.
       body: vehicle == null
           ? const SizedBox.shrink()
@@ -61,13 +59,28 @@ class VehicleHomePage extends ConsumerWidget {
                   AsyncError(:final error) when error is EngineNotFoundException => _EngineGone(
                     vehicle: vehicle,
                   ),
-                  AsyncError() => RetryView(onRetry: () => ref.invalidate(bundleProvider)),
-                  AsyncData(:final value) when value != null => const _SectionButtons(),
+                  AsyncError(:final error) => RetryView(error: error, onRetry: () => ref.invalidate(bundleProvider)),
+                  AsyncData(:final value) when value != null => _Content(hasLights: value.warningLights.isNotEmpty),
                   _ => const Padding(
                     padding: EdgeInsets.all(32),
                     child: Center(child: CircularProgressIndicator()),
                   ),
                 },
+                const SizedBox(height: 14),
+                const _LinkCard(
+                  key: Key('reminders-button'),
+                  icon: Icons.notifications_outlined,
+                  title: 'Hatırlatıcılar',
+                  subtitle: 'Bakım ve muayene zamanı',
+                  route: '/reminders',
+                ),
+                const SizedBox(height: 14),
+                const _LinkCard(
+                  icon: Icons.info_outline,
+                  title: 'Araç bilgileri',
+                  subtitle: 'Motor, lastik ölçüsü, yakıt deposu',
+                  route: '/vehicle-info',
+                ),
               ],
             ),
     );
@@ -83,6 +96,11 @@ class _VehicleCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    Future<void> updateKm() async {
+      final km = await KmUpdateDialog.show(context, vehicle.km);
+      if (km != null) await ref.read(garageProvider.notifier).updateKm(vehicle.id, km);
+    }
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
@@ -120,19 +138,86 @@ class _VehicleCard extends ConsumerWidget {
                     ],
                   ),
                 ),
-                TextButton.icon(
-                  onPressed: () async {
-                    final km = await KmUpdateDialog.show(context, vehicle.km);
-                    if (km != null) await ref.read(garageProvider.notifier).updateKm(vehicle.id, km);
-                  },
-                  icon: const Icon(Icons.edit_outlined, size: 18),
-                  label: const Text('Güncelle'),
-                ),
+                // Çok büyük yazıda tuşa yer kalmaz; yalnız simgesi gösterilir.
+                if (MediaQuery.textScalerOf(context).scale(10) > 15)
+                  IconButton(tooltip: 'Güncelle', onPressed: updateKm, icon: const Icon(Icons.edit_outlined))
+                else
+                  TextButton.icon(
+                    onPressed: updateKm,
+                    icon: const Icon(Icons.edit_outlined, size: 18),
+                    label: const Text('Güncelle'),
+                  ),
               ],
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _LinkCard extends StatelessWidget {
+  const _LinkCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.route,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: ListTile(
+      leading: Icon(icon),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push(route),
+    ),
+  );
+}
+
+/// Aracın içeriği hazırken görünen kısım: arama, Tamir/Bakım tuşları ve ışık kısayolu.
+class _Content extends StatelessWidget {
+  const _Content({required this.hasLights});
+
+  final bool hasLights;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      children: [
+        Card(
+          key: const Key('home-search'),
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            leading: const Icon(Icons.search),
+            title: Text(
+              'Rehber, ışık ya da belirti ara',
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
+            onTap: () => context.push('/search'),
+          ),
+        ),
+        const SizedBox(height: 14),
+        const _SectionButtons(),
+        if (hasLights) ...[
+          const SizedBox(height: 14),
+          const _LinkCard(
+            icon: Icons.warning_amber_rounded,
+            title: 'Bir ışık mı yandı?',
+            subtitle: 'Göstergedeki ışığı bulun',
+            route: '/section/tamir?tab=tamir-uyari-isiklari',
+          ),
+        ],
+      ],
     );
   }
 }

@@ -1,5 +1,6 @@
 slug: ampul-degisimi
 durum: onaylandi
+inceleme_notu: "Kapsam bütün araçlara genişletildi (önce yalnız 5 nesildi), Clio 5 cümlesi çıkarıldı, xenon uyarısı eklendi. Yeniden onay ister."
 kategori: tamir-dis-aksam
 baslik: "Ampul değişimi"
 ozet: "Yanmayan bir ampul hem görüşü hem görünürlüğü azaltır. Hangi lambanın değiştirilebileceğini öğrenin ve basit olanları kendiniz değiştirin."
@@ -7,11 +8,7 @@ zorluk: 2
 sure_dk: 20
 kendin_yap: true
 uygulanir:
-  - nesil: renault/clio/clio-5
-  - nesil: renault/clio/clio-4
-  - nesil: renault/megane/megane-4
-  - nesil: fiat/egea/egea
-  - nesil: toyota/corolla/corolla-e210
+  - hepsi: true
 aletler:
   - İş eldiveni
   - Temiz bez
@@ -23,7 +20,8 @@ adimlar:
   - baslik: "Hangi lamba yanmıyor?"
     metin: "Lambaları tek tek açın ve aracın çevresinde dolaşın ya da birinden bakmasını isteyin. Fren lambası için birinin frene basması gerekir."
   - baslik: "Değiştirilebilir mi, bakın"
-    metin: "Donanıma göre farların ya da gündüz farlarının bir kısmı **LED** olabilir; Clio 5'te LED far yaygındır. LED lambalar ampul olarak değişmez; bütün ünite değişir ve bu ustaya bırakılır. Kılavuzun ampul tablosunda hangi lambanın ampullü olduğu yazar."
+    metin: "Yeni araçlarda farların ve arka lambaların bir kısmı **LED** olabilir. LED lambalar çoğu zaman ampul olarak değişmez; bütün ünite değişir ve bu ustaya bırakılır. Kılavuzun ampul tablosunda hangi lambanın ampullü olduğu yazar."
+    uyari: "Xenon farların içinde yüksek gerilim vardır. Xenon ampulünü kendiniz değiştirmeyin, ustaya bırakın."
   - baslik: "Doğru ampulü alın"
     metin: "Kılavuzdaki ampul tipini (ör. H7, W5W gibi kod) yedek parçacıya söyleyin ya da eski ampulü yanınızda götürün."
   - baslik: "Lambaya ulaşın"
@@ -34,6 +32,6 @@ adimlar:
   - baslik: "Deneyin"
     metin: "Kapağı takmadan önce lambayı yakıp deneyin. Çalışıyorsa kapağı sıkıca kapatın; açık kalan kapaktan farın içine nem girer."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: 5003b81678878679
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 190ab3f43d1d777c

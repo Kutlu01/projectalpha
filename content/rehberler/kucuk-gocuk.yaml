@@ -1,0 +1,29 @@
+slug: kucuk-gocuk
+durum: onaylandi
+kaynaklar:
+  - "https://www.arabam.com/blog/genel/boyasiz-gocuk-duzeltme-islemi-nedir/"
+  - "https://www.araclo.com/kendin-yap/gocuk-duzeltme"
+inceleme_notu: "Zorluk 3: özel alet ve el becerisi gerektirdiği için ustaya bırakıldı."
+kategori: tamir-kozmetik
+baslik: "Küçük göçük: boyasız düzeltme (ustaya bırakın)"
+ozet: "Boyası çatlamamış küçük göçükler boya yapılmadan düzeltilebilir. Bu, aracın değerini de korur."
+zorluk: 3
+sure_dk: 60
+kendin_yap: false
+uygulanir:
+  - hepsi: true
+adimlar:
+  - baslik: "Boyaya bakın"
+    metin: "Göçüğe yandan ve ışıkta bakın. Boyada çatlak ya da kalkma yoksa boyasız düzeltme şansı yüksektir. Boya çatlamışsa kaporta ve boya işi gerekir."
+  - baslik: "Yerini değerlendirin"
+    metin: "Kapı ortası ve kaput gibi düz yüzeyler kolay düzelir. Kenar, kıvrım çizgisi ve çift kat sac olan yerler zordur."
+  - baslik: "Evde denemeyin"
+    metin: "Kaynar su, saç kurutma makinesiyle ısıtıp soğutma ve ucuz vakumlar boyayı çatlatabilir ya da göçüğün ortasını dışarı çıkarabilir. Sonrasında boyasız düzeltme mümkün olmayabilir."
+  - baslik: "Doğru ustayı bulun"
+    metin: "**Boyasız göçük düzeltme** yapan bir usta arayın. Önceki işlerinin fotoğrafını ve boya yapılıp yapılmayacağını sorun; fiyatı işten önce netleştirin."
+  - baslik: "Sigortayı düşünün"
+    metin: "Dolu ya da park hasarında poliçenizdeki mini onarım hizmetine bakın. Bazı poliçelerde bu hizmet hasarsızlık indirimini etkilemez; sigortanıza sorun."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 84a3a0dab908da81

@@ -1,0 +1,45 @@
+slug: dpf-temizleme-surusu
+durum: onaylandi
+kaynaklar:
+  - "https://www.rac.co.uk/drive/advice/emissions/diesel-particulate-filters"
+  - "https://www.theaa.com/driving-advice/fuels-environment/diesel-particulate-filters"
+inceleme_notu: "Kaynaklar hız ve süreyi farklı veriyor (10-20 dk, yaklaşık 65 km/sa üstü); sayı yazılmadı, kılavuza yönlendirildi. DPF olmayan eski dizellerde bu ışık bulunmaz."
+kategori: tamir-motor
+baslik: "Partikül filtresi (DPF) temizleme sürüşü"
+ozet: "Kısa mesafe kullanım dizel partikül filtresini doldurur. Işık yeni yandıysa uygun bir sürüş çoğu zaman filtreyi temizler."
+zorluk: 1
+sure_dk: 40
+kendin_yap: true
+guvenlik: "Temizleme sırasında egzoz çok ısınır. Aracı kuru ot, yaprak ya da kâğıt üzerine park etmeyin."
+uygulanir:
+  - motor_ailesi: K9K
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: DV5
+  - motor_ailesi: D4D24
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: R9M
+  - motor_ailesi: B47
+adimlar:
+  - baslik: "Işıklara bakın"
+    metin: "Yalnızca sarı DPF ışığı yanıyorsa ve araç normal çekiyorsa bu sürüşü deneyebilirsiniz. Motor arıza ışığı da yanıyorsa ya da araç güçsüzse denemeyin, ustaya gidin."
+  - baslik: "Hazırlanın"
+    metin: "Motor yağı seviyesi normal olmalı ve depoda yeterince yakıt bulunmalı. Yakıt azken birçok araç temizlemeyi başlatmaz."
+  - baslik: "Kılavuzdaki koşulları bulun"
+    metin: "Gereken hız, devir ve süre araca göre değişir. Kılavuzda \"partikül filtresi\" ya da \"DPF\" başlığına bakın."
+  - baslik: "Akıcı bir yolda sürün"
+    metin: "Motor ısındıktan sonra trafiğin aktığı bir yolda, hız sınırına uyarak kılavuzdaki süre boyunca sabit hızla gidin. Sık durup kalkmayın; temizleme yarıda kalabilir."
+  - baslik: "Işık söndü mü?"
+    metin: "Söndüyse filtre temizlenmiştir. Sönmediyse, kırmızıya döndüyse ya da yeni ışıklar yandıysa zorlamayın; ustaya gösterin. Servis, filtreyi cihazla temizleyebilir."
+  - baslik: "Tekrarlamaması için"
+    metin: "Aracı arada bir uzun yolda kullanın ve düşük küllü, kılavuzdaki onaya uygun motor yağı kullandırın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 4b6dbcd419398bff

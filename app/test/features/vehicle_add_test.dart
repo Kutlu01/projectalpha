@@ -76,6 +76,7 @@ void main() {
     final v = (await storedGarage()).single as Map<String, dynamic>;
     expect(v['plate'], '34 AG 4560');
     expect(v['km'], 45000);
+    expect(v['yearly_km'], 15000); // varsayılan
     expect(v['year'], 2024);
     expect(v['engine_slug'], clioSlug);
     expect(v['generation'], 'Clio 5');
@@ -138,5 +139,17 @@ void main() {
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('dd-brand')), findsOneWidget);
+  });
+
+  testWidgets('yillik km girilirse kaydedilir', (tester) async {
+    await openAdd(tester);
+    await pickClio(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Kilometre'), '45.000');
+    await tester.enterText(find.widgetWithText(TextField, 'Yılda yaklaşık kaç km?'), '22.000');
+    await tester.pump();
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+    final v = (await storedGarage()).single as Map<String, dynamic>;
+    expect(v['yearly_km'], 22000);
   });
 }

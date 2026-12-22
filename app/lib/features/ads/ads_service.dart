@@ -102,26 +102,49 @@ class _AdMobBanner extends StatefulWidget {
   State<_AdMobBanner> createState() => _AdMobBannerState();
 }
 
+/// Art arda [failures] kez yüklenemeyen reklam için bekleme süresi; `null` ise artık denenmez.
+Duration? adRetryDelay(int failures) => failures > 5 ? null : Duration(seconds: 30 * (1 << (failures - 1)));
+
 class _AdMobBannerState extends State<_AdMobBanner> {
   BannerAd? _ad;
   bool _loaded = false;
+  int _failures = 0;
+  Timer? _retry;
 
   @override
   void initState() {
     super.initState();
+    _load();
+  }
+
+  void _load() {
     _ad = BannerAd(
       size: AdSize.banner,
       adUnitId: widget.unitId,
       request: const AdRequest(),
       listener: BannerAdListener(
-        onAdLoaded: (_) => setState(() => _loaded = true),
-        onAdFailedToLoad: (ad, _) => ad.dispose(),
+        onAdLoaded: (_) {
+          if (!mounted) return;
+          _failures = 0;
+          setState(() => _loaded = true);
+        },
+        onAdFailedToLoad: (ad, _) {
+          ad.dispose();
+          if (!mounted) return;
+          setState(() {
+            _ad = null;
+            _loaded = false;
+          });
+          final bekle = adRetryDelay(++_failures);
+          if (bekle != null) _retry = Timer(bekle, _load);
+        },
       ),
     )..load();
   }
 
   @override
   void dispose() {
+    _retry?.cancel();
     _ad?.dispose();
     super.dispose();
   }

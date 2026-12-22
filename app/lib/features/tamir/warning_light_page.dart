@@ -12,7 +12,9 @@ export '../../ui/warning_light_icon.dart' show lightColor;
 
 const _colorOrder = ['kirmizi', 'sari', 'yesil', 'mavi'];
 
-String _groupTitle(String c) => switch (c) {
+/// Kırmızı ışıkların hepsi durmayı gerektirmez (ör. emniyet kemeri); sürülebilenler ayrı başlıkta toplanır.
+String _groupTitle(WarningLight l) => switch (l.color) {
+  'kirmizi' when l.canDrive => 'Kırmızı · Önemli uyarı',
   'kirmizi' => 'Kırmızı · Hemen durun',
   'sari' => 'Sarı · Dikkat',
   'yesil' => 'Yeşil · Bilgi',
@@ -33,19 +35,22 @@ class WarningLightList extends ConsumerWidget {
     final lights = [...?ref.watch(bundleProvider).value?.warningLights]
       ..sort((a, b) {
         final r = _rank(a.color).compareTo(_rank(b.color));
-        return r != 0 ? r : b.severity.compareTo(a.severity);
+        if (r != 0) return r;
+        if (a.canDrive != b.canDrive) return a.canDrive ? 1 : -1;
+        return b.severity.compareTo(a.severity);
       });
     if (lights.isEmpty) return const Center(child: Text('Bu bölüm için içerik hazırlanıyor.'));
     final children = <Widget>[];
     String? group;
     for (final l in lights) {
-      if (l.color != group) {
-        group = l.color;
+      final title = _groupTitle(l);
+      if (title != group) {
+        group = title;
         children.add(
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
             child: Text(
-              _groupTitle(l.color),
+              title,
               style: Theme.of(context).textTheme.labelLarge
                   ?.copyWith(color: lightColor(l.color), fontWeight: FontWeight.w800, letterSpacing: 0.3),
             ),
@@ -88,7 +93,7 @@ class WarningLightPage extends ConsumerWidget {
           final WarningLight l => _LightBody(light: l),
           null => const Center(child: Text('Uyarı ışığı bulunamadı.')),
         },
-        AsyncError() => RetryView(onRetry: () => ref.invalidate(bundleProvider)),
+        AsyncError(:final error) => RetryView(error: error, onRetry: () => ref.invalidate(bundleProvider)),
         _ => const Center(child: CircularProgressIndicator()),
       },
     );
@@ -103,8 +108,27 @@ class _LightBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final stop = !light.canDrive;
-    final bandColor = stop ? const Color(0xFFDC2626) : const Color(0xFFEAB308);
+    final scheme = Theme.of(context).colorScheme;
+    final (band, ink, icon, mesaj) = switch (light) {
+      WarningLight(canDrive: false) => (
+        const Color(0xFFDC2626),
+        Colors.white,
+        Icons.do_not_disturb_on_outlined,
+        'Sürmeye devam etmeyin',
+      ),
+      WarningLight(color: 'yesil' || 'mavi') => (
+        scheme.surfaceContainerHigh,
+        scheme.onSurface,
+        Icons.info_outline,
+        'Bilgi ışığı, sürebilirsiniz',
+      ),
+      _ => (
+        const Color(0xFFEAB308),
+        const Color(0xFF422006),
+        Icons.warning_amber_rounded,
+        light.color == 'kirmizi' ? 'Hemen ilgilenin, dikkatli sürebilirsiniz' : 'Dikkatli sürebilirsiniz',
+      ),
+    };
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: [
@@ -118,22 +142,15 @@ class _LightBody extends StatelessWidget {
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(color: bandColor, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(color: band, borderRadius: BorderRadius.circular(14)),
           child: Row(
             children: [
-              Icon(
-                stop ? Icons.do_not_disturb_on_outlined : Icons.warning_amber_rounded,
-                color: stop ? Colors.white : const Color(0xFF422006),
-              ),
+              Icon(icon, color: ink),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  stop ? 'Sürmeye devam etmeyin' : 'Dikkatli sürebilirsiniz',
-                  style: TextStyle(
-                    color: stop ? Colors.white : const Color(0xFF422006),
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16,
-                  ),
+                  mesaj,
+                  style: TextStyle(color: ink, fontWeight: FontWeight.w800, fontSize: 16),
                 ),
               ),
             ],

@@ -1,25 +1,33 @@
 import 'package:material_ui/material_ui.dart';
 
-/// İnternet yokken ve önbellekte içerik yokken gösterilen görünüm.
+import '../../data/content_repository.dart';
+
+/// İçerik indirilemediğinde ve önbellekte de yokken gösterilen görünüm. İnternet yoksa bunu, internet varken
+/// sunucu yanıt vermiyorsa onu söyler.
 class RetryView extends StatelessWidget {
-  const RetryView({super.key, required this.onRetry});
+  const RetryView({super.key, required this.error, required this.onRetry});
+
+  final Object error;
 
   final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
+    final offline = error is OfflineNoCacheException;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.wifi_off, size: 48),
+            Icon(offline ? Icons.wifi_off : Icons.cloud_off, size: 48),
             const SizedBox(height: 12),
-            const Text('İnternet bağlantısı gerekiyor', textAlign: TextAlign.center),
+            Text(offline ? 'İnternet bağlantısı gerekiyor' : 'Sunucuya ulaşılamıyor', textAlign: TextAlign.center),
             const SizedBox(height: 4),
             Text(
-              'İlk kullanımda içerik indirilir. Sonrasında internetsiz de çalışır.',
+              offline
+                  ? 'İlk kullanımda içerik indirilir. Sonrasında internetsiz de çalışır.'
+                  : 'İnternetiniz çalışıyorsa sorun bizim tarafımızda. Birkaç dakika sonra tekrar deneyin.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall,
             ),

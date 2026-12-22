@@ -1,0 +1,35 @@
+slug: fren-balatasi-ve-disk
+durum: onaylandi
+kaynaklar:
+  - "https://www.halfords.com/motoring/faqs/how-can-i-tell-if-my-brakes-need-replacing.html"
+  - "https://mwg.aaa.com/via/car/brake-check-service-tips"
+  - "https://www.renault.com.tr/servis-ve-bakim/fren.html: iki yılda bir ya da 20.000 km'de kontrol"
+kategori: tamir-yuruyen
+baslik: "Fren balatası ve diski (ustaya bırakın)"
+ozet: "Balata aşındıkça durma mesafesi uzar. Belirtileri kendiniz fark edin, değişimi ustaya bırakın."
+zorluk: 3
+sure_dk: 90
+kendin_yap: false
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: El feneri
+    not: "jantın arasından bakmak için"
+adimlar:
+  - baslik: "Sesi dinleyin"
+    metin: "Fren yaparken ince bir gıcırtı, balatadaki aşınma göstergesinden gelebilir. **Metal sürtme sesi** balatanın bittiğini gösterir; aracı kullanmayın."
+  - baslik: "Jantın arasından bakın"
+    metin: "Araç düz yerde ve frenler soğukken jant kollarının arasından diske ve ona basan balataya el feneriyle bakın. Balata çok incelmişse ya da diskte derin çizik varsa ustaya gidin."
+    uyari: "Tekerleği sökmeyin ve sıcak diske dokunmayın."
+  - baslik: "Pedalı yorumlayın"
+    metin: "Fren yaparken direksiyon titriyorsa disk eğrilmiş, araç bir yana çekiyorsa kaliper takılmış olabilir. Pedal yumuşaksa aracı kullanmayın."
+  - baslik: "Işıklara dikkat edin"
+    metin: "Balata ışığı yandıysa kısa sürede ustaya gidin. Kırmızı fren ışığı yandıysa güvenli bir yerde durun ve aracı sürmeyin."
+  - baslik: "Değişimde neler istenir?"
+    metin: "Balatalar aynı dingilde iki tekerlekte birlikte değişir. Ustadan disk kalınlığını da ölçmesini isteyin; sınırın altındaki disk yeniden kullanılmaz."
+  - baslik: "İlk kilometreler"
+    metin: "Yeni balata ilk günlerde tam gücünde değildir. Mesafeyi artırın ve ani frenden kaçının."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: c82300f5d6c1284a

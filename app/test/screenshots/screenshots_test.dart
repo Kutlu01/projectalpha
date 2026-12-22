@@ -124,4 +124,30 @@ void main() {
     await tester.pumpAndSettle();
     await shot(tester, '08_uyari_isigi');
   });
+
+  testWidgets('09 marka seçimi', (tester) async {
+    await setUpPhone(tester);
+    await pumpApp(tester, api: clioApi(), prefs: {'agreement_v1': true});
+    await tester.tap(find.byKey(const Key('dd-brand')));
+    await tester.pumpAndSettle();
+    await shot(tester, '09_marka_secimi');
+  });
+
+  testWidgets('10 araç bilgileri', (tester) async {
+    await setUpPhone(tester);
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs());
+    goTo(tester, '/vehicle-info');
+    await tester.pumpAndSettle();
+    await shot(tester, '10_arac_bilgileri');
+  });
+
+  testWidgets('11 koyu tema işlem sayfası', (tester) async {
+    await setUpPhone(tester);
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs());
+    goTo(tester, '/guide/motor-yagi-seviye-kontrolu');
+    await tester.pumpAndSettle();
+    await shot(tester, '11_koyu_tema');
+  });
 }

@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:projectalpha/core/models/catalog.dart';
 import 'package:projectalpha/data/content_repository.dart';
 import 'package:projectalpha/data/content_store.dart';
 
@@ -30,6 +32,44 @@ void main() {
     api.offline = true;
     await expectLater(repo.loadBundle(slug), throwsA(isA<OfflineNoCacheException>()));
     await expectLater(repo.loadCatalog(), throwsA(isA<OfflineNoCacheException>()));
+  });
+
+  test('internet var ama sunucu hata veriyor → ServerUnavailableException', () async {
+    api.serverDown = true;
+    await expectLater(repo.loadBundle(slug), throwsA(isA<ServerUnavailableException>()));
+  });
+
+  test('sunucuya ulaşılamazsa gömülü katalog döner; sunucu gelince yenisi indirilir', () async {
+    final r = ContentRepository(
+      api,
+      store,
+      bundledCatalog: () async => {...readFixture('catalog.json'), 'release': 0},
+    );
+    api.offline = true;
+    expect((await r.loadCatalog()).release, 0);
+    api
+      ..offline = false
+      ..serverDown = true;
+    expect((await r.loadCatalog()).brands, isNotEmpty);
+    expect(await store.read('catalog'), isNull); // gömülü katalog önbelleğe yazılmaz
+    api.serverDown = false;
+    expect((await r.loadCatalog()).release, 1);
+  });
+
+  test('gömülü katalog okunamazsa asıl hata bildirilir', () async {
+    final r = ContentRepository(api, store, bundledCatalog: () async => throw StateError('yok'));
+    api.offline = true;
+    await expectLater(r.loadCatalog(), throwsA(isA<OfflineNoCacheException>()));
+  });
+
+  test('uygulamadaki katalog dosyası geçerli ve eski nesilleri içeriyor', () {
+    final c = Catalog.fromJson(
+      jsonDecode(File('assets/catalog.json').readAsStringSync()) as Map<String, dynamic>,
+    );
+    expect(c.release, 0);
+    final clio = c.brands.firstWhere((b) => b.slug == 'renault').models.firstWhere((m) => m.slug == 'clio');
+    expect(clio.generations.map((g) => g.slug), containsAll(['clio-5', 'clio-3', 'clio-2']));
+    expect(c.findEngine(slug), isNotNull);
   });
 
   test('önbellek var + çevrimdışı → önbellek döner', () async {
@@ -98,12 +138,12 @@ void main() {
     expect(b.vehicle.familyCode, 'K9K');
   });
 
-  test('sürüm sorgusu asılı kalır ve önbellek yoksa OfflineNoCacheException', () async {
+  test('sürüm sorgusu asılı kalır ve önbellek yoksa ServerUnavailableException', () async {
     final r = ContentRepository(api, store, releaseTimeout: const Duration(milliseconds: 50));
     api.hang = true;
     await expectLater(
       r.loadBundle(slug).timeout(const Duration(seconds: 2)),
-      throwsA(isA<OfflineNoCacheException>()),
+      throwsA(isA<ServerUnavailableException>()),
     );
   });
 }

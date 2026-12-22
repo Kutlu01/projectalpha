@@ -1,0 +1,34 @@
+slug: cam-bugulanmasi
+durum: onaylandi
+kaynaklar:
+  - "https://www.rac.co.uk/drive/advice/winter-driving/how-to-demist-your-windscreen-in-double-quick-time"
+  - "https://www.aviva.co.uk/insurance/motor/car-insurance/knowledge-centre/demist-your-car/"
+  - "https://www.parkers.co.uk/car-advice/how-to-demist-car-windows"
+kategori: tamir-ic-aksam
+baslik: "Camların buğulanması: hızlı açma ve kalıcı çözüm"
+ozet: "Buğu, içerideki nemli havanın soğuk cama değmesiyle oluşur. Doğru ayarla kısa sürede açılır; sık oluyorsa nemin kaynağını bulun."
+zorluk: 1
+sure_dk: 15
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - Temiz bez
+adimlar:
+  - baslik: "Buz çözücüyü açın"
+    metin: "Ön cam simgeli tuşa basın ya da havayı cama yönlendirip fanı yükseltin. Arka cam ısıtmasını da açın."
+  - baslik: "Klimayı çalıştırın"
+    metin: "Klima (A/C) kışın da havanın nemini alır. Sıcaklığı yüksek tutun, klimayı açık bırakın."
+  - baslik: "Dış havayı açın"
+    metin: "**İç hava dolaşımı kapalı olmalı.** Açık kalırsa nemli hava içeride döner ve cam yeniden buğulanır."
+  - baslik: "Camı silmeyin"
+    metin: "Elle silmek iz ve yağ bırakır, buğu oraya daha çabuk tutunur. Gerekiyorsa temiz ve kuru bir bez kullanın."
+    uyari: "Camlar açılmadan yola çıkmayın."
+  - baslik: "Nemin kaynağını bulun"
+    metin: "Paspasların altına bakın. Islaksa kurutun. Kapı fitilleri, tavan camı gideri ya da kaput dibindeki yapraklar suyun içeri girmesine yol açabilir."
+  - baslik: "Polen filtresini kontrol edin"
+    metin: "Tıkalı polen filtresi hava akışını azaltır. Uzun süredir değişmediyse yenileyin. Cam yağlı bir filmle buğulanıyor ve tatlı bir koku geliyorsa kalorifer peteği sızdırıyor olabilir; ustaya gösterin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: f477cfb844bf6363

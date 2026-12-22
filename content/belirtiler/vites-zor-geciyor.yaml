@@ -1,0 +1,51 @@
+slug: vites-zor-geciyor
+durum: onaylandi
+baslik: "Vites zor geçiyor ya da debriyaj kaçırıyor"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://www.delphiautoparts.com/apac/mom/how-to/article/how-to-spot-a-worn-out-clutch"
+  - "https://www.arabam.com/blog/genel/debriyaj-nedir/"
+  - "https://www.webtekno.com/vites-degistirme-sorununun-5-nedeni-h149267.html"
+akis:
+  soru: "Şanzımanınız hangisi?"
+  cevaplar:
+    - etiket: "Manuel"
+      soru: "Ne fark ediyorsunuz?"
+      cevaplar:
+        - etiket: "Gaza basınca devir yükseliyor ama araç hızlanmıyor"
+          kontrol: "Debriyaj balatası aşınmış olabilir. Yokuşta ve yüklüyken belirginleşir, yanık kokusu gelebilir. Aracı zorlamayın ve kısa sürede ustaya gösterin."
+          ustaya_git: true
+        - etiket: "Debriyaj pedalı yumuşadı ya da yerde kaldı"
+          kontrol: "Debriyaj hidroliği kaçırıyor ya da teli kopmuş olabilir. Vitese geçmek zorlaşır. Trafiğe çıkmayın ve aracı çekiciyle ustaya götürün."
+          ustaya_git: true
+        - etiket: "Vites zor giriyor, özellikle birinci ve geri"
+          kontrol: "Önce paspasın pedalın altına girmediğine bakın. Vites motor çalışmazken kolay, çalışırken zor giriyorsa debriyaj tam ayırmıyordur. Her durumda zorsa şanzıman yağı ya da vites mekanizması kontrol edilmelidir. Ustaya gösterin."
+          rehber: sanziman-yagi
+        - etiket: "Vites geçerken gıcırtı geliyor"
+          kontrol: "Pedala sonuna kadar bastığınızdan emin olun. Ses sürüyorsa senkromeç ya da debriyaj aşınmıştır; ustaya gösterin."
+    - etiket: "Otomatik"
+      soru: "Ne fark ediyorsunuz?"
+      cevaplar:
+        - etiket: "Vuruntu ya da gecikme"
+          kontrol: "Şanzıman yağı eskimiş ya da kontrol ünitesi arıza kaydetmiş olabilir. Sert kalkış yapmayın ve ustaya arıza kodunu okutun."
+          rehber: sanziman-yagi
+          ustaya_git: true
+        - etiket: "Tek viteste kalıyor ya da şanzıman uyarısı yanıyor"
+          kontrol: "Şanzıman kendini korumaya almış olabilir. Güvenli bir yerde durup motoru kapatın, birkaç dakika sonra yeniden çalıştırın. Uyarı geri gelirse aracı sürmeyin ve ustaya haber verin."
+          ustaya_git: true
+        - etiket: "P konumundan çıkmıyor"
+          kontrol: "Frene sonuna kadar basın ve yeniden deneyin. Stop lambaları da yanmıyorsa fren pedalı anahtarı ya da sigortası arızalı olabilir; ustaya gösterin."
+          rehber: sigorta-kontrolu
+ustaya_soyle:
+  - etiket: "Ne zaman oluyor?"
+    ipucu: "Soğukken mi, ısınınca mı, yokuşta mı?"
+  - etiket: "Hangi viteste?"
+    ipucu: "Birinci, geri ya da hepsi"
+  - etiket: "Şanzıman yağı değişti mi?"
+    ipucu: "Tarihi ve kilometresi"
+  - etiket: "Koku ya da ses var mı?"
+    ipucu: "Yanık kokusu, gıcırtı, vuruntu"
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: 9861141a95301dfd

@@ -1,0 +1,53 @@
+slug: adblue-ekleme
+durum: onaylandi
+kaynaklar:
+  - "https://www.kia.com/tr/kia-dunyasi/sss/adblue-nedir.html"
+  - "https://www.rac.co.uk/drive/advice/car-maintenance/adblue/"
+  - "https://www.manualslib.com/manual/3017112/Opel-Mokka.html?page=176"
+inceleme_notu: "AdBlue ihtiyacı motora ve yıla göre değişir; rehber bütün dizellerde görünür, ilk adım aracın AdBlue kullanıp kullanmadığını sorar."
+kategori: bakim-motor
+baslik: "AdBlue ekleme"
+ozet: "Yeni dizel araçların çoğunda egzozu temizleyen AdBlue deposu bulunur. Bitmeden eklemek kolaydır; biterse motor yeniden çalışmayabilir."
+zorluk: 1
+sure_dk: 15
+kendin_yap: true
+uygulanir:
+  - motor_ailesi: K9K
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: DV5
+  - motor_ailesi: D4D24
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: R9M
+  - motor_ailesi: B47
+aletler:
+  - İş eldiveni
+  - Temiz bez
+parcalar:
+  - tur: "AdBlue"
+    ozellik: "ISO 22241 standardına uygun"
+    miktar: "kılavuzdaki miktar"
+adimlar:
+  - baslik: "Aracınızda var mı?"
+    metin: "Yakıt kapağının yanında, bagajda ya da kaputun altında **mavi kapaklı** ayrı bir depo varsa aracınız AdBlue kullanır. Yoksa bu rehber size gerekli değildir."
+  - baslik: "Uyarıyı ertelemeyin"
+    metin: "Seviye azalınca ekranda uyarı ve çoğu araçta kalan mesafe görünür. Mesafe sıfırlanırsa motor kapatıldıktan sonra yeniden çalışmaz."
+  - baslik: "Doğru ürünü alın"
+    metin: "Ambalajında **ISO 22241** yazan, kapalı bir AdBlue alın. Su ya da ev yapımı karışım koymayın. Ne kadar gerektiği kılavuzda yazar."
+  - baslik: "Motoru kapatıp doldurun"
+    metin: "Aracı düz yere park edin ve kontağı kapatın. Bidonun hortumunu mavi kapaklı deponun ağzına takıp yavaşça doldurun; ağzına kadar taşırmayın."
+    uyari: "**AdBlue'yu yakıt deposuna, motorini AdBlue deposuna koymayın.** Karıştırdıysanız motoru çalıştırmadan ustaya haber verin."
+  - baslik: "Dökülürse yıkayın"
+    metin: "Boyaya, plastiğe ya da elinize dökülen AdBlue'yu bol suyla yıkayın. Kuruyunca beyaz kristal bırakır."
+  - baslik: "Uyarının sönmesini bekleyin"
+    metin: "Kapağı kapatın ve kontağı açın. Uyarı hemen ya da kısa bir sürüşten sonra söner. Sönmüyorsa sistemi ustaya kontrol ettirin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: e626941cc95164f1

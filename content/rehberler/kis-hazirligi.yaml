@@ -1,0 +1,41 @@
+slug: kis-hazirligi
+durum: onaylandi
+kaynaklar:
+  - "https://www.resmigazete.gov.tr/eskiler/2025/10/20251004-3.htm (15 Kasım - 15 Nisan)"
+  - "https://www.resmigazete.gov.tr/eskiler/2017/04/20170401-14.htm"
+  - "https://www.continental-tires.com/tr/tr/tire-knowledge/winter-tire-laws/"
+inceleme_notu: "Yasal dönem ve kapsam Resmî Gazete metninden okundu."
+kategori: bakim-dis-aksam
+baslik: "Kışa hazırlık ve mevsim lastiği"
+ozet: "Hava 7 derecenin altına inmeden lastikleri, aküyü ve sıvıları hazırlayın."
+zorluk: 1
+sure_dk: 40
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: Diş derinliği ölçer
+    not: "isteğe bağlı"
+parcalar:
+  - tur: "Cam suyu"
+    ozellik: "antifrizli"
+    miktar: "depo kadar"
+adimlar:
+  - baslik: "Kış lastiğini zamanında takın"
+    metin: "Yaz lastiği yaklaşık 7 °C'nin altında sertleşir. Kış lastiğini kar beklemeden, dört tekerlekte birden taktırın."
+  - baslik: "Zorunluluğu bilin"
+    metin: "Şehirler arası yolcu ve yük taşımasında kullanılan araçlarda kış lastiği **15 Kasım - 15 Nisan** arasında zorunludur. İl içinde uygulamayı valilik belirler. Özel otomobilde bu kural geçerli olmasa da kış lastiği güvenlik için önerilir."
+  - baslik: "İşaretine ve dişine bakın"
+    metin: "Yanakta M+S ya da kar tanesi işareti olmalıdır. Kar tanesi olan lastik kışa daha uygundur. Kışa girerken diş derinliği 4 mm'nin altındaysa yenisini düşünün."
+  - baslik: "Sıvıları hazırlayın"
+    metin: "Cam suyuna antifriz ekleyin. Soğutma suyunun donma derecesini ustaya ölçtürün."
+  - baslik: "Aküyü ölçtürün"
+    metin: "Zayıf akü ilk soğukta biter. Akü eskiyse ya da marş ağırlaştıysa ölçtürün."
+  - baslik: "Araçta bulunsun"
+    metin: "Buz kazıyıcı, eldiven, el feneri, takviye kablosu ve gidilecek yere göre zincir bulundurun. Zinciri önceden bir kez deneyin."
+  - baslik: "Lastikleri saklayın"
+    metin: "Çıkan lastikleri temizleyip serin, kuru ve güneş görmeyen bir yerde saklayın. Hangi tekerlekten çıktığını üzerine yazın."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: eea74ef8ae8ed08f

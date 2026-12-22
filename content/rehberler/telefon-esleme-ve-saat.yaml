@@ -1,6 +1,6 @@
 slug: telefon-esleme-ve-saat
 durum: onaylandi
-inceleme_notu: "Clio, Megane, Egea (Uconnect) ve Corolla (Toyota Touch) multimedya menü adları kılavuzdan teyit edilmeli."
+inceleme_notu: "Multimedya menü adları markaya göre değişir; kılavuzdan teyit edilmeli."
 kategori: bakim-ic-aksam
 baslik: "Telefon eşleme ve saat ayarı"
 ozet: "Telefonunuzu aracın multimedya sistemine Bluetooth ile bağlayın ve saati ayarlayın."
@@ -8,11 +8,7 @@ zorluk: 1
 sure_dk: 10
 kendin_yap: true
 uygulanir:
-  - nesil: renault/clio/clio-5
-  - nesil: renault/clio/clio-4
-  - nesil: renault/megane/megane-4
-  - nesil: fiat/egea/egea
-  - nesil: toyota/corolla/corolla-e210
+  - hepsi: true
 adimlar:
   - baslik: "Aracı güvenli hâle getirin"
     metin: "Bu işlemleri yalnızca araç park hâlindeyken yapın. Birçok araç sürüş sırasında eşlemeye izin vermez."
@@ -29,6 +25,6 @@ adimlar:
   - baslik: "Bağlanmıyorsa"
     metin: "Telefonda ve araçta eski eşleşmeyi silip yeniden deneyin. Telefonun ve aracın yazılımı güncel değilse sorun çıkabilir; sürmüyorsa yetkili servise sorun."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: dc06bbf59cbb78bd
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: e6d427680f99930e

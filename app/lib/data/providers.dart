@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -29,6 +31,8 @@ final contentRepositoryProvider = FutureProvider<ContentRepository>(
   (ref) async => ContentRepository(
     ref.watch(contentApiProvider),
     ContentStore(await ref.watch(contentDirProvider.future)),
+    bundledCatalog: () async =>
+        jsonDecode(await rootBundle.loadString('assets/catalog.json', cache: false)) as Map<String, dynamic>,
   ),
 );
 
@@ -75,6 +79,15 @@ class Garage extends AsyncNotifier<GarageState> {
   Future<void> add(VehicleProfile v) =>
       _mutate((s) => GarageState(vehicles: [...s.vehicles.where((e) => e.id != v.id), v], activeId: v.id));
 
+  /// Yedekteki araçları ekler; garajda aynı araç varsa yedekteki hali geçerli olur, diğer araçlar kalır.
+  Future<void> restore(GarageState backup) => _mutate((s) {
+    final ids = {for (final v in backup.vehicles) v.id};
+    return GarageState(
+      vehicles: [...s.vehicles.where((v) => !ids.contains(v.id)), ...backup.vehicles],
+      activeId: backup.active?.id ?? s.activeId,
+    );
+  });
+
   /// Aracı siler; aktif araç silinirse ilk kalan araç aktif olur.
   Future<void> remove(String id) => _mutate((s) {
     final rest = s.vehicles.where((e) => e.id != id).toList(growable: false);
@@ -86,6 +99,49 @@ class Garage extends AsyncNotifier<GarageState> {
 
   Future<void> setActive(String id) =>
       _mutate((s) => s.vehicles.any((e) => e.id == id) ? GarageState(vehicles: s.vehicles, activeId: id) : s);
+
+  Future<void> _update(String id, VehicleProfile Function(VehicleProfile v) f) => _mutate(
+    (s) => GarageState(vehicles: [for (final v in s.vehicles) v.id == id ? f(v) : v], activeId: s.activeId),
+  );
+
+  Future<void> updateReminderInfo(
+    String id, {
+    int? yearlyKm,
+    DateTime? lastServiceDate,
+    int? lastServiceKm,
+    DateTime? lastInspectionDate,
+    DateTime? registrationDate,
+    int? serviceIntervalKm,
+    int? serviceIntervalMonths,
+  }) => _update(
+    id,
+    (v) => v.withReminder(
+      yearlyKm: yearlyKm,
+      lastServiceDate: lastServiceDate,
+      lastServiceKm: lastServiceKm,
+      lastInspectionDate: lastInspectionDate,
+      registrationDate: registrationDate,
+      serviceIntervalKm: serviceIntervalKm,
+      serviceIntervalMonths: serviceIntervalMonths,
+    ),
+  );
+
+  /// Son bakımı [today] olarak kaydeder; km verilmezse aracın güncel km'si yazılır.
+  Future<void> markServiceDone(String id, DateTime today, {int? km}) => _update(
+    id,
+    (v) => v.copyWith(
+      lastServiceDate: DateTime(today.year, today.month, today.day),
+      lastServiceKm: km ?? v.km,
+    ),
+  );
+
+  /// Son muayeneyi [today] olarak kaydeder.
+  Future<void> markInspectionDone(String id, DateTime today) =>
+      _update(id, (v) => v.copyWith(lastInspectionDate: DateTime(today.year, today.month, today.day)));
+
+  /// Muayene aralığını belirler: ticari araç ve kamyonet her yıl, hususi otomobil 3, sonra 2 yılda bir.
+  Future<void> setCommercial(String id, bool commercial) =>
+      _update(id, (v) => v.copyWith(commercial: commercial));
 
   Future<void> updateKm(String id, int km) => _mutate(
     (s) => GarageState(

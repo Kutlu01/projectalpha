@@ -11,6 +11,17 @@ uygulanir:
   - motor_ailesi: K9K
   - motor_ailesi: MJT13
   - motor_ailesi: MJT16
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: DV5
+  - motor_ailesi: D4D24
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: R9M
+  - motor_ailesi: B47
 adimlar:
   - baslik: "Zamanını takip edin"
     metin: "Yağ değişimi kılavuzdaki bakım aralığında ya da gösterge bakım uyarısı verdiğinde yapılır. Kısa şehir içi yollarda ve tozlu ortamda daha sık değiştirmek gerekebilir; bunu ustanıza sorun."
@@ -23,6 +34,6 @@ adimlar:
   - baslik: "Bakım uyarısını sıfırlatın"
     metin: "Ustadan gösterge bakım uyarısını sıfırlamasını isteyin. Fatura ya da servis kaydında kullanılan yağın adı, miktarı ve aracın km'si yazmalıdır."
 onay:
-  tarih: 2026-12-10
-  not: "dördüncü dalga: Megane, Egea, Corolla (proje sahibi sormadan bitirilmesini istedi; telefonda inceleyecek)"
-  ozet_hash: b72884eaef460119
+  tarih: 2026-12-11
+  not: "Kapsam düzenlemesi (genel\/yakıt tipine göre, EV hariç) kullanıcı tarafından onaylandı"
+  ozet_hash: 886ee3e6f1b88bca

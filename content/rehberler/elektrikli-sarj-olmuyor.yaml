@@ -1,0 +1,36 @@
+slug: elektrikli-sarj-olmuyor
+durum: onaylandi
+kaynaklar:
+  - "https://ownersmanual.kia.com/full_webhelp/CV1/2024/tr_TR/topics/chapter1_9_1.html (planlanan şarj ve konektör kilidi başlıkları)"
+  - "https://www.hyundai.com/tr/tr/electrification/owning-an-electric-vehicle/reasons-why/charging.html"
+inceleme_notu: "Menü adları markaya göre değişir; araca özel ad yazılmadı."
+kategori: tamir-motor
+baslik: "Elektrikli araç şarj olmuyor: ilk kontroller"
+ozet: "Şarjın başlamaması çoğu zaman bağlantıdan, istasyondan ya da araçtaki bir ayardan kaynaklanır."
+zorluk: 1
+sure_dk: 15
+kendin_yap: true
+guvenlik: "Turuncu kablolara ve kapaklarının altındaki parçalara dokunmayın. Bu parçaların işi yetkili servisindir."
+uygulanir:
+  - motor_ailesi: EV
+  - motor_ailesi: PHEV15
+adimlar:
+  - baslik: "Ekrandaki mesajı okuyun"
+    metin: "Aracın ekranında ve istasyonda yazan hata mesajını not edin ya da fotoğrafını çekin."
+  - baslik: "Bağlantıyı yenileyin"
+    metin: "Şarjı durdurun, aracın kilidini açın ve kabloyu çıkarın. Sokette su, toprak ya da kırık parça var mı bakın. Temizse kabloyu yerine oturana kadar yeniden takın."
+    uyari: "Soket ya da kablo hasarlı, yanık veya ıslaksa kullanmayın. Sokete metal bir şey sokmayın."
+  - baslik: "Zamanlı şarjı kapatın"
+    metin: "Araçta ya da telefon uygulamasında ileri saate kurulmuş şarj varsa araç o saate kadar beklemede kalır. Zamanlamayı kapatıp yeniden deneyin."
+  - baslik: "Şarj sınırına bakın"
+    metin: "Ayarlardaki şarj sınırı, bataryanın o anki doluluğundan düşükse şarj başlamaz. Sınırı yükseltin."
+  - baslik: "Başka bir noktada deneyin"
+    metin: "Başka bir istasyonda ya da prizde şarj oluyorsa sorun araçta değildir; istasyonun destek hattına bildirin."
+  - baslik: "Evde şarj ediyorsanız"
+    metin: "Sigorta ya da kaçak akım rölesi attıysa bir kez kaldırın. Yeniden atıyorsa kullanmayı bırakın ve elektrikçi çağırın. Şarj için uzatma kablosu kullanmayın."
+  - baslik: "Yine olmuyorsa"
+    metin: "Hiçbir noktada şarj olmuyorsa ya da araçta elektrik sistemi uyarısı varsa yetkili servise gidin. Mesajı ve denediğiniz istasyonları söyleyin."
+onay:
+  tarih: 2026-12-22
+  not: Proje sahibi sohbette 'Onayla ve yayınla' dedi (22.12.2026).
+  ozet_hash: a4f47a9de048a8d5
