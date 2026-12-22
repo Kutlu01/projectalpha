@@ -6,9 +6,11 @@ import 'dart:convert';
 import 'package:projectalpha/data/content_api.dart';
 import 'package:projectalpha/data/content_store.dart';
 import 'package:projectalpha/features/ads/ads_service.dart';
+import 'package:projectalpha/features/garage/backup.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'dart:io';
+import 'dart:typed_data';
 
 /// test/fixtures altındaki JSON dosyasını okur (scripts/export_fixtures.sh üretir).
 Map<String, dynamic> readFixture(String name) =>
@@ -33,7 +35,11 @@ class FakeContentApi implements ContentApi {
   /// true ise sürüm sorgusu hiç yanıt vermez (asılı kalan bağlantı).
   bool hang = false;
 
+  /// true ise internet vardır ama sunucu hata döndürür (bakım, kota, 5xx).
+  bool serverDown = false;
+
   void _check() {
+    if (serverDown) throw StateError('500 (test)');
     if (offline) throw const SocketException('çevrimdışı (test)');
   }
 
@@ -146,4 +152,25 @@ class FakeReminderScheduler implements ReminderScheduler {
   @override
   Future<void> schedule(int id, DateTime at, String title, String body, String payload) async =>
       scheduled.add(ScheduledReminder(id, at, title, body, payload));
+}
+
+/// Dosya seçici açmayan yedekleme: kaydedileni bellekte tutar, [toOpen] içeriğini seçilmiş dosya gibi verir.
+class FakeBackupFiles implements BackupFiles {
+  FakeBackupFiles({this.toOpen, this.cancel = false});
+
+  String? toOpen;
+  bool cancel;
+  String? savedName;
+  String? saved;
+
+  @override
+  Future<bool> save(String name, Uint8List bytes) async {
+    if (cancel) return false;
+    savedName = name;
+    saved = utf8.decode(bytes);
+    return true;
+  }
+
+  @override
+  Future<String?> open() async => cancel ? null : toOpen;
 }

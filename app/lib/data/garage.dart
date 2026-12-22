@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/km.dart';
@@ -204,6 +205,19 @@ class GarageState {
   }
 }
 
+/// Araç kayıtlarını okur; bozuk kayıt atlanır, diğer araçlar kalır.
+List<VehicleProfile> parseVehicles(List<dynamic> json) {
+  final out = <VehicleProfile>[];
+  for (final e in json) {
+    try {
+      out.add(VehicleProfile.fromJson(e as Map<String, dynamic>));
+    } on Object catch (hata) {
+      debugPrint('Bozuk araç kaydı atlandı: $hata');
+    }
+  }
+  return out;
+}
+
 class GarageStore {
   static const _listKey = 'garage_v1';
   static const _activeKey = 'garage_active_v1';
@@ -213,12 +227,12 @@ class GarageStore {
     final raw = p.getString(_listKey);
     if (raw == null) return const GarageState();
     try {
-      final list = (jsonDecode(raw) as List<dynamic>)
-          .map((e) => VehicleProfile.fromJson(e as Map<String, dynamic>))
-          .toList(growable: false);
-      return GarageState(vehicles: list, activeId: p.getString(_activeKey));
+      return GarageState(
+        vehicles: parseVehicles(jsonDecode(raw) as List<dynamic>),
+        activeId: p.getString(_activeKey),
+      );
     } on Object {
-      // Bozuk kayıt: boş garajla açılır, kullanıcı aracını yeniden ekler.
+      // Kaydın tamamı okunamıyor: boş garajla açılır, kullanıcı aracını yeniden ekler.
       return const GarageState();
     }
   }

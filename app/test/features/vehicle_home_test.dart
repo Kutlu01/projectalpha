@@ -101,6 +101,17 @@ void main() {
     expect(find.text('Tamir'), findsOneWidget);
   });
 
+  testWidgets('sunucu hata verirse internet suçlanmaz', (tester) async {
+    final api = clioApi()..serverDown = true;
+    await pumpApp(tester, api: api, prefs: readyPrefs());
+    expect(find.text('Sunucuya ulaşılamıyor'), findsOneWidget);
+    expect(find.text('İnternet bağlantısı gerekiyor'), findsNothing);
+    api.serverDown = false;
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tamir'), findsOneWidget);
+  });
+
   testWidgets('içerik bir kez indirildiyse internetsiz yeniden açılışta önbellekten açılır', (tester) async {
     final api = clioApi();
     final store = MemoryContentStore();

@@ -12,6 +12,7 @@ import '../../data/providers.dart';
 import '../../ui/vehicle_silhouette.dart';
 import '../common/retry_view.dart';
 import '../common/save_error.dart';
+import 'backup.dart';
 
 /// Araç ekleme: Marka → Model → Yıl → Motor → Kilometre → Plaka (isteğe bağlı).
 /// Bir üst seçim değişince alttaki seçimler sıfırlanır.
@@ -95,7 +96,7 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
       body: SafeArea(
         child: switch (catalog) {
           AsyncData(:final value) => _form(context, value),
-          AsyncError() => RetryView(onRetry: () => ref.invalidate(catalogProvider)),
+          AsyncError(:final error) => RetryView(error: error, onRetry: () => ref.invalidate(catalogProvider)),
           _ => const Center(child: CircularProgressIndicator()),
         },
       ),
@@ -261,6 +262,17 @@ class _VehicleAddPageState extends ConsumerState<VehicleAddPage> {
         ),
         const SizedBox(height: 28),
         FilledButton(onPressed: _valid && !_saving ? _save : null, child: const Text('Kaydet')),
+        if (ref.watch(activeVehicleProvider) == null) ...[
+          const SizedBox(height: 8),
+          TextButton.icon(
+            icon: const Icon(Icons.settings_backup_restore),
+            label: const Text('Yedekten geri yükle'),
+            onPressed: () async {
+              final ok = await restoreBackup(context, ref);
+              if (ok && context.mounted) context.go('/');
+            },
+          ),
+        ],
       ],
     );
   }

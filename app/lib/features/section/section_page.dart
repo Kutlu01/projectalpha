@@ -30,9 +30,9 @@ class SectionPage extends ConsumerWidget {
     final bundle = ref.watch(bundleProvider);
     return switch (bundle) {
       AsyncData(:final value) when value != null => _tabs(context, value),
-      AsyncError() => Scaffold(
+      AsyncError(:final error) => Scaffold(
         appBar: AppBar(title: Text(_title)),
-        body: RetryView(onRetry: () => ref.invalidate(bundleProvider)),
+        body: RetryView(error: error, onRetry: () => ref.invalidate(bundleProvider)),
       ),
       _ => Scaffold(
         appBar: AppBar(title: Text(_title)),

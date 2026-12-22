@@ -25,7 +25,7 @@ class GuidePage extends ConsumerWidget {
           final Guide g => _GuideBody(guide: g),
           null => const Center(child: Text('Rehber bulunamadı.')),
         },
-        AsyncError() => RetryView(onRetry: () => ref.invalidate(bundleProvider)),
+        AsyncError(:final error) => RetryView(error: error, onRetry: () => ref.invalidate(bundleProvider)),
         _ => const Center(child: CircularProgressIndicator()),
       },
     );

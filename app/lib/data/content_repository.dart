@@ -1,3 +1,5 @@
+import 'dart:io' show SocketException;
+
 import 'package:flutter/foundation.dart' show debugPrint;
 
 import '../core/models/catalog.dart';
@@ -10,6 +12,13 @@ class OfflineNoCacheException implements Exception {
   const OfflineNoCacheException();
   @override
   String toString() => 'İnternet bağlantısı gerekiyor';
+}
+
+/// İnternet var ama sunucu yanıt vermiyor ya da hata döndürüyor; önbellekte de içerik yok.
+class ServerUnavailableException implements Exception {
+  const ServerUnavailableException();
+  @override
+  String toString() => 'Sunucuya ulaşılamıyor';
 }
 
 /// Seçili motor sunucuda artık yok.
@@ -28,6 +37,7 @@ class ContentRepository {
     this._store, {
     this.releaseTimeout = const Duration(seconds: 5),
     this.downloadTimeout = const Duration(seconds: 30),
+    this.bundledCatalog,
   });
 
   final ContentApi _api;
@@ -37,8 +47,30 @@ class ContentRepository {
   final Duration releaseTimeout;
   final Duration downloadTimeout;
 
-  Future<Catalog> loadCatalog() =>
-      _load('catalog', Catalog.fromJson, (c) => c.release, () => _api.fetchCatalog());
+  /// Uygulamayla gelen katalog; sunucuya hiç ulaşılamadıysa araç eklenebilsin diye kullanılır.
+  final Future<Map<String, dynamic>> Function()? bundledCatalog;
+
+  Future<Catalog> loadCatalog() async {
+    try {
+      return await _load('catalog', Catalog.fromJson, (c) => c.release, () => _api.fetchCatalog());
+    } on Object {
+      final bundled = await _bundledCatalog();
+      if (bundled != null) return bundled;
+      rethrow;
+    }
+  }
+
+  Future<Catalog?> _bundledCatalog() async {
+    try {
+      return _tryParse(await bundledCatalog?.call(), Catalog.fromJson);
+    } on Object catch (e) {
+      debugPrint('Gömülü katalog okunamadı: $e');
+      return null;
+    }
+  }
+
+  static Exception _connectionError(Object e) =>
+      e is SocketException ? const OfflineNoCacheException() : const ServerUnavailableException();
 
   Future<VehicleBundle> loadBundle(String engineSlug) => _load(
     'bundle_$engineSlug',
@@ -58,9 +90,9 @@ class ContentRepository {
     final int remote;
     try {
       remote = await _api.fetchRelease().timeout(releaseTimeout);
-    } catch (_) {
+    } catch (e) {
       if (cached != null) return cached;
-      throw const OfflineNoCacheException();
+      throw _connectionError(e);
     }
     if (cached != null && releaseOf(cached) >= remote) return cached;
 
@@ -69,9 +101,9 @@ class ContentRepository {
       json = await download().timeout(downloadTimeout);
     } on EngineNotFoundException {
       rethrow;
-    } catch (_) {
+    } catch (e) {
       if (cached != null) return cached;
-      throw const OfflineNoCacheException();
+      throw _connectionError(e);
     }
 
     final T fresh;

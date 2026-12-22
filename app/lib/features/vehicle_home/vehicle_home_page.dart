@@ -59,7 +59,7 @@ class VehicleHomePage extends ConsumerWidget {
                   AsyncError(:final error) when error is EngineNotFoundException => _EngineGone(
                     vehicle: vehicle,
                   ),
-                  AsyncError() => RetryView(onRetry: () => ref.invalidate(bundleProvider)),
+                  AsyncError(:final error) => RetryView(error: error, onRetry: () => ref.invalidate(bundleProvider)),
                   AsyncData(:final value) when value != null => const _SectionButtons(),
                   _ => const Padding(
                     padding: EdgeInsets.all(32),

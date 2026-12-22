@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -29,6 +31,8 @@ final contentRepositoryProvider = FutureProvider<ContentRepository>(
   (ref) async => ContentRepository(
     ref.watch(contentApiProvider),
     ContentStore(await ref.watch(contentDirProvider.future)),
+    bundledCatalog: () async =>
+        jsonDecode(await rootBundle.loadString('assets/catalog.json', cache: false)) as Map<String, dynamic>,
   ),
 );
 
@@ -74,6 +78,15 @@ class Garage extends AsyncNotifier<GarageState> {
   /// Aracı ekler ve aktif yapar.
   Future<void> add(VehicleProfile v) =>
       _mutate((s) => GarageState(vehicles: [...s.vehicles.where((e) => e.id != v.id), v], activeId: v.id));
+
+  /// Yedekteki araçları ekler; garajda aynı araç varsa yedekteki hali geçerli olur, diğer araçlar kalır.
+  Future<void> restore(GarageState backup) => _mutate((s) {
+    final ids = {for (final v in backup.vehicles) v.id};
+    return GarageState(
+      vehicles: [...s.vehicles.where((v) => !ids.contains(v.id)), ...backup.vehicles],
+      activeId: backup.active?.id ?? s.activeId,
+    );
+  });
 
   /// Aracı siler; aktif araç silinirse ilk kalan araç aktif olur.
   Future<void> remove(String id) => _mutate((s) {

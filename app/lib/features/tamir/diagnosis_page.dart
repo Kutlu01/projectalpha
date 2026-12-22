@@ -58,7 +58,7 @@ class DiagnosisPage extends ConsumerWidget {
           final Symptom s when s.nodes.any((n) => n.parentId == null) => _Flow(symptom: s),
           _ => const Center(child: Text('Belirti bulunamadı.')),
         },
-        AsyncError() => RetryView(onRetry: () => ref.invalidate(bundleProvider)),
+        AsyncError(:final error) => RetryView(error: error, onRetry: () => ref.invalidate(bundleProvider)),
         _ => const Center(child: CircularProgressIndicator()),
       },
     );

@@ -78,4 +78,8 @@ void main() {
     expect(find.text('Hakkında'), findsOneWidget);
     expect(find.text('Reklam tercihleri'), findsNothing);
   });
+
+  test('reklam yüklenemezse aralığı artan sınırlı sayıda yeniden denenir', () {
+    expect([for (var i = 1; i <= 6; i++) adRetryDelay(i)?.inSeconds], [30, 60, 120, 240, 480, null]);
+  });
 }

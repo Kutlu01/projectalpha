@@ -6,6 +6,7 @@ import '../../data/garage.dart';
 import '../../data/providers.dart';
 import '../../ui/plate_badge.dart';
 import '../../ui/vehicle_silhouette.dart';
+import 'backup.dart';
 
 /// "Araçlarım": kayıtlı araçlar; dokununca aktif olur, Sil ile kaldırılır.
 class GaragePage extends ConsumerWidget {
@@ -33,7 +34,22 @@ class GaragePage extends ConsumerWidget {
     final activeId = garage.active?.id;
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Araçlarım')),
+      appBar: AppBar(
+        title: const Text('Araçlarım'),
+        actions: [
+          PopupMenuButton<void>(
+            tooltip: 'Yedekleme',
+            icon: const Icon(Icons.save_alt),
+            itemBuilder: (_) => [
+              PopupMenuItem(onTap: () => saveBackup(context, ref), child: const Text('Yedeği kaydet')),
+              PopupMenuItem(
+                onTap: () => restoreBackup(context, ref),
+                child: const Text('Yedekten geri yükle'),
+              ),
+            ],
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/vehicle/add'),
         icon: const Icon(Icons.add),
