@@ -98,6 +98,8 @@ class Garage extends AsyncNotifier<GarageState> {
     int? lastServiceKm,
     DateTime? lastInspectionDate,
     DateTime? registrationDate,
+    int? serviceIntervalKm,
+    int? serviceIntervalMonths,
   }) => _update(
     id,
     (v) => v.withReminder(
@@ -106,32 +108,27 @@ class Garage extends AsyncNotifier<GarageState> {
       lastServiceKm: lastServiceKm,
       lastInspectionDate: lastInspectionDate,
       registrationDate: registrationDate,
+      serviceIntervalKm: serviceIntervalKm,
+      serviceIntervalMonths: serviceIntervalMonths,
     ),
   );
 
   /// Son bakımı [today] olarak kaydeder; km verilmezse aracın güncel km'si yazılır.
   Future<void> markServiceDone(String id, DateTime today, {int? km}) => _update(
     id,
-    (v) => v.withReminder(
-      yearlyKm: v.yearlyKm,
+    (v) => v.copyWith(
       lastServiceDate: DateTime(today.year, today.month, today.day),
       lastServiceKm: km ?? v.km,
-      lastInspectionDate: v.lastInspectionDate,
-      registrationDate: v.registrationDate,
     ),
   );
 
   /// Son muayeneyi [today] olarak kaydeder.
-  Future<void> markInspectionDone(String id, DateTime today) => _update(
-    id,
-    (v) => v.withReminder(
-      yearlyKm: v.yearlyKm,
-      lastServiceDate: v.lastServiceDate,
-      lastServiceKm: v.lastServiceKm,
-      lastInspectionDate: DateTime(today.year, today.month, today.day),
-      registrationDate: v.registrationDate,
-    ),
-  );
+  Future<void> markInspectionDone(String id, DateTime today) =>
+      _update(id, (v) => v.copyWith(lastInspectionDate: DateTime(today.year, today.month, today.day)));
+
+  /// Muayene aralığını belirler: ticari araç ve kamyonet her yıl, hususi otomobil 3, sonra 2 yılda bir.
+  Future<void> setCommercial(String id, bool commercial) =>
+      _update(id, (v) => v.copyWith(commercial: commercial));
 
   Future<void> updateKm(String id, int km) => _mutate(
     (s) => GarageState(

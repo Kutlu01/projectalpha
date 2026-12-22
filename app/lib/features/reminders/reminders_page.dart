@@ -178,7 +178,7 @@ class _BakimKarti extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final i = ref.watch(serviceIntervalProvider(v.engineSlug)).value ?? ServiceInterval.fallback;
+    final i = intervalFor(v, ref.watch(serviceIntervalProvider(v.engineSlug)).value ?? ServiceInterval.fallback);
     final due = serviceDue(v, i, DateTime.now());
     return _Kart(
       ikon: Icons.oil_barrel_outlined,
@@ -187,7 +187,13 @@ class _BakimKarti extends ConsumerWidget {
         ..._durum(context, 'Bakım', due),
         if (due == null) const Text('Son bakım tarihini ve km\'sini girin.'),
         Text('Aralık: ${i.months} ay ya da ${formatKm(i.km)}'),
-        if (i.assumed) const Text('Bu motorun bakım aralığı bilinmiyor; 12 ay / 15.000 km varsayım olarak kullanıldı.'),
+        if (i.assumed)
+          const Text(
+            'Bu motorun bakım aralığı bilinmiyor; 12 ay / 15.000 km varsayım olarak kullanıldı. '
+            'Kılavuzdaki aralığı "Bilgileri düzenle" ile girebilirsiniz.',
+          )
+        else if (i.custom)
+          const Text('Bu aralığı siz girdiniz.'),
         Text('Yıllık km tahmini: ${formatKm(estimatedYearlyKm(v))}'),
         const SizedBox(height: 8),
         _TakvimKarti(
@@ -252,7 +258,24 @@ class _MuayeneKarti extends ConsumerWidget {
       children: [
         ..._durum(context, 'Muayene', due),
         if (due == null) const Text('Son muayene tarihini ya da sıfır araçsa ilk tescil tarihini girin.'),
-        const Text('Sıfır araç ilk muayeneye 3 yılda, sonra 2 yılda bir girer.'),
+        const SizedBox(height: 8),
+        SegmentedButton<bool>(
+          key: const Key('inspection-type'),
+          showSelectedIcon: false,
+          segments: const [
+            ButtonSegment(value: false, label: Text('Hususi otomobil')),
+            ButtonSegment(value: true, label: Text('Ticari / kamyonet')),
+          ],
+          selected: {v.commercial},
+          onSelectionChanged: (s) => ref.read(garageProvider.notifier).setCommercial(v.id, s.first),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          v.commercial
+              ? 'Ticari araç ve kamyonet ilk yılın sonunda, sonra her yıl muayeneye girer.'
+              : 'Hususi otomobil ilk muayeneye 3 yılda, sonra 2 yılda bir girer. Ruhsatında kamyonet ya da ticari '
+                    'yazan araç için diğerini seçin.',
+        ),
         const SizedBox(height: 8),
         _TakvimKarti(
           key: const Key('inspection-date'),
@@ -338,6 +361,10 @@ class _BilgiFormuState extends ConsumerState<_BilgiFormu> {
   late final _yillik = TextEditingController(
     text: widget.v.yearlyKm == null ? '' : formatKm(widget.v.yearlyKm!).replaceAll(' km', ''),
   );
+  late final _aralikKm = TextEditingController(
+    text: widget.v.serviceIntervalKm == null ? '' : formatKm(widget.v.serviceIntervalKm!).replaceAll(' km', ''),
+  );
+  late final _aralikAy = TextEditingController(text: widget.v.serviceIntervalMonths?.toString() ?? '');
   late final _muayene = TextEditingController(text: _t(widget.v.lastInspectionDate));
   late final _tescil = TextEditingController(text: _t(widget.v.registrationDate));
 
@@ -345,7 +372,7 @@ class _BilgiFormuState extends ConsumerState<_BilgiFormu> {
 
   @override
   void dispose() {
-    for (final c in [_bakimTarihi, _bakimKm, _yillik, _muayene, _tescil]) {
+    for (final c in [_bakimTarihi, _bakimKm, _yillik, _aralikKm, _aralikAy, _muayene, _tescil]) {
       c.dispose();
     }
     super.dispose();
@@ -362,6 +389,18 @@ class _BilgiFormuState extends ConsumerState<_BilgiFormu> {
   String? _kmDogrula(String? s) {
     if (s == null || s.trim().isEmpty) return null;
     return parseKm(s) == null ? 'Geçerli bir km girin' : null;
+  }
+
+  String? _aralikKmDogrula(String? s) {
+    if (s == null || s.trim().isEmpty) return null;
+    final km = parseKm(s);
+    return km == null || km < 1000 || km > 100000 ? '1.000 ile 100.000 arasında bir km girin' : null;
+  }
+
+  String? _aralikAyDogrula(String? s) {
+    if (s == null || s.trim().isEmpty) return null;
+    final ay = int.tryParse(s.trim());
+    return ay == null || ay < 1 || ay > 60 ? '1 ile 60 arasında bir ay sayısı girin' : null;
   }
 
   /// Etiket kutunun üstünde ayrı satırda durur; kutular arasında boşluk bırakılır.
@@ -402,6 +441,8 @@ class _BilgiFormuState extends ConsumerState<_BilgiFormu> {
           lastServiceKm: k(_bakimKm),
           lastInspectionDate: d(_muayene),
           registrationDate: d(_tescil),
+          serviceIntervalKm: k(_aralikKm),
+          serviceIntervalMonths: int.tryParse(_aralikAy.text.trim()),
         );
     if (mounted) Navigator.of(context).pop();
   }
@@ -420,6 +461,8 @@ class _BilgiFormuState extends ConsumerState<_BilgiFormu> {
             _alan(_bakimTarihi, 'Son bakım tarihi', _tarihDogrula, ipucu: 'GG.AA.YYYY'),
             _alan(_bakimKm, 'Son bakımdaki km', _kmDogrula, ipucu: 'Örn. 45.000'),
             _alan(_yillik, 'Yılda yaklaşık kaç km?', _kmDogrula, ipucu: '15.000'),
+            _alan(_aralikKm, 'Bakım aralığı (km)', _aralikKmDogrula, ipucu: 'Kılavuzda yazan, örn. 15.000'),
+            _alan(_aralikAy, 'Bakım aralığı (ay)', _aralikAyDogrula, ipucu: 'Kılavuzda yazan, örn. 12'),
             _alan(_muayene, 'Son muayene tarihi', _tarihDogrula, ipucu: 'GG.AA.YYYY'),
             _alan(_tescil, 'İlk tescil tarihi', _tarihDogrula, ipucu: 'Sıfır araç için'),
           ],

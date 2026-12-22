@@ -111,16 +111,24 @@ class ScheduledReminder {
 }
 
 class FakeReminderScheduler implements ReminderScheduler {
-  FakeReminderScheduler({this.permission = true});
+  FakeReminderScheduler({this.permission = true, this.initGate});
 
   bool permission;
+
+  /// Verilirse bildirim sistemi bu tamamlanana kadar hazır olmaz; önce çağrılan işlemler hata verir.
+  final Completer<void>? initGate;
+  bool ready = false;
   int cancelAllCount = 0;
   int permissionRequests = 0;
   final scheduled = <ScheduledReminder>[];
   void Function(String payload)? onTap;
 
   @override
-  Future<void> init(void Function(String payload) onTap) async => this.onTap = onTap;
+  Future<void> init(void Function(String payload) onTap) async {
+    this.onTap = onTap;
+    await initGate?.future;
+    ready = true;
+  }
 
   @override
   Future<bool> requestPermission() async {
@@ -130,6 +138,7 @@ class FakeReminderScheduler implements ReminderScheduler {
 
   @override
   Future<void> cancelAll() async {
+    if (!ready && initGate != null) throw StateError('bildirim sistemi hazır değil');
     cancelAllCount++;
     scheduled.clear();
   }

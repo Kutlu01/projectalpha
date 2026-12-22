@@ -24,6 +24,9 @@ class VehicleProfile {
     this.lastServiceKm,
     this.lastInspectionDate,
     this.registrationDate,
+    this.commercial = false,
+    this.serviceIntervalKm,
+    this.serviceIntervalMonths,
   });
 
   factory VehicleProfile.fromJson(Map<String, dynamic> j) {
@@ -46,6 +49,9 @@ class VehicleProfile {
       lastServiceKm: opt(j, 'last_service_km'),
       lastInspectionDate: _tarih(j, 'last_inspection_date'),
       registrationDate: _tarih(j, 'registration_date'),
+      commercial: opt<bool>(j, 'commercial') ?? false,
+      serviceIntervalKm: opt(j, 'service_interval_km'),
+      serviceIntervalMonths: opt(j, 'service_interval_months'),
     );
   }
 
@@ -75,6 +81,13 @@ class VehicleProfile {
   /// Hiç muayene olmamış araç için ilk tescil tarihi.
   final DateTime? registrationDate;
 
+  /// Ticari araç ya da kamyonet: muayenesi her yıldır (hususi otomobilde 3, sonra 2 yıl).
+  final bool commercial;
+
+  /// Kullanıcının kılavuzdan girdiği bakım aralığı; girilmediyse içerikteki değer kullanılır.
+  final int? serviceIntervalKm;
+  final int? serviceIntervalMonths;
+
   String get title => '$brand $generation · $engineName';
   String get subtitle => '$year · ${formatKm(km)}';
 
@@ -95,34 +108,64 @@ class VehicleProfile {
     'last_service_km': lastServiceKm,
     'last_inspection_date': lastInspectionDate?.toIso8601String(),
     'registration_date': registrationDate?.toIso8601String(),
+    'commercial': commercial,
+    'service_interval_km': serviceIntervalKm,
+    'service_interval_months': serviceIntervalMonths,
   };
 
-  VehicleProfile copyWith({int? km, DateTime? kmUpdatedAt}) => VehicleProfile(
-    id: id,
-    engineSlug: engineSlug,
-    brand: brand,
-    model: model,
-    generation: generation,
-    year: year,
-    engineName: engineName,
-    bodyType: bodyType,
+  VehicleProfile copyWith({
+    int? km,
+    DateTime? kmUpdatedAt,
+    DateTime? lastServiceDate,
+    int? lastServiceKm,
+    DateTime? lastInspectionDate,
+    bool? commercial,
+  }) => _with(
     km: km ?? this.km,
     kmUpdatedAt: kmUpdatedAt ?? this.kmUpdatedAt,
-    plate: plate,
     yearlyKm: yearlyKm,
-    lastServiceDate: lastServiceDate,
-    lastServiceKm: lastServiceKm,
-    lastInspectionDate: lastInspectionDate,
+    lastServiceDate: lastServiceDate ?? this.lastServiceDate,
+    lastServiceKm: lastServiceKm ?? this.lastServiceKm,
+    lastInspectionDate: lastInspectionDate ?? this.lastInspectionDate,
     registrationDate: registrationDate,
+    commercial: commercial ?? this.commercial,
+    serviceIntervalKm: serviceIntervalKm,
+    serviceIntervalMonths: serviceIntervalMonths,
   );
 
-  /// Hatırlatıcı bilgilerinin hepsini verilen değerlerle değiştirir (verilmeyen alan silinir).
+  /// Hatırlatıcı formundaki bilgilerin hepsini verilen değerlerle değiştirir (verilmeyen alan silinir).
   VehicleProfile withReminder({
     int? yearlyKm,
     DateTime? lastServiceDate,
     int? lastServiceKm,
     DateTime? lastInspectionDate,
     DateTime? registrationDate,
+    int? serviceIntervalKm,
+    int? serviceIntervalMonths,
+  }) => _with(
+    km: km,
+    kmUpdatedAt: kmUpdatedAt,
+    yearlyKm: yearlyKm,
+    lastServiceDate: lastServiceDate,
+    lastServiceKm: lastServiceKm,
+    lastInspectionDate: lastInspectionDate,
+    registrationDate: registrationDate,
+    commercial: commercial,
+    serviceIntervalKm: serviceIntervalKm,
+    serviceIntervalMonths: serviceIntervalMonths,
+  );
+
+  VehicleProfile _with({
+    required int km,
+    required DateTime kmUpdatedAt,
+    required int? yearlyKm,
+    required DateTime? lastServiceDate,
+    required int? lastServiceKm,
+    required DateTime? lastInspectionDate,
+    required DateTime? registrationDate,
+    required bool commercial,
+    required int? serviceIntervalKm,
+    required int? serviceIntervalMonths,
   }) => VehicleProfile(
     id: id,
     engineSlug: engineSlug,
@@ -140,6 +183,9 @@ class VehicleProfile {
     lastServiceKm: lastServiceKm,
     lastInspectionDate: lastInspectionDate,
     registrationDate: registrationDate,
+    commercial: commercial,
+    serviceIntervalKm: serviceIntervalKm,
+    serviceIntervalMonths: serviceIntervalMonths,
   );
 }
 

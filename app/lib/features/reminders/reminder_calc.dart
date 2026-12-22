@@ -4,15 +4,29 @@ import '../../data/garage.dart';
 /// Yıllık km bilinmiyorsa kullanılan tahmin.
 const defaultYearlyKm = 15000;
 
-/// Motorun bakım aralığı. [assumed] doğruysa değer paketten gelmedi, varsayılandır.
+/// Bakım aralığı. [assumed] doğruysa değerlerden en az biri varsayımdır; [custom] doğruysa kullanıcı girdi.
 class ServiceInterval {
-  const ServiceInterval({required this.km, required this.months, this.assumed = false});
+  const ServiceInterval({required this.km, required this.months, this.assumed = false, this.custom = false});
 
   static const fallback = ServiceInterval(km: 15000, months: 12, assumed: true);
 
   final int km;
   final int months;
   final bool assumed;
+  final bool custom;
+}
+
+/// Aracın geçerli bakım aralığı: kullanıcının girdiği değer, içerikteki [content] değerinin önüne geçer.
+ServiceInterval intervalFor(VehicleProfile v, ServiceInterval content) {
+  final km = v.serviceIntervalKm;
+  final ay = v.serviceIntervalMonths;
+  if (km == null && ay == null) return content;
+  return ServiceInterval(
+    km: km ?? content.km,
+    months: ay ?? content.months,
+    assumed: content.assumed && (km == null || ay == null),
+    custom: true,
+  );
 }
 
 ServiceInterval serviceIntervalFrom(List<SpecItem> specs) {
@@ -72,19 +86,31 @@ DateTime? serviceDue(VehicleProfile v, ServiceInterval i, DateTime now) {
   return kmGunu.isBefore(tarih) ? kmGunu : tarih;
 }
 
-/// Sonraki muayene günü: son muayeneden 2 yıl, hiç muayene olmamışsa tescilden 3 yıl sonra.
+/// Sonraki muayene günü. Araç Muayene Yönetmeliği (RG 6.1.2021/31356) m. 14: hususi otomobil ilk üç yaş
+/// sonunda, sonra iki yılda bir; kamyonet ve ticari araçlar ilk yaş sonunda, sonra her yıl.
 DateTime? inspectionDue(VehicleProfile v) {
   final son = v.lastInspectionDate;
-  if (son != null) return addMonths(_gun(son), 24);
+  if (son != null) return addMonths(_gun(son), v.commercial ? 12 : 24);
   final tescil = v.registrationDate;
-  if (tescil != null) return addMonths(_gun(tescil), 36);
+  if (tescil != null) return addMonths(_gun(tescil), v.commercial ? 12 : 36);
   return null;
 }
 
-/// [due]'dan 30 ve 7 gün önce, saat 10:00; [now]'dan önce kalanlar atılır.
-List<DateTime> notifyTimes(DateTime due, DateTime now) => [
-  for (final g in const [30, 7]) DateTime(due.year, due.month, due.day - g, 10),
-].where((t) => t.isAfter(now)).toList(growable: false);
+/// Kurulacak bildirim: [daysLeft] kalan gün; 0 günü geldi, eksi değer gecikme.
+typedef NotifyTime = ({int daysLeft, DateTime at});
+
+/// Bildirim günleri, saat 10:00: 30 ve 7 gün önce, gününde, 1 hafta sonra ve ardından ayda bir (sıradaki
+/// üç ay). Her açılışta yeniden kurulduğu için gecikme sürdükçe hatırlatma da sürer. [now]'dan öncekiler atılır.
+List<NotifyTime> notifyTimes(DateTime due, DateTime now) {
+  NotifyTime z(int kalan) => (daysLeft: kalan, at: DateTime(due.year, due.month, due.day - kalan, 10));
+  var n = 1;
+  while (!z(-30 * n).at.isAfter(now)) {
+    n++;
+  }
+  return [
+    for (final k in [30, 7, 0, -7, -30 * n, -30 * (n + 1), -30 * (n + 2)]) z(k),
+  ].where((t) => t.at.isAfter(now)).toList(growable: false);
+}
 
 /// Geçmiş bir tarihteki km tahmini: güncel km'den, o tarihten bu yana yıllık kullanıma göre gidilen yol düşülür.
 int kmOnDate(VehicleProfile v, DateTime date) {

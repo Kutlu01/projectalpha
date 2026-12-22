@@ -12,7 +12,6 @@ import 'features/tamir/warning_light_page.dart';
 import 'features/vehicle_home/vehicle_home_page.dart';
 import 'features/garage/garage_page.dart';
 import 'features/garage/vehicle_add_page.dart';
-import 'features/reminders/reminder_scheduler.dart';
 import 'features/reminders/reminder_service.dart';
 import 'features/about/about_page.dart';
 import 'features/reminders/reminders_page.dart';
@@ -60,7 +59,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/agreement', builder: (_, _) => const AgreementPage()),
       GoRoute(path: '/vehicle/add', builder: (_, _) => const VehicleAddPage()),
       GoRoute(path: '/garage', builder: (_, _) => const GaragePage()),
-      GoRoute(path: '/', builder: (_, _) => const VehicleHomePage()),
+      GoRoute(
+        path: '/',
+        builder: (_, _) => const VehicleHomePage(),
+        routes: [GoRoute(path: 'reminders', builder: (_, _) => const RemindersPage())],
+      ),
       GoRoute(
         path: '/section/:section',
         builder: (_, s) => SectionPage(section: s.pathParameters['section']!),
@@ -73,7 +76,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/light/:code',
         builder: (_, s) => WarningLightPage(code: s.pathParameters['code']!),
       ),
-      GoRoute(path: '/reminders', builder: (_, _) => const RemindersPage()),
       GoRoute(path: '/about', builder: (_, _) => const AboutPage()),
       GoRoute(
         path: '/diagnosis/:slug',
@@ -88,8 +90,11 @@ class ProjectAlphaApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Bildirime dokununca ana sayfanın üstünde açılır; geri tuşu uygulamadan çıkarmaz.
+    ref.listen(reminderTapProvider, (_, payload) {
+      if (payload != null) ref.read(routerProvider).go(payload);
+    });
     ref.watch(reminderSyncProvider);
-    ref.watch(reminderInitProvider);
     return MaterialApp.router(
       title: 'ProjectAlpha',
       debugShowCheckedModeBanner: false,
@@ -103,12 +108,3 @@ class ProjectAlphaApp extends ConsumerWidget {
     );
   }
 }
-
-/// Bildirim sistemini başlatır; bildirime dokunulunca payload'daki sayfaya gider.
-final reminderInitProvider = FutureProvider<void>((ref) async {
-  try {
-    await ref.read(reminderSchedulerProvider).init((payload) => ref.read(routerProvider).go(payload));
-  } on Object catch (e) {
-    debugPrint('Bildirimler başlatılamadı: $e');
-  }
-});

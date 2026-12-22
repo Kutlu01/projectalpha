@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -102,6 +103,74 @@ void main() {
     s.onTap!(reminderPayload);
     await tester.pumpAndSettle();
     expect(find.text('Bakım bilgisi eksik'), findsOneWidget);
+  });
+
+  testWidgets('bildirimden acilan sayfadan geri donunce ana sayfa gelir', (tester) async {
+    final s = FakeReminderScheduler();
+    await pumpApp(tester, api: clioApi(), prefs: readyPrefs(), extra: [reminderSchedulerProvider.overrideWithValue(s)]);
+    s.onTap!(reminderPayload);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reminders-button')), findsOneWidget);
+    // Aynı bildirime ikinci kez dokunmak da sayfayı açar.
+    s.onTap!(reminderPayload);
+    await tester.pumpAndSettle();
+    expect(find.text('Bakım bilgisi eksik'), findsOneWidget);
+  });
+
+  testWidgets('bildirimler ancak bildirim sistemi hazir olunca kurulur', (tester) async {
+    final gate = Completer<void>();
+    final s = FakeReminderScheduler(initGate: gate);
+    await pumpApp(
+      tester,
+      api: clioApi(),
+      prefs: prefsWith({'last_inspection_date': DateTime.now().toIso8601String()}),
+      extra: [reminderSchedulerProvider.overrideWithValue(s)],
+    );
+    expect(s.scheduled, isEmpty);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(s.scheduled, isNotEmpty);
+  });
+
+  testWidgets('ticari secilince muayene yillik hesaplanir ve kaydedilir', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final n = DateTime.now();
+    await openReminders(tester, prefsWith({'last_inspection_date': DateTime(n.year, n.month, n.day).toIso8601String()}));
+    expect(find.textContaining('ilk muayeneye 3 yılda'), findsOneWidget);
+    await tester.tap(find.text('Ticari / kamyonet'));
+    await tester.pumpAndSettle();
+    final bugun = DateTime(n.year, n.month, n.day);
+    expect(find.textContaining('Sonraki muayene: ${tarihYaz(addMonths(bugun, 12))}'), findsOneWidget);
+    expect(find.textContaining('her yıl'), findsOneWidget);
+    expect((await storedVehicle())['commercial'], true);
+  });
+
+  testWidgets('kullanici kendi bakim araligini girer; bakim tarihi secince silinmez', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await openReminders(tester, prefsWith({'last_service_date': DateTime.now().toIso8601String()}));
+    await tester.tap(find.text('Bilgileri düzenle'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('Bakım aralığı (km)')), '10.000');
+    await tester.enterText(find.byKey(const Key('Bakım aralığı (ay)')), '99');
+    await tester.pump();
+    expect(find.text('1 ile 60 arasında bir ay sayısı girin'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('Bakım aralığı (ay)')), '6');
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Aralık: 6 ay ya da 10.000 km'), findsOneWidget);
+    expect(find.textContaining('varsayım'), findsNothing);
+    await tester.tap(find.byKey(const Key('service-date')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tamam'));
+    await tester.pumpAndSettle();
+    final v = await storedVehicle();
+    expect([v['service_interval_km'], v['service_interval_months']], [10000, 6]);
   });
 
   testWidgets('takvimden muayene tarihi secilince sonraki muayene 2 yil sonra', (tester) async {

@@ -11,6 +11,9 @@ VehicleProfile arac({
   int? lastServiceKm,
   DateTime? lastInspectionDate,
   DateTime? registrationDate,
+  bool commercial = false,
+  int? intervalKm,
+  int? intervalMonths,
 }) => VehicleProfile(
   id: 'v1',
   engineSlug: 'renault-clio-5-15dci-100',
@@ -27,6 +30,9 @@ VehicleProfile arac({
   lastServiceKm: lastServiceKm,
   lastInspectionDate: lastInspectionDate,
   registrationDate: registrationDate,
+  commercial: commercial,
+  serviceIntervalKm: intervalKm,
+  serviceIntervalMonths: intervalMonths,
 );
 
 void main() {
@@ -44,6 +50,21 @@ void main() {
     test('yoksa varsayilan 12 ay / 15000 km', () {
       final r = serviceIntervalFrom(const []);
       expect([r.km, r.months, r.assumed], [15000, 12, true]);
+    });
+  });
+
+  group('kullanicinin araligi', () {
+    test('ikisi de girilmisse icerikteki deger yerine kullanilir', () {
+      final r = intervalFor(arac(intervalKm: 10000, intervalMonths: 6), ServiceInterval.fallback);
+      expect([r.km, r.months, r.assumed, r.custom], [10000, 6, false, true]);
+    });
+    test('biri girilmisse digeri icerikten gelir ve varsayim notu kalir', () {
+      final r = intervalFor(arac(intervalKm: 10000), ServiceInterval.fallback);
+      expect([r.km, r.months, r.assumed, r.custom], [10000, 12, true, true]);
+    });
+    test('girilmemisse icerik aynen kalir', () {
+      final r = intervalFor(arac(), i);
+      expect([r.km, r.months, r.assumed, r.custom], [15000, 12, false, false]);
     });
   });
 
@@ -102,6 +123,16 @@ void main() {
     test('hic muayene olmamis sifir arac tescilden 3 yil sonra', () {
       expect(inspectionDue(arac(registrationDate: DateTime(2024, 2, 29))), DateTime(2027, 2, 28));
     });
+    test('ticari arac ve kamyonet ilk yildan sonra her yil', () {
+      expect(
+        inspectionDue(arac(registrationDate: DateTime(2026, 3, 1), commercial: true)),
+        DateTime(2027, 3, 1),
+      );
+      expect(
+        inspectionDue(arac(lastInspectionDate: DateTime(2026, 5, 10), commercial: true)),
+        DateTime(2027, 5, 10),
+      );
+    });
     test('son muayene varsa tescil tarihi kullanilmaz', () {
       final v = arac(registrationDate: DateTime(2020, 1, 1), lastInspectionDate: DateTime(2026, 1, 1));
       expect(inspectionDue(v), DateTime(2028, 1, 1));
@@ -112,12 +143,28 @@ void main() {
   });
 
   group('bildirim zamanlari', () {
-    test('30 ve 7 gun once saat 10:00', () {
-      expect(notifyTimes(DateTime(2027, 3, 1), now), [DateTime(2027, 1, 30, 10), DateTime(2027, 2, 22, 10)]);
+    List<(int, DateTime)> z(DateTime due) => [for (final n in notifyTimes(due, now)) (n.daysLeft, n.at)];
+
+    test('30 ve 7 gun once, gununde, 1 hafta sonra ve sonra ayda bir; saat 10:00', () {
+      expect(z(DateTime(2027, 3, 1)), [
+        (30, DateTime(2027, 1, 30, 10)),
+        (7, DateTime(2027, 2, 22, 10)),
+        (0, DateTime(2027, 3, 1, 10)),
+        (-7, DateTime(2027, 3, 8, 10)),
+        (-30, DateTime(2027, 3, 31, 10)),
+        (-60, DateTime(2027, 4, 30, 10)),
+        (-90, DateTime(2027, 5, 30, 10)),
+      ]);
     });
     test('gecmise dusenler atilir', () {
-      expect(notifyTimes(DateTime(2026, 12, 11), now), [DateTime(2026, 12, 4, 10)]);
-      expect(notifyTimes(DateTime(2026, 12, 3), now), isEmpty);
+      expect(z(DateTime(2026, 12, 11)).first, (7, DateTime(2026, 12, 4, 10)));
+      expect(z(DateTime(2026, 12, 3)).first, (0, DateTime(2026, 12, 3, 10)));
+    });
+    test('cok gecikmis is icin de ayda bir hatirlatma kurulur', () {
+      final r = z(DateTime(2025, 12, 1));
+      expect(r, hasLength(3));
+      expect(r.every((e) => e.$1 < -300 && e.$2.isAfter(now)), isTrue);
+      expect(r.first.$2.difference(now).inDays, lessThanOrEqualTo(30));
     });
   });
 }

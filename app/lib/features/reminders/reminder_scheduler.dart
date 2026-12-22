@@ -35,8 +35,11 @@ final reminderSchedulerProvider = Provider<ReminderScheduler>((ref) => NoReminde
 String _tarih(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
 
+/// Araç ve tür başına ayrılan bildirim numarası sayısı ([notifyTimes] en çok 7 zaman döndürür).
+const _idPayi = 10;
+
 /// Bütün hatırlatıcı bildirimlerini iptal edip garajdaki araçlara göre yeniden kurar.
-/// [intervals]: motor slug'ı → bakım aralığı (yoksa varsayılan).
+/// [intervals]: motor slug'ı → içerikteki bakım aralığı (yoksa varsayılan).
 Future<void> syncReminders(
   ReminderScheduler s,
   List<VehicleProfile> vehicles,
@@ -46,38 +49,46 @@ Future<void> syncReminders(
   await s.cancelAll();
   for (var i = 0; i < vehicles.length; i++) {
     final v = vehicles[i];
-    final ad = '${v.brand} ${v.generation}';
-    final bakim = serviceDue(v, intervals[v.engineSlug] ?? ServiceInterval.fallback, now);
-    final muayene = inspectionDue(v);
-    final kalan = ['1 ay', '1 hafta'];
-    if (bakim != null) {
-      final zamanlar = notifyTimes(bakim, now);
-      final atlanan = 2 - zamanlar.length;
+    final aralik = intervalFor(v, intervals[v.engineSlug] ?? ServiceInterval.fallback);
+    final isler = [(serviceDue(v, aralik, now), _bakimMetni), (inspectionDue(v), _muayeneMetni)];
+    for (var tur = 0; tur < isler.length; tur++) {
+      final (due, metin) = isler[tur];
+      if (due == null) continue;
+      final zamanlar = notifyTimes(due, now);
       for (var k = 0; k < zamanlar.length; k++) {
+        final (baslik, govde) = metin(zamanlar[k].daysLeft, _tarih(due));
         await s.schedule(
-          i * 10 + atlanan + k,
-          zamanlar[k],
-          'Bakım zamanı yaklaşıyor',
-          '$ad: bakıma yaklaşık ${kalan[atlanan + k]} kaldı (${_tarih(bakim)}). Yapılacakları görmek için dokunun.',
-          reminderPayload,
-        );
-      }
-    }
-    if (muayene != null) {
-      final zamanlar = notifyTimes(muayene, now);
-      final atlanan = 2 - zamanlar.length;
-      for (var k = 0; k < zamanlar.length; k++) {
-        await s.schedule(
-          i * 10 + 2 + atlanan + k,
-          zamanlar[k],
-          'Muayene zamanı yaklaşıyor',
-          '$ad: araç muayenesine ${kalan[atlanan + k]} kaldı (${_tarih(muayene)}). Randevu almayı unutmayın.',
+          (i * isler.length + tur) * _idPayi + k,
+          zamanlar[k].at,
+          baslik,
+          '${v.brand} ${v.generation}: $govde',
           reminderPayload,
         );
       }
     }
   }
 }
+
+(String, String) _bakimMetni(int kalan, String tarih) => switch (kalan) {
+  > 0 => (
+    'Bakım zamanı yaklaşıyor',
+    'bakıma yaklaşık ${kalan >= 30 ? '1 ay' : '1 hafta'} kaldı ($tarih). Yapılacakları görmek için dokunun.',
+  ),
+  0 => ('Bakım zamanı geldi', 'bakım günü bugün. Yapılacakları görmek için dokunun.'),
+  _ => ('Bakım gecikti', 'bakım zamanı $tarih tarihinde geldi. Yaptırdıysanız tarihi uygulamaya girin.'),
+};
+
+(String, String) _muayeneMetni(int kalan, String tarih) => switch (kalan) {
+  > 0 => (
+    'Muayene zamanı yaklaşıyor',
+    'araç muayenesine ${kalan >= 30 ? '1 ay' : '1 hafta'} kaldı ($tarih). Randevu almayı unutmayın.',
+  ),
+  0 => ('Muayene günü geldi', 'araç muayenesinin son günü bugün.'),
+  _ => (
+    'Muayene süresi geçti',
+    'muayene süresi $tarih tarihinde doldu. Randevu alın; yaptırdıysanız tarihi uygulamaya girin.',
+  ),
+};
 
 /// flutter_local_notifications ile Android/iOS yerel bildirimleri. Saat dilimi Europe/Istanbul.
 class LocalReminderScheduler implements ReminderScheduler {
@@ -98,7 +109,7 @@ class LocalReminderScheduler implements ReminderScheduler {
     tzdata.initializeTimeZones();
     tz.setLocalLocation(tz.getLocation('Europe/Istanbul'));
     await _plugin.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+      settings: const InitializationSettings(android: AndroidInitializationSettings('ic_stat_hatirlatici')),
       onDidReceiveNotificationResponse: (r) {
         final p = r.payload;
         if (p != null) onTap(p);

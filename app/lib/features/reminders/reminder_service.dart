@@ -17,6 +17,29 @@ final serviceIntervalProvider = FutureProvider.family<ServiceInterval, String>((
   }
 });
 
+/// Dokunulan bildirimin açacağı sayfa; uygulama kökü dinler ve oraya gider.
+final reminderTapProvider = NotifierProvider<ReminderTap, String?>(ReminderTap.new);
+
+class ReminderTap extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void open(String payload) => state = payload;
+
+  /// Aynı sayfayı açan ikinci bildirim de dinleyiciye ulaşır.
+  @override
+  bool updateShouldNotify(String? previous, String? next) => true;
+}
+
+/// Bildirim sistemini başlatır. Hatırlatıcılar bu bitmeden kurulmaz.
+final reminderInitProvider = FutureProvider<void>((ref) async {
+  try {
+    await ref.read(reminderSchedulerProvider).init(ref.read(reminderTapProvider.notifier).open);
+  } on Object catch (e) {
+    debugPrint('Bildirimler başlatılamadı: $e');
+  }
+});
+
 /// Garaj her değiştiğinde bütün hatırlatıcı bildirimlerini yeniden kurar. Uygulama kökünde izlenir.
 final reminderSyncProvider = Provider<void>((ref) {
   var surum = 0;
@@ -24,6 +47,7 @@ final reminderSyncProvider = Provider<void>((ref) {
     final vehicles = next.value?.vehicles;
     if (vehicles == null) return;
     final benim = ++surum;
+    await ref.read(reminderInitProvider.future);
     final intervals = <String, ServiceInterval>{};
     for (final slug in {for (final v in vehicles) v.engineSlug}) {
       intervals[slug] = await ref.read(serviceIntervalProvider(slug).future);
