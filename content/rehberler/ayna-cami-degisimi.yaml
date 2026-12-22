@@ -1,0 +1,38 @@
+slug: ayna-cami-degisimi
+durum: taslak
+kaynaklar:
+  - "https://www.halfords.com/motoring/how-to-guides/how-to-replace-your-mirror-glass.html"
+  - "https://uk.haynes.com/de/blogs/tips-tutorials/wing-mirror-replacement-how-to-fit-wing-mirror-glass"
+inceleme_notu: "Tutturma şekli (tırnak, halka, vida) araca göre değişir; vidalı tipte kılavuz izlenmeli."
+kategori: tamir-dis-aksam
+baslik: "Dış ayna camı değişimi"
+ozet: "Yalnızca ayna camı kırıldıysa çoğu araçta bütün aynayı değiştirmeden camı yenileyebilirsiniz."
+zorluk: 2
+sure_dk: 25
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - İş eldiveni
+  - ad: Koruyucu gözlük
+    not: "cam kırığına karşı"
+  - Maskeleme bandı
+  - Plastik sökme aparatı
+parcalar:
+  - tur: "Ayna camı"
+    ozellik: "araca, tarafa ve donanıma uygun"
+    miktar: "1 adet"
+adimlar:
+  - baslik: "Doğru camı alın"
+    metin: "Aracın modelini, yılını ve hangi tarafın kırıldığını söyleyin. Isıtma, kör nokta ışığı ya da kendiliğinden kararma özelliği varsa yeni camda da olmalıdır."
+  - baslik: "Hazırlanın"
+    metin: "Kontağı kapatın. Eldiven ve gözlük takın. Kırık camın üstüne bant yapıştırın; parçalar dağılmaz. Aynanın altına bir bez serin."
+  - baslik: "Eski camı ayırın"
+    metin: "Aynanın iç kenarını elinizle yavaşça içeri bastırın; karşı kenarda boşluk açılır. Boşluktan parmağınızla ya da plastik sökme aparatıyla camı tırnaklarından kurtarın."
+    uyari: "Metal tornavidayla zorlamayın; ayna motorunu ve boyayı çizersiniz. Soğuk havada plastik kolay kırılır."
+  - baslik: "Kabloları çıkarın"
+    metin: "Camın arkasında ısıtma kablosu varsa hangi ucun nereye takıldığının fotoğrafını çekin ve uçları düz çekerek çıkarın."
+  - baslik: "Yeni camı takın"
+    metin: "Kabloları yerine takın. Camı yuvasına ortalayın ve **avucunuzla ortasından** eşit bastırarak klik sesini duyun. Kenardan bastırmayın, kırılır."
+  - baslik: "Deneyin"
+    metin: "Aynayı elektrikle dört yöne oynatın ve ısıtmayı deneyin. Cam oynuyorsa tam oturmamıştır. Motor çalışmıyorsa ustaya gösterin."

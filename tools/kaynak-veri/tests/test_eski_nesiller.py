@@ -68,8 +68,25 @@ class TestUygula(unittest.TestCase):
         for k, n in self._nesiller(self.once).items():
             self.assertEqual(sonra[k], n, k)
 
+    def _araliksiz(self, agac):
+        """Bakım aralıkları betikten değil, sonradan üreticinin sayfasından eklenir; karşılaştırmaya girmez."""
+        nesiller = copy.deepcopy(self._nesiller(agac))
+        for n in nesiller.values():
+            for m in n["motorlar"]:
+                kalan = [d for d in m.pop("degerler", []) if not d["anahtar"].startswith("bakim_araligi_")]
+                if kalan:
+                    m["degerler"] = kalan
+        return nesiller
+
     def test_dosya_betigin_ciktisidir(self) -> None:
-        self.assertEqual(self._nesiller(self.dosya), self._nesiller(self.sonra))
+        self.assertEqual(self._araliksiz(self.dosya), self._araliksiz(self.sonra))
+
+    def test_sonradan_eklenen_aralik_kaynaklidir(self) -> None:
+        for k, n in self._nesiller(self.dosya).items():
+            for m in n["motorlar"]:
+                for d in m.get("degerler", []):
+                    if d["anahtar"].startswith("bakim_araligi_"):
+                        self.assertTrue(d["kaynak"].startswith("https://"), (k, m["slug"]))
 
     def test_tablodaki_her_nesil_eklenir_ve_ikinci_calisma_bir_sey_eklemez(self) -> None:
         self.assertEqual(len(self.eklenen), len(YENI))

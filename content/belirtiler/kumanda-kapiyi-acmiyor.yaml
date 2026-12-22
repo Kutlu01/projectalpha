@@ -1,0 +1,37 @@
+slug: kumanda-kapiyi-acmiyor
+durum: taslak
+baslik: "Kumanda kapıyı açmıyor ya da anahtar tanınmıyor"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://www.kia.com/tr/kia-sahipleri/yararli-kaynaklar/ipuclari/arizalar-ve-kazalar/akilli-anahtarin-pili-bittiginde-aracinizin-kilidini-acma.html"
+  - "https://www.volvocars.com/tr/support/car/xc40/article/0d1de0f98ec52053c0a801510c6f5e5c/"
+akis:
+  soru: "Araca çok yakından ya da yedek anahtarla deneyince ne oluyor?"
+  cevaplar:
+    - etiket: "Yakından ya da yedek anahtarla açılıyor"
+      kontrol: "Kumandanın pili zayıflamıştır. Pili değiştirin. Yeni pille de çalışmıyorsa kumandayı ustaya ya da yetkili servise kontrol ettirin."
+      rehber: anahtar-pili-degisimi
+    - etiket: "Hiçbiri açmıyor"
+      soru: "Mekanik anahtarla kapıyı açınca iç lamba ya da göstergeler yanıyor mu?"
+      cevaplar:
+        - etiket: "Hayır"
+          kontrol: "Aracın aküsü bitmiştir. Akü takviyesi yapın. Araç çalıştıktan sonra aküyü ustaya ölçtürün."
+          rehber: aku-kontrolu-ve-takviye
+        - etiket: "Evet"
+          kontrol: "Merkezi kilit sigortası atmış ya da bulunduğunuz yerde sinyal karışıyor olabilir. Aracı başka bir yerde deneyin ve sigortaya bakın. Düzelmezse ustaya gösterin."
+          rehber: sigorta-kontrolu
+    - etiket: "Kapı açılıyor ama araç çalışmıyor, anahtar uyarısı var"
+      kontrol: "Kumandayı kılavuzda gösterilen noktaya ya da çalıştırma düğmesine değdirip deneyin. Çalışırsa pili değiştirin. Çalışmazsa anahtarın yeniden tanıtılması gerekir; yetkili servise ya da ustaya gidin."
+      rehber: anahtar-pili-degisimi
+    - etiket: "Yalnızca bir kapı açılmıyor"
+      kontrol: "O kapının kilit motoru ya da kablosu arızalıdır. Kapıyı içeriden açmayı deneyin ve ustaya gösterin."
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Kaç anahtar var?"
+    ipucu: "Yedek de aynı mı davranıyor?"
+  - etiket: "Hangi kapılar?"
+    ipucu: "Hepsi mi, tek kapı mı?"
+  - etiket: "Pil ne zaman değişti?"
+    ipucu: "Yeni pille denediniz mi?"
+  - etiket: "Nerede oldu?"
+    ipucu: "Belirli bir otoparkta mı, her yerde mi?"

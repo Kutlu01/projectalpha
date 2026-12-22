@@ -1,0 +1,40 @@
+slug: yuzeysel-cizik-giderme
+durum: taslak
+kaynaklar:
+  - "https://turtlewax.co.uk/blogs/how-to/how-to-use-a-car-paint-scratch-remover"
+  - "https://3mcanada.ca/3M/en_CA/auto-repair-ca/how-to/scratch-removal"
+kategori: tamir-kozmetik
+baslik: "Yüzeysel çizik giderme"
+ozet: "Yalnızca vernikte kalan ince çizikler pasta ile azaltılabilir. Önce çiziğin derinliğini anlayın."
+zorluk: 2
+sure_dk: 60
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: Mikrofiber bez
+    not: "en az iki adet, temiz"
+parcalar:
+  - tur: "Çizik giderici pasta"
+    ozellik: "ince tanecikli"
+    miktar: "az miktar"
+  - tur: "Cila"
+    miktar: "az miktar"
+  - tur: "Rötuş boyası"
+    ozellik: "aracın boya kodunda"
+    miktar: "yalnız derin çizikte"
+adimlar:
+  - baslik: "Derinliği anlayın"
+    metin: "Tırnağınızı çiziğe dik olarak hafifçe gezdirin. Takılmıyorsa çizik verniktedir ve pasta işe yarayabilir. Takılıyorsa ya da altından gri veya metal görünüyorsa pasta yetmez."
+    uyari: "Mat boyalı ya da folyo kaplı araçta pasta kullanmayın; yüzeyi kalıcı olarak parlatır ya da bozar."
+  - baslik: "Yıkayın ve kurutun"
+    metin: "Bölgeyi şampuanlı suyla yıkayıp mikrofiber bezle kurutun. Üzerinde toz kalırsa ovarken yeni çizik yapar."
+  - baslik: "Küçük bir yerde deneyin"
+    metin: "En ince tanecikli pastayla başlayın ve önce göze çarpmayan bir noktada deneyin."
+  - baslik: "Pastayı uygulayın"
+    metin: "Mikrofiber ped üzerine az miktar pasta alın. Gölgede ve serin yüzeyde, hafif baskıyla çizik boyunca ileri geri çalışın. Sık sık silip bakın."
+    uyari: "Aynı yerde uzun süre ve bastırarak çalışmayın; vernik incelir ve geri gelmez. Köşe ve kenarlarda daha dikkatli olun."
+  - baslik: "Koruyun"
+    metin: "Bez ile temizleyin ve üzerine cila ya da boya koruyucu sürün."
+  - baslik: "Derin çizikte"
+    metin: "Metal görünüyorsa paslanmaması için yüzeyi temizleyip aracın boya kodundaki rötuş boyasıyla ince bir kat kapatın. Görünümü önemliyse boyacıya gösterin."

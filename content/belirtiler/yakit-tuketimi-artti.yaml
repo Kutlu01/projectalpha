@@ -1,0 +1,46 @@
+slug: yakit-tuketimi-artti
+durum: taslak
+baslik: "Yakıt tüketimi arttı"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://www.rac.co.uk/drive/advice/driving-advice/fuel-saving-tips/"
+  - "https://blog.atseuromaster.co.uk/servicing/why-your-car-fuel-consumption-is-higher-than-normal"
+akis:
+  soru: "Bir gösterge ışığı yanıyor mu?"
+  cevaplar:
+    - etiket: "Motor arıza ışığı yanıyor"
+      kontrol: "Bir sensör ya da ateşleme arızası tüketimi artırabilir. Arıza kodunu okutun ve ustaya gösterin."
+      rehber: motor-ariza-isigi
+      ustaya_git: true
+    - etiket: "Lastik basıncı ışığı yanıyor"
+      kontrol: "Düşük basınç hem tüketimi hem aşınmayı artırır. Basınçları etiketteki değere getirin. Işık yeniden yanarsa ustaya ya da lastikçiye gösterin."
+      rehber: lastik-basinci-ve-tpms
+    - etiket: "Hayır"
+      soru: "Son zamanlarda ne değişti?"
+      cevaplar:
+        - etiket: "Kısa mesafe, trafik ya da soğuk hava"
+          kontrol: "Motor ısınmadan biten yolculuklarda ve kışın tüketim artar; bu normaldir. Birkaç depo boyunca ölçün. Kullanım eski hâline dönünce de yüksek kalıyorsa ustaya gösterin."
+        - etiket: "Tavan bagajı ya da ağır yük taktım"
+          kontrol: "Boş tavan bagajı bile hava direncini artırır. Kullanmadığınızda sökün. Söktükten sonra da düzelmezse ustaya gösterin."
+        - etiket: "Lastik değiştirdim"
+          kontrol: "Kış lastiği ve daha geniş lastik tüketimi biraz artırır. Basınçları kontrol edin. Araç bir yana çekiyorsa ustaya rot ayarı yaptırın."
+          rehber: rot-ve-balans
+        - etiket: "Hiçbir şey değişmedi"
+          soru: "Yolculuktan sonra bir tekerlek diğerlerinden belirgin sıcak mı ya da yanık kokusu var mı? (Dokunmadan, elinizi yaklaştırarak bakın)"
+          cevaplar:
+            - etiket: "Evet"
+              kontrol: "Fren takılı kalıyor olabilir. Aracı kullanmaya devam etmeyin; fren ısınıp görevini yapmaz olabilir. Ustaya gösterin."
+              rehber: fren-balatasi-ve-disk
+              ustaya_git: true
+            - etiket: "Hayır"
+              kontrol: "Hava filtresine bakın; kirliyse değiştirin. Sıcaklık göstergesi uzun yolda bile düşük kalıyorsa termostat açık kalmış olabilir. Araçta yakıt kokusu varsa sızıntı olabilir; beklemeden ustaya gösterin."
+              rehber: hava-filtresi-degisimi
+ustaya_soyle:
+  - etiket: "Eskiden kaç yakıyordu, şimdi kaç?"
+    ipucu: "Aynı güzergâhta 100 km başına"
+  - etiket: "Nasıl ölçtünüz?"
+    ipucu: "Yol bilgisayarı mı, depodan depoya mı?"
+  - etiket: "Son bakım ne zamandı?"
+    ipucu: "Yağ, hava filtresi, buji"
+  - etiket: "Başka belirti var mı?"
+    ipucu: "Çekiş düşüklüğü, duman, koku"

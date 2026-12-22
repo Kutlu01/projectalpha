@@ -25,6 +25,9 @@ String _md(String? s) {
 String _motorAdi(Marka b, AracModeli m, Nesil n, Motor e) =>
     '${b.ad} ${m.ad} ${n.ad.replaceFirst('${m.ad} ', '')} · ${e.ad}';
 
+/// Bundan uzun araç listeleri önizlemede sayıyla özetlenir; yoksa sayfa telefonda okunmaz.
+const _uzunListe = 6;
+
 /// Kapsamın okunur adı, ör. "Renault Clio 5 · 1.5 dCi 100 hp (K9K)".
 String kapsamEtiketi(Kapsam k, Araclar a) {
   final p = k.ref?.split('/') ?? const <String>[];
@@ -54,7 +57,8 @@ String kapsamEtiketi(Kapsam k, Araclar a) {
                 if (e.aile == k.ref) _motorAdi(b, m, n, e),
       ];
       final ad = f == null ? k.ref! : '${f.ad} (${f.kod})';
-      return '$ad motorlu araçlar${motorlar.isEmpty ? '' : ': ${motorlar.join(', ')}'}';
+      final liste = motorlar.length > _uzunListe ? '${motorlar.length} motor' : motorlar.join(', ');
+      return '$ad motorlu araçlar${motorlar.isEmpty ? '' : ': $liste'}';
     case KapsamTuru.motor:
       for (final b in a.markalar) {
         for (final m in b.modeller) {
@@ -98,9 +102,10 @@ String _ust(OnayliOge o, String tur, String baslik, List<Bulgu> bulgular, Aracla
     );
   }
   if (kapsamlar.isNotEmpty) {
+    final liste = kapsamlar.map((k) => _e(kapsamEtiketi(k, a))).join(' · ');
     s.write(
       '<div class="kapsam"><b>Uygulandığı araçlar:</b> '
-      '${kapsamlar.map((k) => _e(kapsamEtiketi(k, a))).join(' · ')}</div>',
+      '${kapsamlar.length > _uzunListe ? '<details><summary>${kapsamlar.length} motor grubu</summary>$liste</details>' : liste}</div>',
     );
   }
   return s.toString();
@@ -186,7 +191,7 @@ String _belirti(Belirti b, List<Bulgu> bulgular, Araclar a, Map<String, Rehber> 
 }
 
 const _css = '''
-*{box-sizing:border-box}body{margin:0;background:#F6F8FB;color:#0F172A;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere;background:#F6F8FB;color:#0F172A;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:16px}header h1{font-size:22px;margin:8px 0}header p{color:#475569;margin:4px 0}
 .icindekiler{background:#fff;border-radius:14px;padding:12px 16px;margin:12px 0}.icindekiler a{color:#2563EB;text-decoration:none}
 .kart{background:#fff;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 1px 3px rgba(15,23,42,.08)}

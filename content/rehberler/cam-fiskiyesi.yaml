@@ -1,0 +1,34 @@
+slug: cam-fiskiyesi
+durum: taslak
+kaynaklar:
+  - "https://www.honestjohn.co.uk/askhj/answer/188324/how-do-i-unclog-my-windscreen-washers-"
+  - "https://www.carwow.co.uk/news/10427/mot-failures-washer-jet-faults-uk"
+kategori: tamir-dis-aksam
+baslik: "Cam suyu fışkırmıyor: fıskiye temizliği"
+ozet: "Cam suyu gelmiyorsa neden çoğu zaman boş depo, donmuş su ya da tıkalı fıskiyedir."
+zorluk: 1
+sure_dk: 15
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - Temiz bez
+  - İnce iğne
+parcalar:
+  - tur: "Cam suyu"
+    ozellik: "kışın antifrizli"
+    miktar: "depo kadar"
+adimlar:
+  - baslik: "Depoya bakın"
+    metin: "Cam ve fıskiye simgeli kapağı açın. Boşsa cam suyuyla doldurun ve yeniden deneyin."
+  - baslik: "Pompanın sesini dinleyin"
+    metin: "Motor çalışmadan kontağı açın ve cam suyu kolunu çekin. Vızıltı geliyor ama su gelmiyorsa fıskiye ya da hortum tıkalıdır. Hiç ses yoksa sigortaya bakın."
+  - baslik: "Donmuş olabilir"
+    metin: "Hava eksi derecedeyse aracı ılık bir yere alın ve çözülmesini bekleyin. Fıskiyeye ya da cama sıcak su dökmeyin. Çözülünce depoya antifrizli cam suyu koyun."
+  - baslik: "Fıskiyeyi temizleyin"
+    metin: "Fıskiyenin ağzını ıslak bezle silin. Deliği ince bir iğneyle, bastırmadan temizleyin ve birkaç kez su püskürtün."
+    uyari: "İğneyi derine itmeyin; kiri hortuma geri gönderebilir ya da fıskiyeyi bozabilir."
+  - baslik: "Yönünü ayarlayın"
+    metin: "Su camın ortasına gelmelidir. Bazı fıskiyeler iğneyle hafifçe döndürülür, bazıları ayarlanmaz; kılavuza bakın."
+  - baslik: "Hâlâ gelmiyorsa"
+    metin: "Hortum çıkmış ya da pompa bozulmuş olabilir. Aracın önünden cam suyu sızıyorsa hortumu ustaya gösterin."

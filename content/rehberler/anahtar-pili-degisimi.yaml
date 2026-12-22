@@ -1,0 +1,35 @@
+slug: anahtar-pili-degisimi
+durum: taslak
+kaynaklar:
+  - "https://service.tesla.com/docs/Public/diy/model3/tr_tr/GUID-049829F3-D101-4EDB-B878-36AE0644E2A7.html"
+  - "https://www.volvocars.com/tr/support/car/xc40/article/0d1de0f98ec52053c0a801510c6f5e5c/"
+  - "https://www.kia.com/tr/kia-sahipleri/yararli-kaynaklar/ipuclari/arizalar-ve-kazalar/akilli-anahtarin-pili-bittiginde-aracinizin-kilidini-acma.html"
+kategori: tamir-ic-aksam
+baslik: "Anahtar (kumanda) pili değişimi"
+ozet: "Kumanda yakından çalışıyor ya da ekranda anahtar pili uyarısı çıkıyorsa pili değiştirmek birkaç dakika sürer."
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: Tornavida
+    not: "ince, düz uçlu"
+parcalar:
+  - tur: "Düğme pil"
+    ozellik: "kılavuzdaki tip"
+    miktar: "1 adet"
+adimlar:
+  - baslik: "Pil tipini öğrenin"
+    metin: "Pil kodu kılavuzda ve eski pilin üzerinde yazar. Araçların çoğunda CR2032 kullanılır ama başka tipler de vardır; almadan önce kontrol edin."
+  - baslik: "Kapağı açın"
+    metin: "Varsa gizli mekanik anahtarı çıkarın. Kumandanın kenarındaki yuvaya ince uçlu tornavidayı yerleştirip hafifçe çevirin."
+  - baslik: "Pilin yönüne bakın"
+    metin: "Eski pilin **artı (+) yüzünün** hangi yöne baktığını görün, sonra çıkarın."
+  - baslik: "Yeni pili takın"
+    metin: "Pili kenarlarından tutup aynı yönde yerleştirin. Kapağı klik sesi gelene kadar kapatın."
+    uyari: "Düğme pil yutulursa çok kısa sürede ağır yanık yapar. Pilleri çocuklardan uzak tutun; yutulduğundan şüphelenirseniz hemen 112'yi arayın."
+  - baslik: "Deneyin"
+    metin: "Kapıları kilitleyip açın. Çalışmıyorsa pilin yönünü kontrol edin. Bazı anahtarların yeniden tanıtılması gerekir; bunu servis yapar."
+  - baslik: "Pil bittiyse nasıl binilir?"
+    metin: "Kapıyı mekanik anahtarla açın. Düğmeyle çalışan araçlarda kumandayı kılavuzda gösterilen noktaya ya da çalıştırma düğmesine değdirerek motoru çalıştırabilirsiniz."

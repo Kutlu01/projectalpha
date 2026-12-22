@@ -1,0 +1,77 @@
+slug: sanziman-yagi
+durum: taslak
+kaynaklar:
+  - "https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf: DSG'li belirli araçlarda şanzıman yağı değişimi"
+  - "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf: otomatik şanzımanda yağ ve filtre değişir"
+  - "https://www.webtekno.com/vites-degistirme-sorununun-5-nedeni-h149267.html"
+kategori: bakim-yag
+baslik: "Şanzıman yağı (ustaya bırakın)"
+ozet: "Birçok otomatik şanzımanda yağ belirli aralıkla değişir. Ne zaman ve hangi yağla değişeceğini öğrenin."
+zorluk: 3
+sure_dk: 90
+kendin_yap: false
+uygulanir:
+  - motor_ailesi: K9K
+  - motor_ailesi: H4B
+  - motor_ailesi: H4D
+  - motor_ailesi: H5H
+  - motor_ailesi: MJT13
+  - motor_ailesi: MJT16
+  - motor_ailesi: FIRE14
+  - motor_ailesi: M15A
+  - motor_ailesi: 2ZR
+  - motor_ailesi: TSI10
+  - motor_ailesi: TSI15
+  - motor_ailesi: TDI16
+  - motor_ailesi: TDI20
+  - motor_ailesi: TGDI10
+  - motor_ailesi: MPI12
+  - motor_ailesi: H4M
+  - motor_ailesi: B4D
+  - motor_ailesi: EB2
+  - motor_ailesi: DV5
+  - motor_ailesi: L15T
+  - motor_ailesi: K4M
+  - motor_ailesi: GSE15
+  - motor_ailesi: HYB15
+  - motor_ailesi: HYB16
+  - motor_ailesi: PHEV15
+  - motor_ailesi: D4D24
+  - motor_ailesi: TSI12
+  - motor_ailesi: TSI14
+  - motor_ailesi: ECOBOOST10
+  - motor_ailesi: ECOBOOST15
+  - motor_ailesi: TDCI15
+  - motor_ailesi: ECOBLUE20
+  - motor_ailesi: TIVCT15
+  - motor_ailesi: MPI10
+  - motor_ailesi: MPI14
+  - motor_ailesi: MPI16
+  - motor_ailesi: TGDI16
+  - motor_ailesi: CRDI16
+  - motor_ailesi: DV6
+  - motor_ailesi: B16DT
+  - motor_ailesi: A14NET
+  - motor_ailesi: L15Z
+  - motor_ailesi: L15HEV
+  - motor_ailesi: DIGT10
+  - motor_ailesi: EPOWER15
+  - motor_ailesi: R9M
+  - motor_ailesi: ACT16
+  - motor_ailesi: PT15T
+  - motor_ailesi: B48T16
+  - motor_ailesi: B47
+  - motor_ailesi: M264
+  - motor_ailesi: ETEC12
+  - motor_ailesi: TGDI15
+adimlar:
+  - baslik: "Şanzıman tipini öğrenin"
+    metin: "Manuel, klasik otomatik, CVT ve çift kavramalı (DSG, DCT, EDC gibi) şanzımanların yağı ve değişim aralığı farklıdır. Tipi kılavuzda ya da şasi numarasıyla servisten öğrenebilirsiniz."
+  - baslik: "Aralığa bakın"
+    metin: "Kılavuzun bakım tablosunda şanzıman yağı satırını bulun. Bazı üreticiler belirli aralık verir, bazıları yalnızca kontrol ister. Ağır yük ve yoğun şehir içi kullanımda ustanıza daha erken değişimi sorun."
+  - baslik: "Belirtileri tanıyın"
+    metin: "Vites geçişinde vuruntu ya da gecikme, manuel şanzımanda vitesin zor girmesi ve aracın altında kırmızı ya da kahverengi yağ lekesi kontrol nedenidir."
+  - baslik: "Yalnızca doğru yağ"
+    metin: "Her şanzıman kendi onaylı yağını ister. **Genel amaçlı yağ koydurmayın**; yanlış yağ şanzımanı bozar."
+  - baslik: "Ustadan isteyin"
+    metin: "Yağın kodunu faturaya yazdırın. Filtresi olan şanzımanlarda filtreyi de değiştirtin. Seviye, üreticinin istediği yağ sıcaklığında ölçülmelidir."

@@ -1,3 +1,4 @@
+import 'package:icerik/src/kok.dart';
 import 'package:icerik/src/kontrol.dart';
 import 'package:icerik/src/model.dart';
 import 'package:icerik/src/onizleme.dart';
@@ -87,6 +88,20 @@ void main() {
   test('uygulandigi araclar gorunur', () {
     final h = onizlemeHtml(depo, bulgular, hepsi: true);
     expect(h, contains('1.5 dCi (K9K) motorlu araçlar: Renault Clio 5 · 1.5 dCi 100 hp'));
+  });
+
+  test('uzun arac listesi sayiyla ozetlenir', () {
+    final gercek = yukle(repoKoku()).depo;
+    final aile = kapsamEtiketi(Kapsam(KapsamTuru.motorAilesi, 'K9K', 0), gercek.araclar);
+    expect(aile, matches(r'^1\.5 dCi.*\(K9K\) motorlu araçlar: \d+ motor$'));
+
+    final r = gercek.rehberler.firstWhere((x) => x.uygulanir.length > 6);
+    final h = onizlemeHtml(gercek, const [], secili: {r.slug});
+    expect(h, contains('<details><summary>${r.uygulanir.length} motor grubu</summary>'));
+  });
+
+  test('uzun baglantilar telefonda tasmaz', () {
+    expect(onizlemeHtml(depo, bulgular), contains('overflow-wrap:anywhere'));
   });
 
   test('yeniden onay gerekiyor rozeti', () {

@@ -126,6 +126,12 @@ guvenlik?`
 - Ağaçta durum alanı yoktur. Yarım bir aracı yayına sokmamak için o düğüme `yayinda: false` yazılır.
 - Motor slug'ı kullanıcıların garajında saklanır. **Yayınlanmış bir motorun slug'ını değiştirmeyin.**
 
+**Bakım aralığı** (`bakim_araligi_km`, `bakim_araligi_ay`) yalnızca üreticinin Türkiye sayfasından ya da belgesinden,
+belgenin kapsadığı model ve motorlara yazılır; ticari araç, elektrikli ve LPG'li araç ayrıca doğrulanır. Ay verilmemişse
+(Škoda, Hyundai) yalnız km yazılır; uygulama hatırlatıcıda bu araçlar için varsayılan aralığı kullanır. Doğrulanamayan
+markalara (Renault, Fiat, Toyota, Opel, Peugeot, Citroën, Nissan, Chery) değer eklenmez. auto-data.net kullanım koşulları
+verinin yeniden kullanımını yasakladığı için kaynak değildir.
+
 ## Açık Kaynak Referans Veritabanı (`tools/kaynak-veri`)
 
 Yeni araç ağacı (`araclar.yaml`) veya arıza akışı (`belirtiler/*.yaml`) taslağı hazırlarken harici kurulum gerektirmeyen yerel SQLite veritabanından yararlanabilirsiniz:

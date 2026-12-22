@@ -1,0 +1,28 @@
+slug: elektrikli-batarya-bakimi
+durum: taslak
+kaynaklar:
+  - "https://ownersmanual.kia.com/full_webhelp/SW1K/2026/en_RG/topics/t00006.html"
+  - "https://www.skoda-auto.com/emobility/emobility-battery-tips"
+  - "https://www.renault.com.tr/e-tech-elektrikli/bakim.html"
+kategori: bakim-motor
+baslik: "Elektrikli araçta batarya ve 12V akü bakımı"
+ozet: "Doğru şarj alışkanlığı bataryanın ömrünü uzatır. Küçük 12V akü de unutulmamalıdır; biterse araç açılmaz."
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+guvenlik: "Yüksek voltajlı bataryaya, turuncu kablolara ve batarya soğutma devresine dokunmayın. Bu parçaların işi yetkili servisindir."
+uygulanir:
+  - motor_ailesi: EV
+adimlar:
+  - baslik: "Günlük şarj sınırını ayarlayın"
+    metin: "Üreticilerin çoğu günlük kullanımda bataryayı yaklaşık yüzde 80'e kadar şarj etmeyi önerir. Kendi aracınızın önerisi kılavuzda yazar; bazı batarya türlerinde düzenli olarak tam şarj istenir."
+  - baslik: "Tam şarjı yola denk getirin"
+    metin: "Uzun yoldan önce tam şarj edebilirsiniz. Şarjı yola çıkacağınız saate yakın bitirin; aracı günlerce tam dolu bekletmeyin."
+  - baslik: "Hızlı şarjı gerektiğinde kullanın"
+    metin: "Günlük kullanımda normal (AC) şarjı seçin. Hızlı (DC) şarjı uzun yolda kullanın."
+  - baslik: "Uzun süre park edecekseniz"
+    metin: "Aracı ne boş ne tam dolu bırakın ve kılavuzdaki uzun süreli park önerisine uyun. Arada bir şarj düzeyine bakın."
+  - baslik: "12V aküyü unutmayın"
+    metin: "Elektrikli araçta kapılar, ekran ve ışıklar küçük bir 12V aküyle çalışır. 12V akü uyarısı yandıysa ya da araç geç açılıyorsa aküyü servise ölçtürün."
+  - baslik: "Yıllık kontrolü atlamayın"
+    metin: "Yağ değişimi olmasa da batarya soğutma sıvısı, kabin filtresi, lastikler ve frenler periyodik kontrol ister. Bakım aralığı kılavuzda yazar."

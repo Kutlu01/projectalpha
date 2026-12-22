@@ -1,0 +1,32 @@
+slug: klima-kokusu-ve-sogutma
+durum: taslak
+kaynaklar:
+  - "https://www.araclo.com/blog/yaz-sicaginda-arac-klimasi-neden-sogutmuyor-gaz-kompresor-ve-bakim-rehberi"
+  - "https://www.turkgun.com/faydali-bilgiler/araba-klimasi-neden-sogutmuyor/391483"
+  - "https://www.toyota.com.tr/satis-sonrasi-hizmetler/servis-yedek-parca/orijinal-yedek-parca/toyota-kabin-filtresi (havalandırma kanalları yılda en az bir kez temizlenmeli)"
+kategori: tamir-ic-aksam
+baslik: "Klima kötü kokuyor ya da az soğutuyor"
+ozet: "Koku ve zayıf üfleme çoğu zaman filtreden ve nemden gelir. Gaz işini ustaya bırakın."
+zorluk: 1
+sure_dk: 20
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+parcalar:
+  - tur: "Polen filtresi"
+    ozellik: "araca uygun"
+    miktar: "1 adet"
+adimlar:
+  - baslik: "Fanı deneyin"
+    metin: "Fanı en yükseğe alın. Hava zayıf geliyorsa polen filtresi tıkalı olabilir; önce onu değiştirin."
+  - baslik: "Ayarları kontrol edin"
+    metin: "Klima (A/C) ışığı yanıyor mu, sıcaklık en düşükte mi bakın. Çok sıcak günde iç hava dolaşımını açmak soğutmayı hızlandırır."
+  - baslik: "Ön ızgaraya bakın"
+    metin: "Araç yoldayken soğutup trafikte soğutmuyorsa ızgaranın arkasındaki klima radyatörü kirlenmiş ya da fan çalışmıyor olabilir. Yaprak ve böcekleri düşük basınçlı suyla dışarıdan temizleyin."
+  - baslik: "Kokunun nedenini giderin"
+    metin: "Küf kokusu, klimanın içinde kalan nemden olur. Polen filtresini değiştirin. Varmadan birkaç dakika önce klimayı kapatıp fanı açık bırakın; içerideki nem kurur."
+  - baslik: "Yılda bir temizletin"
+    metin: "Koku sürüyorsa klima kanallarını ve peteğini serviste temizletin. Parfüm kokuyu yalnızca örter."
+  - baslik: "Gazı ustaya bırakın"
+    metin: "Gaz kendiliğinden bitmez; azaldıysa kaçak vardır. **Kaçak bulunmadan gaz doldurtmayın.** Gaz tipi ve miktarı kaputun altındaki etikette yazar."
+    uyari: "Klima gazı basınçlıdır ve cildi dondurur. Evde dolum yapmayın."

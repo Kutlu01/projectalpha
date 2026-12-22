@@ -1,0 +1,37 @@
+slug: elektrikli-arac-sarj-olmuyor
+durum: taslak
+baslik: "Elektrikli araç şarj olmuyor"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://ownersmanual.kia.com/full_webhelp/CV1/2024/tr_TR/topics/chapter1_9_1.html"
+  - "https://www.hyundai.com/tr/tr/electrification/owning-an-electric-vehicle/reasons-why/charging.html"
+akis:
+  soru: "Kabloyu takınca ne oluyor?"
+  cevaplar:
+    - etiket: "Hiçbir şey olmuyor"
+      soru: "Araç açılıyor mu, ekran çalışıyor mu?"
+      cevaplar:
+        - etiket: "Hayır, araç da açılmıyor"
+          kontrol: "12V akü bitmiş olabilir. Kapıyı mekanik anahtarla açın. Takviye noktası kılavuzda yazar; emin değilseniz takviye yapmayın ve yetkili servisi ya da yol yardımını arayın."
+          ustaya_git: true
+        - etiket: "Evet, araç normal"
+          kontrol: "Kabloyu çıkarıp yeniden takın ve zamanlı şarjı kapatın. Evde şarj ediyorsanız sigortaya ve kaçak akım rölesine bakın. Başka bir noktada da olmuyorsa ustaya, yani yetkili servise gidin."
+          rehber: elektrikli-sarj-olmuyor
+    - etiket: "Başlıyor ama kısa süre sonra kesiliyor"
+      kontrol: "Kablo, soket ya da tesisat ısınıyor olabilir. **Fiş ya da soket sıcaksa kullanmayı bırakın.** Başka bir istasyonda deneyin. Orada da kesiliyorsa ustaya, yani yetkili servise gösterin."
+      rehber: elektrikli-sarj-olmuyor
+    - etiket: "Şarj oluyor ama çok yavaş"
+      kontrol: "Soğuk hava, dolu batarya, paylaşımlı istasyon ya da ayardaki akım sınırı şarjı yavaşlatır; çoğu zaman arıza değildir. Ilık havada ve düşük doluluktayken de yavaşsa ustaya, yani yetkili servise gösterin."
+      rehber: elektrikli-sarj-olmuyor
+    - etiket: "Ekranda elektrik sistemi ya da batarya uyarısı var"
+      kontrol: "Şarjı durdurun ve aracı kullanmayın. Yetkili servisi arayın. **Duman, koku ya da tıslama sesi varsa araçtan uzaklaşın ve 112'yi arayın.**"
+      ustaya_git: true
+ustaya_soyle:
+  - etiket: "Ekranda ne yazıyor?"
+    ipucu: "Mesajın fotoğrafını çekin"
+  - etiket: "Hangi noktalarda denediniz?"
+    ipucu: "Ev prizi, duvar şarjı, AC ya da DC istasyon"
+  - etiket: "Ne kadar şarj vardı?"
+    ipucu: "Batarya yüzdesi"
+  - etiket: "12V akü ne zaman değişti?"
+    ipucu: "Biliyorsanız tarihi"

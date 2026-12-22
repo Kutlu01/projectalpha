@@ -1,0 +1,35 @@
+slug: doseme-lekesi
+durum: taslak
+kaynaklar:
+  - "https://www.bissell.com/en-us/blog/how-to-clean-car-seat-upholstery/"
+  - "https://www.yourmechanic.com/article/how-to-clean-liquid-spills-on-car-upholstery-by-jason-unrau"
+  - "https://www.familyhandyman.com/project/how-to-clean-cloth-car-seats/"
+kategori: tamir-kozmetik
+baslik: "Koltuk ve döşeme lekesi temizliği"
+ozet: "Taze leke kolay çıkar. Ovmak yerine emdirin ve kumaşı iyice kurutun."
+zorluk: 1
+sure_dk: 30
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - Temiz bez
+  - Elektrik süpürgesi
+parcalar:
+  - tur: "Döşeme temizleyici"
+    ozellik: "malzemeye uygun, ağartıcısız"
+    miktar: "1 adet"
+adimlar:
+  - baslik: "Hemen emdirin"
+    metin: "Dökülen sıvıyı temiz ve kuru bir bezle bastırarak alın. **Ovmayın**; leke kumaşın içine işler."
+  - baslik: "Süpürün"
+    metin: "Kuru kir ve kırıntıyı elektrik süpürgesiyle alın. Dikiş aralarını da süpürün."
+  - baslik: "Malzemeyi tanıyın"
+    metin: "Kumaş, deri ve süet ayrı ürün ister. Kılavuzdaki bakım bölümüne ya da koltuk etiketine bakın."
+  - baslik: "Gizli yerde deneyin"
+    metin: "Temizleyiciyi önce koltuğun görünmeyen bir yerinde deneyin. Renk çıkmıyorsa devam edin. Çamaşır suyu kullanmayın."
+  - baslik: "Lekeyi temizleyin"
+    metin: "Ürünü beze sıkın ve lekenin dışından ortasına doğru tampon yapın. Temiz, nemli bir bezle durulayın."
+    uyari: "Koltuğu sırılsıklam etmeyin. İçinde ısıtma, ağırlık sensörü ve hava yastığı kabloları olabilir."
+  - baslik: "Tam kurutun"
+    metin: "Camları aralık bırakın. Kumaş birkaç saatte kurur ama sünger daha uzun sürer; nemli kalırsa kokar."

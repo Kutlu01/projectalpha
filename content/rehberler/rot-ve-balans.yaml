@@ -1,0 +1,30 @@
+slug: rot-ve-balans
+durum: taslak
+kaynaklar:
+  - "https://mechanicbase.com/suspension/bad-shock-absorber-symptoms/"
+  - "https://www.continental-tires.com/tr/tr/tire-knowledge/replacing-tires/"
+inceleme_notu: "Zorluk 3: iş özel cihaz gerektiriyor."
+kategori: tamir-yuruyen
+baslik: "Rot ayarı ve balans: hangisi gerekli?"
+ozet: "Araç bir yana çekiyorsa rot, direksiyon belirli bir hızda titriyorsa balans akla gelir. İkisi de lastikçide cihazla yapılır."
+zorluk: 3
+sure_dk: 60
+kendin_yap: false
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: Lastik basınç göstergesi
+    not: "önce basıncı ölçmek için"
+adimlar:
+  - baslik: "Önce basıncı ölçün"
+    metin: "İki yandaki lastiklerin basıncı farklıysa araç bir yana çekebilir. Lastikçiye gitmeden basınçları eşitleyin."
+  - baslik: "Balans belirtisi"
+    metin: "Direksiyon ya da koltuk yalnızca belirli bir hız aralığında titriyorsa tekerlek balansı bozulmuş olabilir. Balans ağırlığı düşmüş de olabilir."
+  - baslik: "Rot belirtisi"
+    metin: "Düz yolda araç bir yana gidiyorsa, düz giderken direksiyon eğri duruyorsa ya da lastiğin yalnızca iç veya dış kenarı aşınıyorsa rot ayarı gerekir."
+  - baslik: "Ne zaman yaptırmalı?"
+    metin: "Balans, lastik takılınca ya da değişince yapılır. Rot; kaldırıma ya da çukura sert çarpınca, ön takım parçası değişince ve düzensiz aşınma görülünce kontrol edilir."
+  - baslik: "Sonucu isteyin"
+    metin: "Rot cihazının ayardan önceki ve sonraki değerlerini gösteren çıktısını isteyin. Değer tutmuyorsa rot başı ya da salıncak gibi bir parça gevşemiş olabilir."
+  - baslik: "Beklenmeyecek durum"
+    metin: "Titreme aniden başladıysa ya da vuruntu sesi varsa **hemen güvenli bir yerde durun** ve bijonlara bakın. Gevşek bijonla sürmeyin."

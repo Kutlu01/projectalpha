@@ -1,0 +1,39 @@
+slug: klima-sogutmuyor
+durum: taslak
+baslik: "Klima soğutmuyor"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://www.araclo.com/blog/yaz-sicaginda-arac-klimasi-neden-sogutmuyor-gaz-kompresor-ve-bakim-rehberi"
+  - "https://www.turkgun.com/faydali-bilgiler/araba-klimasi-neden-sogutmuyor/391483"
+akis:
+  soru: "Fan en yüksekteyken hava nasıl geliyor?"
+  cevaplar:
+    - etiket: "Hava çok zayıf geliyor"
+      kontrol: "Polen filtresi tıkanmış olabilir. Filtreyi değiştirin ve yeniden deneyin. Hava hâlâ zayıfsa fan motoru ya da hava klapesi arızalı olabilir; ustaya gösterin."
+      rehber: polen-filtresi-degisimi
+    - etiket: "Hiç hava gelmiyor"
+      kontrol: "Fan sigortası atmış olabilir; sigortayı kontrol edin. Sigorta sağlamsa fan motoru ya da direnci bozulmuştur; ustaya gösterin."
+      rehber: sigorta-kontrolu
+    - etiket: "Hava güçlü ama soğuk değil"
+      soru: "Ne zaman soğutmuyor?"
+      cevaplar:
+        - etiket: "Trafikte ya da dururken; yolda soğutuyor"
+          kontrol: "Klima radyatörünün önü kirlenmiş ya da soğutma fanı çalışmıyor olabilir. Sıcaklık göstergesini izleyin; yükseliyorsa durun. Ön ızgaradaki yaprak ve böcekleri temizleyin, düzelmezse ustaya gösterin."
+          rehber: klima-kokusu-ve-sogutma
+        - etiket: "Hiçbir zaman"
+          kontrol: "Gaz azalmış ya da kompresör devreye girmiyor olabilir. Gaz kendiliğinden bitmez. Ustadan önce kaçak testi, sonra dolum isteyin."
+          ustaya_git: true
+        - etiket: "Bazen soğutuyor, bazen soğutmuyor"
+          kontrol: "Gaz basıncı sınırda ya da kompresör veya sensör arızalı olabilir. Ne zaman kesildiğini not edip ustaya gösterin."
+          ustaya_git: true
+    - etiket: "Bir taraf soğuk, diğer taraf sıcak"
+      kontrol: "Hava yönlendirme klapesi takılmış ya da gaz azalmış olabilir. Çift bölgeli klimada iki tarafın sıcaklık ayarını eşitleyin. Düzelmezse ustaya gösterin."
+ustaya_soyle:
+  - etiket: "Ne zaman başladı?"
+    ipucu: "Birden mi, haftalar içinde yavaş yavaş mı?"
+  - etiket: "Hangi durumda soğutmuyor?"
+    ipucu: "Trafikte, yolda, her zaman"
+  - etiket: "Son gaz dolumu ne zamandı?"
+    ipucu: "Tarihi ve kaç kez yapıldığı"
+  - etiket: "Ses ya da koku var mı?"
+    ipucu: "Klimayı açınca gelen tık sesi, vızıltı, küf kokusu"

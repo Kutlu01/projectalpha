@@ -1,0 +1,29 @@
+slug: fren-hidroligi
+durum: taslak
+kaynaklar:
+  - "https://www.ford.com.tr/getmedia/608e9fdd-0e52-4b35-a108-e5272330432f/Fiesta_CE1_periyodik_bakim_kapsami.pdf.aspx (ayrıca Focus 2011-2018 ve EcoSport 11/2017+ belgeleri): her 2 yılda bir"
+  - "https://www.renault.com.tr/servis-ve-bakim/fren.html: 4 yılda bir ya da 120.000 km"
+  - "https://www.renault.com.tr/e-tech-elektrikli/bakim.html: 3 yılda bir"
+  - "https://binekarac.vw.com.tr/idhub/content/dam/onehub_pkw/importers/tr/satis-sonrasi-hizmetler/pdf/bakim_kapsamlari_vw_guncel_yeni.pdf"
+inceleme_notu: "Aralık markadan markaya değiştiği (2, 3 ve 4 yıl) için metne sayı yazılmadı."
+kategori: bakim-yag
+baslik: "Fren hidroliği (ustaya bırakın)"
+ozet: "Fren hidroliği zamanla nem çeker ve frenleme gücü düşer. Seviyeye kendiniz bakabilirsiniz; değişim ustanın işidir."
+zorluk: 3
+sure_dk: 45
+kendin_yap: false
+guvenlik: "Fren hidroliği boyayı bozar, cildi ve gözü yakar. Temas ederse bol suyla yıkayın."
+uygulanir:
+  - hepsi: true
+adimlar:
+  - baslik: "Seviyeye bakın"
+    metin: "Kaputun altındaki yarı saydam fren hidroliği haznesinde seviye MIN ile MAX arasında olmalıdır. Kapağı açmadan dışarıdan bakın."
+    uyari: "Hazneye başka bir sıvı eklemeyin. Yanlış sıvı bütün fren sistemini bozar."
+  - baslik: "Seviye düşükse"
+    metin: "Balatalar aşınmış ya da sistem sızdırıyor olabilir. Yalnızca sıvı ekleyip geçmeyin; ustaya gösterin."
+  - baslik: "Hemen durulacak durumlar"
+    metin: "Kırmızı fren ışığı yanıyorsa, pedal yumuşadıysa ya da dibe iniyorsa **aracı kullanmayın** ve çekici çağırın."
+  - baslik: "Değişim zamanı"
+    metin: "Hidrolik, araç az kullanılsa bile süreyle eskir. Aralık markaya göre değişir; kılavuzdaki yılı takip edin."
+  - baslik: "Ustadan isteyin"
+    metin: "Hidrolikteki nem oranını ölçtürün. Değişimde kılavuzdaki DOT sınıfının kullanılmasını ve sistemin havasının alınmasını isteyin."

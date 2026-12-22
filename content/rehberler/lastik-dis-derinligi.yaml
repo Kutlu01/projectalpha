@@ -1,0 +1,31 @@
+slug: lastik-dis-derinligi
+durum: taslak
+kaynaklar:
+  - "https://www.continental-tires.com/tr/tr/tire-knowledge/tread-depth/"
+  - "https://www.resmigazete.gov.tr/eskiler/2017/04/20170401-14.htm (madde 6/4: kamyonet, minibüs ve otomobilde kış lastiği diş derinliği 1,6 mm'den az olamaz)"
+  - "https://www.hesapkurdu.com/tasit-kredisi/rehber/lastik-degisim-zamani-nasil-hesaplanir (yaz 3 mm, kış 4 mm önerisi)"
+  - "https://www.continental-tires.com/tr/tr/tire-knowledge/tire-production-date/"
+kategori: bakim-dis-aksam
+baslik: "Lastik diş derinliği ve yaşı"
+ozet: "Aşınmış ya da yaşlanmış lastik ıslak yolda tutunmaz. İkisini de birkaç dakikada kontrol edebilirsiniz."
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - ad: Diş derinliği ölçer
+    not: "yoksa lastiğin kendi göstergesine bakın"
+adimlar:
+  - baslik: "Aşınma göstergesini bulun"
+    metin: "Lastiğin ana oluklarının içinde küçük çıkıntılar vardır. Lastiğin yanağındaki TWI yazısı ya da üçgen işaret yerlerini gösterir. Diş yüzeyi çıkıntıyla aynı seviyeye indiyse lastik bitmiştir."
+  - baslik: "Derinliği ölçün"
+    metin: "Yasal alt sınır **1,6 mm**'dir. Ölçeri oluğun içine dik bastırın ve her lastikte iç, orta ve dış bölgeden ölçün."
+  - baslik: "Sınırı beklemeyin"
+    metin: "Diş azaldıkça ıslakta durma mesafesi uzar. Yaz lastiğinde 3 mm, kış lastiğinde 4 mm altında değiştirmek önerilir."
+  - baslik: "Aşınmanın şeklini okuyun"
+    metin: "Yalnızca orta aşındıysa basınç yüksek, iki kenar aşındıysa basınç düşük kalmıştır. Tek kenar aşınıyorsa rot ayarı gerekir."
+  - baslik: "Yaşına bakın"
+    metin: "Yanaktaki DOT kodunun son dört hanesi üretim tarihidir. Örneğin 2324, 2024'ün 23. haftası demektir. Eskiyen lastik dişi derin olsa da sertleşir; kılavuzdaki en yüksek yaşa uyun."
+  - baslik: "Hasar arayın"
+    metin: "Yanakta şişlik, kesik ya da çatlak varsa o lastikle sürmeyin ve lastikçiye gösterin."

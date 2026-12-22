@@ -15,3 +15,23 @@ aletler:
     simge: warning-triangle
   - ad: Kriko ve bijon anahtarı
     simge: jack
+  - ad: OBD-II kod okuyucu
+    simge: obd-scanner
+  - ad: Mikrofiber bez
+    simge: cloth
+  - ad: Maskeleme bandı
+    simge: tape
+  - ad: Plastik sökme aparatı
+    simge: pry-tool
+  - ad: Koruyucu gözlük
+    simge: goggles
+  - ad: Sigorta maşası
+    simge: fuse-puller
+  - ad: İnce iğne
+    simge: needle
+  - ad: Diş derinliği ölçer
+    simge: tread-gauge
+  - ad: Elektrik süpürgesi
+    simge: vacuum
+  - ad: Kova
+    simge: bucket

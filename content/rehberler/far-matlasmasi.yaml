@@ -1,0 +1,35 @@
+slug: far-matlasmasi
+durum: taslak
+kaynaklar:
+  - "https://www.oreillyauto.com/how-to-hub/lighting/headlight-restoration"
+  - "https://www.ifixit.com/Guide/How+to+restore+UV+Damaged+Headlights/167522"
+inceleme_notu: "Cam farlı eski araçlarda matlık bu yolla gitmez."
+kategori: tamir-kozmetik
+baslik: "Matlaşan ve sararan farı parlatma"
+ozet: "Güneş, farın plastik yüzeyini sarartır ve ışığı azaltır. Far temizleme setiyle dış yüzey yenilenebilir."
+zorluk: 2
+sure_dk: 90
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - Mikrofiber bez
+  - Maskeleme bandı
+  - İş eldiveni
+parcalar:
+  - tur: "Far temizleme seti"
+    ozellik: "zımpara, pasta ve UV koruyuculu"
+    miktar: "1 set"
+adimlar:
+  - baslik: "Sorun dışta mı?"
+    metin: "Yüzeyi ıslatın. Islakken berraklaşıyorsa matlık dıştadır ve parlatma işe yarar. Farın içinde su ya da buğu varsa sızdırmazlık bozulmuştur; ustaya gösterin."
+  - baslik: "Yıkayın ve çevresini bantlayın"
+    metin: "Farı yıkayıp kurutun. Çevresindeki boyayı **iki kat maskeleme bandıyla** kapatın; zımpara boyayı çizer."
+  - baslik: "Islak zımparalayın"
+    metin: "Setteki en kalın zımparadan başlayıp inceye geçin. Yüzeyi ve zımparayı hep ıslak tutun, bastırmadan aynı yönde çalışın. Bu aşamada far daha da mat görünür; bu normaldir."
+  - baslik: "Parlatın"
+    metin: "Mikrofiber bez ya da pedle parlatma pastasını sürün ve berraklaşana kadar çalışın. Kalıntıyı silin."
+  - baslik: "UV koruyucu sürün"
+    metin: "**Bu adımı atlamayın.** Koruyucu sürülmezse far birkaç ay içinde yeniden sararır. Setin talimatındaki kuruma süresini bekleyin ve o sırada farı ıslatmayın."
+  - baslik: "Işığı kontrol edin"
+    metin: "Gece duvara karşı iki farın ışığını karşılaştırın. Biri hâlâ zayıfsa ampulü ya da far ayarını kontrol ettirin."

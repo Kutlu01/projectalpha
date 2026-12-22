@@ -1,0 +1,40 @@
+slug: camlar-bugulaniyor
+durum: taslak
+baslik: "Camlar sürekli buğulanıyor"
+kategori: tamir-ariza-tespiti
+kaynaklar:
+  - "https://www.rac.co.uk/drive/advice/winter-driving/how-to-demist-your-windscreen-in-double-quick-time"
+  - "https://www.aviva.co.uk/insurance/motor/car-insurance/knowledge-centre/demist-your-car/"
+akis:
+  soru: "Klima ve fan açıkken ne oluyor?"
+  cevaplar:
+    - etiket: "Birkaç dakikada açılıyor"
+      kontrol: "Bu normal nemdir. Klimayı açık, iç hava dolaşımını kapalı tutun. Çok sık oluyorsa ıslak paspasları kurutun; nedenini bulamazsanız ustaya sorun."
+      rehber: cam-bugulanmasi
+    - etiket: "Hava zayıf geliyor, geç açılıyor"
+      kontrol: "Polen filtresi tıkanmış olabilir; değiştirin. Hava yine zayıfsa fanı ustaya kontrol ettirin."
+      rehber: polen-filtresi-degisimi
+    - etiket: "Hava güçlü ama açılmıyor ya da hemen geri geliyor"
+      soru: "Paspasların altı ıslak mı?"
+      cevaplar:
+        - etiket: "Evet, ıslak"
+          soru: "Islaklık nasıl?"
+          cevaplar:
+            - etiket: "Su gibi, kokusuz"
+              kontrol: "Kapı fitili, tavan camı gideri ya da klima gideri tıkalı olabilir. Kaput dibindeki yaprakları temizleyin, döşemeyi kurutun ve suyun nereden girdiğini ustaya buldurun."
+            - etiket: "Yapışkan ya da tatlı kokulu"
+              kontrol: "Kalorifer peteği soğutma suyu sızdırıyor olabilir. Soğutma suyu seviyesine bakın. **Seviye düşükse aracı sürmeyin** ve ustaya haber verin."
+              rehber: sogutma-suyu-ve-cam-suyu
+              ustaya_git: true
+        - etiket: "Hayır, kuru"
+          kontrol: "Klima devreye girmiyor olabilir; o zaman nem alınmaz. Klimanın soğuttuğunu kontrol edin. Soğutmuyorsa ustaya gösterin."
+          rehber: klima-kokusu-ve-sogutma
+ustaya_soyle:
+  - etiket: "Hangi camlar?"
+    ipucu: "Yalnız ön cam mı, hepsi mi?"
+  - etiket: "Paspas altı ıslak mı?"
+    ipucu: "Hangi köşe, ne zamandan beri?"
+  - etiket: "Tatlı koku var mı?"
+    ipucu: "Kalorifer açılınca"
+  - etiket: "Soğutma suyu eksiliyor mu?"
+    ipucu: "Son ne zaman eklediniz?"

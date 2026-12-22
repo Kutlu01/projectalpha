@@ -1,0 +1,31 @@
+slug: cam-tas-catlagi
+durum: taslak
+kaynaklar:
+  - "https://www.volvocars.com/uk/news/safety/what-to-do-with-a-cracked-windshield"
+  - "https://www.rac.co.uk/drive/advice/know-how/how-to-deal-with-damaged-windscreens"
+  - "https://www.axa.co.uk/car-insurance/tips-and-guides/why-you-should-get-your-windscreen-chip-repaired/"
+kategori: tamir-dis-aksam
+baslik: "Cam taş çatlağı: tamir mi, değişim mi?"
+ozet: "Ön camdaki küçük taş izi büyümeden doldurulabilir. Beklerseniz çatlağa dönüşür ve cam değişimi gerekir."
+zorluk: 1
+sure_dk: 10
+kendin_yap: true
+uygulanir:
+  - hepsi: true
+aletler:
+  - Temiz bez
+parcalar:
+  - tur: "Şeffaf bant"
+    miktar: "küçük bir parça"
+adimlar:
+  - baslik: "İzi inceleyin"
+    metin: "İzin boyutuna, sürücünün görüş alanında olup olmadığına ve camın kenarına yakınlığına bakın. Küçük ve kenardan uzak izler çoğu zaman tamir edilir; uzayan çatlak, görüş alanındaki ya da kenardaki hasar genellikle cam değişimi ister."
+  - baslik: "Kiri ve nemi uzak tutun"
+    metin: "İzi kuru ve temiz tutun, üzerine küçük bir parça şeffaf bant yapıştırın. İçine su ya da kir girerse dolgu tutmaz. Bandı görüşünüzü kapatacak yere yapıştırmayın."
+  - baslik: "Ani ısı değişiminden kaçının"
+    metin: "Buzlu cama sıcak su dökmeyin, soğuk camda sıcak havayı sonuna kadar açmayın. Çatlak ısı farkı, titreşim ve kapıyı sert kapatmayla büyüyebilir."
+  - baslik: "Poliçenize bakın"
+    metin: "Birçok kasko poliçesi cam tamirini ya da değişimini kapsar. Anlaşmalı cam servisini sigortanıza sorun."
+  - baslik: "Cam servisine gidin"
+    metin: "Dolgu işini birkaç gün içinde yaptırın. Aracınızda ön cam kamerası varsa cam değişiminden sonra **kamera kalibrasyonu** yapılıp yapılmadığını sorun."
+    uyari: "Çatlak görüşünüzü engelliyorsa aracı kullanmayın."
