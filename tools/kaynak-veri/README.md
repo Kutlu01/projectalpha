@@ -63,3 +63,16 @@ Doğrudan `sqlite3 tools/kaynak-veri/otomotiv_kaynak.sqlite` ile SQL sorgusu ça
 2. **Yağ / bakım aralığı sayıları:** Açık kaynak veritabanında her aracın resmi yağ viskozitesi (`5W-30 RN17`) ve bakım aralığı (`15.000 km / 12 ay`) yer almaz. Bu alanlar mutlaka üretici kataloğu veya kılavuzla teyit edilip `kaynak:` alanıyla birlikte yazılmalıdır.
 3. **Güvenlik sınırı (`tools/content/lib/src/kontrol.dart`):** Fren, ABS, airbag/SRS, yakıt hattı ve yüksek voltaj içeren her öğe `zorluk: 3` ve `kendin_yap: false` kalmalıdır.
 4. **Doğrulama:** İçerik eklendikten sonra her zamanki gibi `cd tools/content && dart run bin/icerik.dart kontrol` çalıştırın.
+
+## Eski nesiller (`eski_nesiller.py`)
+
+Çok satan modellerin eksik (çoğu eski) nesillerini `content/araclar.yaml` dosyasına ekler. Nesil adları ve yıl
+aralıkları betikteki elle seçilmiş `NESILLER` tablosundadır; motorlar `arac_motorlari` tablosundan alınır. Mevcut
+kayıtlara dokunmaz ve yeniden çalıştırılabilir.
+
+```bash
+python3 tools/kaynak-veri/eski_nesiller.py
+cd tools/kaynak-veri && python3 -m unittest tests.test_eski_nesiller
+```
+
+Kaynakta bulunmadığı için eksik kalanlar: Caddy 4 (2017-2019) ve Passat B9 (2024 sonrası).
